@@ -68,12 +68,18 @@
     current = null;
     hdr.classList.remove('is-open');
   }
-  function closeSoon() { clearTimeout(closeTimer); closeTimer = setTimeout(close, 220); }
+  function closeSoon() { clearTimeout(closeTimer); closeTimer = setTimeout(close, 380); }
 
   items.forEach(function (item) {
     var top = item.querySelector('.ix-top');
-    item.addEventListener('mouseenter', function () { if (desk.matches) open(item); });
-    item.addEventListener('mouseleave', function () { if (current === item) closeSoon(); });
+    /* hover intent (28 Nov): with a panel already open, passing over the next top link on the way to a card in the
+       open panel (e.g. Mandate Review) no longer swaps the panel; it switches only if the pointer rests there. */
+    item.addEventListener('mouseenter', function () {
+      if (!desk.matches) return;
+      clearTimeout(item._sw);
+      if (current && current !== item) item._sw = setTimeout(function () { open(item); }, 260); else open(item);
+    });
+    item.addEventListener('mouseleave', function () { clearTimeout(item._sw); if (current === item) closeSoon(); });
     top.addEventListener('click', function () {
       if (current === item && Date.now() - openedAt > 450) close(); else open(item);
     });
@@ -445,4 +451,15 @@
     if (d.getElementById('loader') || root.classList.contains('intro-lock')) { setTimeout(start, 300); return; }
     setTimeout(show, DELAY);
   })();
+})();
+
+/* Every photo fades in once it has loaded, instead of popping in (Shayan 28 Nov). Curtain-revealed photos (.rv-img)
+   keep their own sequence. */
+(function () {
+  document.documentElement.classList.add('img-fade');
+  var imgs = document.querySelectorAll('main img, .ix-hdr img');
+  [].forEach.call(imgs, function (i) {
+    var mark = function () { i.classList.add('is-loaded'); };
+    if (i.complete && i.naturalWidth) mark(); else { i.addEventListener('load', mark, { once: true }); i.addEventListener('error', mark, { once: true }); }
+  });
 })();

@@ -409,9 +409,13 @@ function mountCalEmbed(container, calLink, name, email, onBooked) {
 (function () {
   var imgs = document.querySelectorAll('.rv-img'); if (!imgs.length) return;
   if (!('IntersectionObserver' in window)) { imgs.forEach(function (el) { el.classList.add('is-in'); }); return; }
+  // 28 Nov: the curtain starts only once the photo has loaded, so it never reveals an empty frame or pops in late
+  function go(el) { var im = el.querySelector('img'); if (!im || (im.complete && im.naturalWidth)) { el.classList.add('is-in'); return; }
+    im.loading = 'eager'; var done = function () { el.classList.add('is-in'); }; im.addEventListener('load', done, { once: true }); im.addEventListener('error', done, { once: true }); }
   var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px 50px 0px', threshold: 0 });
+    entries.forEach(function (e) { if (e.isIntersecting) { go(e.target); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px 120px 0px', threshold: 0 });
+  imgs.forEach(function (el) { var im = el.querySelector('img'); if (im) im.loading = 'eager'; });
   imgs.forEach(function (el) { io.observe(el); });
   window.addEventListener('load', function () { imgs.forEach(function (el) { if (el.getBoundingClientRect().bottom < 0) el.classList.add('is-in'); }); });
 })();

@@ -2084,3 +2084,8 @@ html body.nx .nx-hero--legal .wrap > h1 { margin: 0 !important; text-align: left
 /* "Who we work with" cards are solid, so the hero's pillar lines pass behind them, not through their text (28 Nov) */
 html body.home .hero-stack .ar-sec a.ar-card { background-color: #0B0B09 !important; z-index: 1; }
 html body.home .hero-stack .ar-sec a.ar-card:hover, html body.home .hero-stack .ar-sec a.ar-card:focus-visible { background-color: #111110 !important; }
+
+/* photos fade in once loaded (28 Nov) */
+html.img-fade main img:not(.is-loaded):not(.rv-img img) { opacity: 0; }
+html.img-fade main img { transition: opacity .8s ease; }
+@media (prefers-reduced-motion: reduce) { html.img-fade main img { opacity: 1 !important; transition: none !important; } }
