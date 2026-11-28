@@ -377,7 +377,10 @@
 
   /* ---------- 2. the desktop notice ---------- */
   if (/^\/majlis\/./.test(location.pathname)) return;
-  var KEY = 'ix-desktop-notice', TEST = /[?&]popnow\b/.test(location.search), DELAY = TEST ? 600 : 12000;
+  /* Shayan 28 Nov: on the homepage the notice shows on every visit and every refresh, shortly after the loader;
+     on other pages it shows once per visit to the site. */
+  var HOME = location.pathname === '/' || location.pathname === '/index.html';
+  var KEY = 'ix-desktop-notice', TEST = HOME || /[?&]popnow\b/.test(location.search), DELAY = HOME ? 1500 : (TEST ? 600 : 12000);
   function seen() { try { return w.sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
   function remember() { try { w.sessionStorage.setItem(KEY, '1'); } catch (e) {} }
   if (!TEST && seen()) return;
