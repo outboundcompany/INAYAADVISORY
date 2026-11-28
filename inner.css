@@ -707,3 +707,26 @@ html body.nx .nx-pm .dh-cards { grid-template-columns: repeat(2, minmax(0, 1fr))
 html body.nx .nx-hero--legal h1.nx-legal-h1 { text-transform: uppercase; letter-spacing: .08em; padding-left: 0 !important; }
 html body.nx .nx-legal { max-width: none; }
 html body.nx .nx-legal :is(p, li) { max-width: none; }
+
+/* ---------- Phone fixes (Shayan 28 Nov, from his iPhone screenshots) ---------- */
+@media (max-width: 760px) {
+  /* Our People: no empty pillar box beside the photo; the photo runs the full width and Read more sits under the text */
+  html body.nx .nx-cards--people .nx-pmark { display: none !important; }
+  html body.nx .nx-cards--people .nx-ph { width: 100% !important; max-width: none !important; aspect-ratio: 1 / 1 !important; height: auto !important; }
+  html body.nx .nx-cards--people .nx-ph img { width: 100% !important; height: 100% !important; object-fit: cover; }
+  html body.nx .nx-cards--people .nx-card-t { display: flex !important; align-items: center; justify-content: space-between; gap: 14px; }
+  html body.nx .nx-cards--people .nx-more { position: static !important; padding: 7px 12px !important; border: 1px solid rgba(245, 242, 235, .4) !important; font-size: 10px !important; letter-spacing: .16em !important; background: transparent !important; color: inherit !important; }
+  /* the measures: the text uses the full width of the panel */
+  html body.nx .nx-radial ol li, html body.nx .nx-radial ol li > * { max-width: none !important; }
+  html body.nx .nx-radial ol li p { width: auto !important; }
+  /* people pop-ups: one column that scrolls, nothing spilling to the right */
+  html body.nx .nx-pm .ga-modal-box { display: block !important; width: 100% !important; height: 100% !important; max-height: none !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch; }
+  html body.nx .nx-pm .ga-modal-copy, html body.nx .nx-pm .ga-modal-body { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; column-count: 1 !important; columns: auto !important; flex-wrap: nowrap !important; padding-left: 20px; padding-right: 20px; }
+  html body.nx .nx-pm .ga-modal-body > * { break-inside: auto !important; }
+}
+/* phones have no hover: a tap must not leave a card lit as if hovered */
+@media (hover: none) {
+  html body.nx .nx-cards--people .nx-card:is(:hover, :focus) { outline: 0 !important; box-shadow: none !important; border-color: transparent !important; }
+  html body.nx .nx-cards--people .nx-card:is(:hover, :focus) .nx-more { background: transparent !important; color: inherit !important; }
+  html body.nx .nx-cards--people .nx-card:is(:hover, :focus) .nx-pmark { filter: none !important; }
+}

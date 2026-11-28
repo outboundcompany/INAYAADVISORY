@@ -2123,3 +2123,9 @@ html.img-fade main img { transition: opacity .8s ease; }
   html:root body.home .ga-pin--eu { left: 48.5% !important; top: calc(23.9% - 22px) !important; }
   html:root body.home .ga-pin--gulf { left: 59.3% !important; top: calc(47.9% - 22px) !important; }
 }
+
+/* Phone (Shayan 28 Nov): the page behind a pop-up is blurred further so the pop-up text reads cleanly; the box stays
+   see-through as on desktop. */
+@media (max-width: 760px) {
+  .ix-dpop, .ga-modal { -webkit-backdrop-filter: blur(16px) !important; backdrop-filter: blur(16px) !important; }
+}
