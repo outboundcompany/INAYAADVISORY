@@ -1,5 +1,11 @@
 brochures/src
 tools
-
-tools/
+# not part of the public site (28 Nov 2026, SEO pass): backups, notes, previews and local tooling
+*.bak*
 .claude
+.git
+CLAUDE.md
+DEPLOY.md
+_*.py
+_*.html
+_*.css

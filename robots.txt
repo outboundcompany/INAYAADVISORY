@@ -1,4 +1,10 @@
+# inayaadvisory.com
 User-agent: *
 Allow: /
+Disallow: /majlis/login
+Disallow: /majlis/room
+Disallow: /api/
+Disallow: /tools/
+Disallow: /brochures/
 
 Sitemap: https://www.inayaadvisory.com/sitemap.xml

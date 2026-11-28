@@ -470,7 +470,7 @@ nav.on-dark .nav-cta:hover {
 }
 .svc-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);  /* six services: three across, two rows (3 Nov 2026) */
+  grid-template-columns: repeat(2, 1fr);  /* two services: Capital Raising and M&A (owner, 23 Nov 2026) */
   gap: 24px;
 }
 .svc-tab {

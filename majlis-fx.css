@@ -161,3 +161,11 @@ body.ia #join .mj-fs-grid { row-gap: 32px !important; }
 body.ia main #join .btn-row { margin-top: 64px !important; padding-top: 0 !important; }
 @media (max-width: 760px) { body.ia #join .mj-fs + .mj-fs, body.ia main #join .btn-row { margin-top: 48px !important; } }
 body.ia main #join .btn-row { border-top: 0 !important; }
+
+/* READABILITY PASS (25 Nov 2026): the Majlis reads from the shared --rd-* tokens (shell.css). Sizes and colours only. */
+html body.ia main .label, html body.ia .mj-collective .label, html body.ia #join .label { font-size: var(--rd-label); color: var(--rd-meta); }
+html body.ia .mj-collective .mj-col-copy p { font-size: var(--rd-body); line-height: var(--rd-lh); color: var(--rd-text); }
+html body.ia #join .mj-agenda p { font-size: var(--rd-small); color: var(--rd-text); }
+html body.ia #join .mj-pledge figcaption { font-size: var(--rd-label); color: var(--rd-meta); }
+html body.ia main #join .form-panel .field label { font-size: 14px !important; }
+html body.ia main #join .form-panel .small { font-size: 13.5px; }

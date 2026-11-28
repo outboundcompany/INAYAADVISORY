@@ -1,0 +1,297 @@
+/* The Majlis, scene by scene (28 Nov 2026). Loaded only by /majlis.html.
+   Scenes: 1 threshold (lattice doors), 2 allocator story (photo strip), 3 the room (plan drawing),
+   4 customs, 5 what a seat gives, 6 the invitation (frame around the existing form).
+   Every declaration carries !important and every selector starts at html body.ia main.pg-majlis.mz, because shell.css
+   section 31 sets the text styles of main.pg-majlis with !important. The form itself is styled by inaya.css
+   and majlis-fx.css as before; this file only frames it.
+   Motion (doors, slow pan inside each photograph, seat lights, fades) runs only under html.mz-motion, which the head script sets
+   when the visitor has not asked for reduced motion. Without it the page is still and complete. */
+/* ---------- shared ---------- */
+html body.ia main.pg-majlis.mz { --mz-ink: #F4EFE6; --mz-text: #D9D3C9; --mz-meta: #A79E92; --mz-bg: #0B0B09; --mz-line: rgba(244, 239, 230, .16); --mz-line2: rgba(244, 239, 230, .36); --mz-serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif; --mz-sans: 'DM Sans', 'DM Sans Fallback', -apple-system, BlinkMacSystemFont, sans-serif; --mz-gut: calc((100vw - var(--container)) / 2); --mz-ease: cubic-bezier(.22, 1, .36, 1); background: var(--mz-bg) !important; }
+html body.ia main.pg-majlis.mz .mz-sec { position: relative !important; padding: clamp(76px, 8.4vw, 136px) 0 !important; background: var(--mz-bg) !important; }
+html body.ia main.pg-majlis.mz .mz-wrap { width: var(--container) !important; margin: 0 auto !important; }
+html body.ia main.pg-majlis.mz .mz-label { display: block !important; margin: 0 !important; font-family: var(--mz-sans) !important; font-weight: 500 !important; font-size: 12px !important; line-height: 1.7 !important; letter-spacing: .26em !important; text-transform: uppercase !important; font-style: normal !important; color: var(--mz-meta) !important; }
+html body.ia main.pg-majlis.mz .mz-h2 { margin: 0 !important; font-family: var(--mz-serif) !important; font-weight: 300 !important; font-size: clamp(34px, 3.9vw, 62px) !important; line-height: 1.06 !important; letter-spacing: -.005em !important; text-transform: none !important; color: var(--mz-ink) !important; text-wrap: balance !important; }
+html body.ia main.pg-majlis.mz .mz-body { margin: 0 !important; font-family: var(--mz-sans) !important; font-weight: 300 !important; font-size: clamp(16.5px, 1.25vw, 18.5px) !important; line-height: 1.7 !important; letter-spacing: normal !important; text-transform: none !important; color: var(--mz-text) !important; }
+html body.ia main.pg-majlis.mz a.mz-quiet { display: inline-flex !important; align-items: center !important; gap: 10px !important; padding: 6px 0 !important; font-family: var(--mz-sans) !important; font-weight: 400 !important; font-size: 12px !important; line-height: 1.7 !important; letter-spacing: .22em !important; text-transform: uppercase !important; text-decoration: none !important; color: var(--mz-meta) !important; border-bottom: 1px solid transparent !important; transition: color .3s ease, border-color .3s ease !important; }
+html body.ia main.pg-majlis.mz a.mz-quiet span { font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit !important; }
+html body.ia main.pg-majlis.mz a.mz-quiet svg { flex: none !important; margin-top: -2px !important; }
+html body.ia main.pg-majlis.mz a.mz-quiet:hover, html body.ia main.pg-majlis.mz a.mz-quiet:focus-visible { color: var(--mz-ink) !important; border-bottom-color: var(--mz-line2) !important; }
+html body.ia main.pg-majlis.mz :is(.mz-threshold, .mz-sec, .mz-invite-head) :focus-visible { outline: 1px solid var(--mz-ink) !important; outline-offset: 5px !important; }
+html body.ia main.pg-majlis.mz .mz-rule { display: block !important; height: 15px !important; border-top: 1px solid var(--mz-line) !important; border-bottom: 1px solid var(--mz-line) !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='13'%3E%3Cpath d='M0 6.5L6.5 0L13 6.5L6.5 13ZM13 6.5L19.5 0L26 6.5L19.5 13ZM6.5 4L9 6.5L6.5 9L4 6.5ZM19.5 4L22 6.5L19.5 9L17 6.5Z' fill='none' stroke='%23F4EFE6' stroke-opacity='.34' stroke-width='.8'/%3E%3C/svg%3E") 0 0 / 26px 13px repeat-x !important; }
+
+/* gentle fades (only when motion is on) */
+html.mz-motion body.ia main.pg-majlis.mz .mz-fade { opacity: 0 !important; transform: translate3d(0, 16px, 0) !important; transition: opacity 1.1s ease, transform 1.2s var(--mz-ease) !important; transition-delay: var(--mz-d, 0s) !important; }
+html.mz-motion body.ia main.pg-majlis.mz .mz-fade.is-in { opacity: 1 !important; transform: none !important; }
+
+/* ---------- 1. the threshold ---------- */
+html body.ia main.pg-majlis.mz .mz-threshold { position: relative !important; margin-top: calc(-1 * var(--hdr-h) - 1px) !important; height: 100vh !important; height: 100svh !important; min-height: 560px !important; background: var(--mz-bg) !important; }
+html.mz-motion body.ia main.pg-majlis.mz .mz-threshold { height: calc(100vh + 90vh) !important; height: calc(100svh + 90vh) !important; }
+html body.ia main.pg-majlis.mz .mz-stage { --p: 1; position: sticky !important; top: 0 !important; height: 100vh !important; height: 100svh !important; min-height: 560px !important; overflow: hidden !important; display: grid !important; place-items: center !important; perspective: max(1100px, 110vw) !important; perspective-origin: 50% 50% !important; background: var(--mz-bg) !important; }
+html.mz-motion body.ia main.pg-majlis.mz .mz-stage { --p: 0; }
+html body.ia main.pg-majlis.mz .mz-cover { position: relative !important; z-index: 1 !important; width: min(var(--container), 1180px) !important; padding: var(--hdr-h) 0 0 !important; text-align: center !important; opacity: calc((var(--p) - .14) / .62) !important; transform: scale(calc(.93 + .07 * var(--p))) !important; }
+html body.ia main.pg-majlis.mz .mz-cover .mz-label { margin-bottom: clamp(18px, 2.2vw, 34px) !important; }
+html body.ia main.pg-majlis.mz h1.mz-title { margin: 0 auto !important; max-width: none !important; width: auto !important; text-align: center !important; font-family: var(--mz-serif) !important; font-weight: 300 !important; font-size: clamp(58px, 16.4vw, 112px) !important; line-height: .92 !important; letter-spacing: -.012em !important; text-transform: none !important; color: var(--mz-ink) !important; white-space: nowrap !important; }
+html body.ia main.pg-majlis.mz .mz-cover-line { max-width: 35em !important; margin: clamp(24px, 2.6vw, 40px) auto 0 !important; font-family: var(--mz-sans) !important; font-weight: 300 !important; font-size: clamp(16px, 1.3vw, 19px) !important; line-height: 1.65 !important; letter-spacing: normal !important; text-transform: none !important; color: var(--mz-text) !important; text-wrap: balance !important; }
+html body.ia main.pg-majlis.mz .mz-cover-links { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; align-items: center !important; gap: 10px clamp(28px, 3vw, 48px) !important; margin: clamp(26px, 2.8vw, 44px) 0 0 !important; }
+html body.ia main.pg-majlis.mz a.mz-apply { display: inline-flex !important; align-items: center !important; padding: 6px 0 !important; font-family: var(--mz-sans) !important; font-weight: 400 !important; font-size: 12px !important; line-height: 1.7 !important; letter-spacing: .22em !important; text-transform: uppercase !important; text-decoration: none !important; color: var(--mz-ink) !important; border-bottom: 1px solid var(--mz-line2) !important; transition: border-color .3s ease !important; }
+html body.ia main.pg-majlis.mz a.mz-apply:hover, html body.ia main.pg-majlis.mz a.mz-apply:focus-visible { border-bottom-color: var(--mz-ink) !important; }
+
+html body.ia main.pg-majlis.mz .mz-door { position: absolute !important; top: 0 !important; bottom: 0 !important; width: 50% !important; z-index: 2 !important; background: var(--mz-bg) !important; will-change: transform !important; }
+html body.ia main.pg-majlis.mz .mz-door--l { left: 0 !important; transform-origin: 0 50% !important; transform: rotateY(calc(var(--p) * 84deg)) !important; }
+html body.ia main.pg-majlis.mz .mz-door--r { right: 0 !important; transform-origin: 100% 50% !important; transform: rotateY(calc(var(--p) * -84deg)) !important; }
+html body.ia main.pg-majlis.mz .mz-door-in { position: absolute !important; top: var(--hdr-h) !important; bottom: clamp(18px, 2vw, 30px) !important; border: 1px solid var(--mz-line2) !important; padding: 7px !important; }
+html body.ia main.pg-majlis.mz .mz-door--l .mz-door-in { left: clamp(14px, 2vw, 30px) !important; right: 5px !important; }
+html body.ia main.pg-majlis.mz .mz-door--r .mz-door-in { right: clamp(14px, 2vw, 30px) !important; left: 5px !important; }
+html body.ia main.pg-majlis.mz .mz-door-pane { position: relative !important; width: 100% !important; height: 100% !important; border: 1px solid var(--mz-line) !important; overflow: hidden !important; }
+html body.ia main.pg-majlis.mz .mz-lat { display: block !important; position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; opacity: .62 !important; }
+html body.ia main.pg-majlis.mz .mz-door--l .mz-lat { transform: scaleX(-1) !important; }
+html body.ia main.pg-majlis.mz .mz-door--l .mz-door-pane { -webkit-mask-image: radial-gradient(130% 78% at 100% 52%, #000 0%, rgba(0, 0, 0, .3) 78%) !important; mask-image: radial-gradient(130% 78% at 100% 52%, #000 0%, rgba(0, 0, 0, .3) 78%) !important; }
+html body.ia main.pg-majlis.mz .mz-door--r .mz-door-pane { -webkit-mask-image: radial-gradient(130% 78% at 0% 52%, #000 0%, rgba(0, 0, 0, .3) 78%) !important; mask-image: radial-gradient(130% 78% at 0% 52%, #000 0%, rgba(0, 0, 0, .3) 78%) !important; }
+html body.ia main.pg-majlis.mz .mz-plate { position: absolute !important; left: 50% !important; top: 52% !important; z-index: 3 !important; transform: translate(-50%, -50%) !important; padding: 7px !important; background: var(--mz-bg) !important; border: 1px solid var(--mz-line2) !important; opacity: calc(1 - var(--p) * 6) !important; pointer-events: none !important; }
+html body.ia main.pg-majlis.mz .mz-plate span { display: block !important; padding: clamp(14px, 1.5vw, 20px) clamp(22px, 2.6vw, 40px) !important; border: 1px solid var(--mz-line) !important; font-family: 'Marcellus', Georgia, serif !important; font-weight: 400 !important; font-size: clamp(13px, 1.15vw, 17px) !important; line-height: 1.4 !important; letter-spacing: .44em !important; text-indent: .44em !important; text-transform: uppercase !important; white-space: nowrap !important; color: var(--mz-ink) !important; }
+html body.ia main.pg-majlis.mz .mz-cue { position: absolute !important; left: 50% !important; bottom: clamp(40px, 6vh, 72px) !important; z-index: 3 !important; transform: translateX(-50%) !important; margin: 0 !important; padding: 8px 16px !important; background: var(--mz-bg) !important; font-family: var(--mz-sans) !important; font-weight: 400 !important; font-size: 11px !important; line-height: 1.6 !important; letter-spacing: .3em !important; text-indent: .3em !important; text-transform: uppercase !important; white-space: nowrap !important; color: var(--mz-meta) !important; opacity: calc(1 - var(--p) * 6) !important; pointer-events: none !important; }
+@media (min-width: 768px) {
+  html body.ia main.pg-majlis.mz h1.mz-title { font-size: clamp(112px, 12.6vw, 236px) !important; }
+}
+@media (max-width: 767px) {
+  html body.ia main.pg-majlis.mz .mz-cover { width: min(var(--container), calc(100vw - 96px)) !important; }
+}
+
+/* ---------- 2. the allocator story ---------- */
+html body.ia main.pg-majlis.mz .mz-alloc { padding-top: clamp(72px, 8vw, 140px) !important; }
+html body.ia main.pg-majlis.mz .mz-alloc-head { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; column-gap: clamp(20px, 2vw, 32px) !important; align-items: end !important; }
+html body.ia main.pg-majlis.mz .mz-alloc-head > div { grid-column: 1 / span 7 !important; }
+html body.ia main.pg-majlis.mz .mz-alloc-head .mz-h2 { margin-top: 22px !important; max-width: 14em !important; }
+html body.ia main.pg-majlis.mz .mz-alloc-head .mz-body { grid-column: 8 / -1 !important; padding-bottom: .35em !important; }
+html body.ia main.pg-majlis.mz .mz-strip { margin-top: clamp(52px, 5.6vw, 92px) !important; }
+html body.ia main.pg-majlis.mz .mz-track { margin: 0 !important; padding: 0 !important; list-style: none !important; }
+html body.ia main.pg-majlis.mz .mz-frame { min-width: 0 !important; margin: 0 !important; padding: 0 !important; }
+html body.ia main.pg-majlis.mz .mz-frame figure { margin: 0 !important; }
+html body.ia main.pg-majlis.mz .mz-ph { position: relative !important; aspect-ratio: 3 / 4 !important; overflow: hidden !important; background: #151412 !important; }
+html body.ia main.pg-majlis.mz .mz-ph img { display: block !important; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover !important; filter: grayscale(1) contrast(1.06) brightness(.86) !important; }
+html body.ia main.pg-majlis.mz .mz-frame figcaption { display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; column-gap: 16px !important; align-items: baseline !important; margin: 0 !important; padding: 18px 0 0 !important; text-transform: none !important; letter-spacing: normal !important; }
+html body.ia main.pg-majlis.mz .mz-frame .mz-n { grid-row: 1 / span 2 !important; font-family: var(--mz-serif) !important; font-weight: 400 !important; font-size: 15px !important; line-height: 1.9 !important; letter-spacing: .04em !important; font-variant-numeric: lining-nums !important; color: var(--mz-meta) !important; }
+html body.ia main.pg-majlis.mz .mz-frame b { display: block !important; font-family: var(--mz-serif) !important; font-weight: 400 !important; font-size: clamp(23px, 1.9vw, 29px) !important; line-height: 1.15 !important; letter-spacing: normal !important; text-transform: none !important; color: var(--mz-ink) !important; }
+html body.ia main.pg-majlis.mz .mz-frame figcaption > span:last-child { display: block !important; margin-top: 6px !important; font-family: var(--mz-sans) !important; font-weight: 300 !important; font-size: 16px !important; line-height: 1.55 !important; letter-spacing: normal !important; text-transform: none !important; color: var(--mz-meta) !important; }
+/* All four frames always sit inside the content margins, so every title and line reads in full.
+   The only movement is a slow pan of each photograph inside its frame, tied to the scroll position. */
+html body.ia main.pg-majlis.mz .mz-strip { width: var(--container) !important; margin-left: auto !important; margin-right: auto !important; }
+html body.ia main.pg-majlis.mz .mz-track { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: clamp(16px, 1.6vw, 28px) !important; }
+html.mz-motion body.ia main.pg-majlis.mz .mz-ph img { width: 114% !important; transform: translate3d(calc(var(--x, 0) * -1%), 0, 0) !important; will-change: transform !important; }
+@media (max-width: 899px) {
+  html body.ia main.pg-majlis.mz .mz-track { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 30px 14px !important; }
+}
+@media (max-width: 599px) {
+  html body.ia main.pg-majlis.mz .mz-frame figcaption { display: block !important; padding-top: 14px !important; }
+  html body.ia main.pg-majlis.mz .mz-frame .mz-n { display: block !important; line-height: 1.5 !important; }
+  html body.ia main.pg-majlis.mz .mz-frame b { font-size: 22px !important; }
+  html body.ia main.pg-majlis.mz .mz-frame figcaption > span:last-child { font-size: 15px !important; }
+}
+html body.ia main.pg-majlis.mz .mz-three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: clamp(24px, 3vw, 56px) !important; margin: clamp(56px, 6vw, 100px) 0 0 !important; padding: 0 !important; list-style: none !important; }
+html body.ia main.pg-majlis.mz .mz-three li { margin: 0 !important; padding: 22px 0 0 !important; border-top: 1px solid var(--mz-line) !important; font-family: var(--mz-sans) !important; font-weight: 300 !important; font-size: 16.5px !important; line-height: 1.65 !important; letter-spacing: normal !important; color: var(--mz-text) !important; }
+html body.ia main.pg-majlis.mz .mz-three li::before { content: none !important; }
+html body.ia main.pg-majlis.mz .mz-three b { display: block !important; margin-bottom: 8px !important; font-family: var(--mz-serif) !important; font-weight: 400 !important; font-size: clamp(22px, 1.75vw, 26px) !important; line-height: 1.2 !important; letter-spacing: normal !important; color: var(--mz-ink) !important; }
+@media (max-width: 1099px) {
+  html body.ia main.pg-majlis.mz .mz-alloc-head { display: block !important; }
+  html body.ia main.pg-majlis.mz .mz-alloc-head .mz-body { margin-top: 26px !important; padding: 0 !important; }
+  html body.ia main.pg-majlis.mz .mz-three { grid-template-columns: minmax(0, 1fr) !important; row-gap: 26px !important; }
+}
+
+/* ---------- 3. the room ---------- */
+html body.ia main.pg-majlis.mz .mz-room-head { max-width: 46em !important; }
+html body.ia main.pg-majlis.mz .mz-room-head .mz-h2 { margin-top: 22px !important; }
+html body.ia main.pg-majlis.mz .mz-room-head .mz-body { margin-top: 26px !important; max-width: 37em !important; }
+html body.ia main.pg-majlis.mz .mz-room-grid { display: grid !important; grid-template-columns: minmax(0, 6.4fr) minmax(0, 5.6fr) !important; column-gap: clamp(40px, 5.4vw, 104px) !important; align-items: center !important; margin-top: clamp(48px, 5vw, 84px) !important; }
+html body.ia main.pg-majlis.mz .mz-plan { position: relative !important; margin: 0 !important; }
+html body.ia main.pg-majlis.mz .mz-plan svg { display: block !important; width: 100% !important; height: auto !important; overflow: visible !important; }
+html body.ia main.pg-majlis.mz .mz-plan .ln { fill: none !important; stroke: #F4EFE6 !important; stroke-width: 1 !important; vector-effect: non-scaling-stroke !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-wall .ln { stroke-opacity: .5 !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-floor .ln { stroke-opacity: .26 !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-floor .mz-carpet-fill { stroke: none !important; opacity: .26 !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-g { cursor: pointer !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-g .ln { stroke-opacity: .36 !important; transition: stroke-opacity .6s ease !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-wall .dash { stroke-dasharray: 3 4 !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-bench .ln { stroke-opacity: .36 !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-g .st { stroke-opacity: 0 !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-g .hit { fill: #000 !important; fill-opacity: 0 !important; stroke: none !important; pointer-events: all !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-g .wash { fill: #F4EFE6 !important; fill-opacity: 0 !important; stroke: none !important; transition: fill-opacity .6s ease !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-g .pt { fill: #F4EFE6 !important; opacity: 0 !important; transition: opacity .5s ease !important; transition-delay: calc(var(--i, 0) * 45ms) !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-g .halo { fill: #F4EFE6 !important; opacity: 0 !important; transition: opacity .7s ease !important; transition-delay: calc(var(--i, 0) * 45ms) !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-g.is-on .ln { stroke-opacity: 1 !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-g.is-on .wash { fill-opacity: .055 !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-g.is-on .pt { opacity: 1 !important; }
+html body.ia main.pg-majlis.mz .mz-plan .mz-g.is-on .halo { opacity: .16 !important; }
+/* before a group is selected every seat is shown taken, all alike (Shayan 28 Nov: one sitting area, no ranking) */
+html body.ia main.pg-majlis.mz .mz-plan:not(.has-sel) .mz-g .pt { opacity: .9 !important; transition-delay: 0s !important; }
+html body.ia main.pg-majlis.mz .mz-plan-hint { margin: 18px 0 0 !important; font-family: var(--mz-sans) !important; font-weight: 300 !important; font-size: 13.5px !important; line-height: 1.6 !important; letter-spacing: normal !important; text-transform: none !important; text-align: center !important; color: var(--mz-meta) !important; }
+html body.ia main.pg-majlis.mz .mz-grps { margin: 0 !important; padding: 0 !important; list-style: none !important; border-bottom: 1px solid var(--mz-line) !important; }
+html body.ia main.pg-majlis.mz .mz-grp { margin: 0 !important; padding: clamp(18px, 1.7vw, 26px) 0 clamp(20px, 1.9vw, 28px) !important; border-top: 1px solid var(--mz-line) !important; transition: opacity .5s ease, border-color .5s ease !important; }
+html body.ia main.pg-majlis.mz .mz-grp::before { content: none !important; }
+html body.ia main.pg-majlis.mz .mz-grp-b { display: grid !important; grid-template-columns: 38px minmax(0, 1fr) auto !important; column-gap: 0 !important; align-items: baseline !important; width: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; text-align: left !important; cursor: pointer !important; -webkit-appearance: none !important; appearance: none !important; }
+html body.ia main.pg-majlis.mz .mz-grp-n { font-family: var(--mz-serif) !important; font-weight: 400 !important; font-size: 15px !important; line-height: 1.6 !important; letter-spacing: .04em !important; font-variant-numeric: lining-nums !important; color: var(--mz-meta) !important; }
+html body.ia main.pg-majlis.mz .mz-grp-t { font-family: var(--mz-serif) !important; font-weight: 400 !important; font-size: clamp(26px, 2.25vw, 34px) !important; line-height: 1.12 !important; letter-spacing: normal !important; text-transform: none !important; color: var(--mz-ink) !important; }
+html body.ia main.pg-majlis.mz .mz-grp-p { margin: 10px 0 0 !important; padding-left: 38px !important; max-width: 34em !important; font-family: var(--mz-sans) !important; font-weight: 300 !important; font-size: 16.5px !important; line-height: 1.65 !important; letter-spacing: normal !important; text-transform: none !important; color: var(--mz-text) !important; }
+html body.ia main.pg-majlis.mz .mz-grps.has-on .mz-grp:not(.is-on) { opacity: .56 !important; }
+html body.ia main.pg-majlis.mz .mz-grp.is-on { border-top-color: var(--mz-line2) !important; }
+@media (max-width: 1099px) {
+  html body.ia main.pg-majlis.mz .mz-room-grid { grid-template-columns: minmax(0, 1fr) !important; row-gap: 36px !important; }
+  html body.ia main.pg-majlis.mz .mz-plan { width: 100% !important; max-width: 430px !important; margin: 0 auto !important; }
+  html body.ia main.pg-majlis.mz .mz-grps.has-on .mz-grp:not(.is-on) { opacity: .8 !important; }
+}
+@media (max-width: 479px) {
+  html body.ia main.pg-majlis.mz .mz-grp-b { grid-template-columns: 34px minmax(0, 1fr) !important; }
+  html body.ia main.pg-majlis.mz .mz-grp-p { padding-left: 34px !important; }
+}
+
+/* ---------- 4. customs of the room: four arched windows along a wall ---------- */
+html body.ia main.pg-majlis.mz h2.mz-label { margin-bottom: clamp(26px, 2.6vw, 40px) !important; }
+html body.ia main.pg-majlis.mz .mz-cus { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: clamp(16px, 1.8vw, 28px) !important; align-items: stretch !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
+html body.ia main.pg-majlis.mz .mz-cu { display: flex !important; flex-direction: column !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; }
+html body.ia main.pg-majlis.mz .mz-cu::before { content: none !important; }
+html body.ia main.pg-majlis.mz .mz-arch { display: block !important; flex: none !important; width: 100% !important; height: auto !important; overflow: visible !important; }
+html body.ia main.pg-majlis.mz .mz-arch .ln { fill: none !important; stroke: #F4EFE6 !important; stroke-opacity: .5 !important; stroke-width: 1 !important; vector-effect: non-scaling-stroke !important; transition: stroke-opacity .6s ease !important; }
+html body.ia main.pg-majlis.mz .mz-arch .lat { opacity: .4 !important; transition: opacity .6s ease !important; }
+html body.ia main.pg-majlis.mz .mz-cu:hover .mz-arch .lat, html body.ia main.pg-majlis.mz .mz-cu:focus .mz-arch .lat, html body.ia main.pg-majlis.mz .mz-cu:focus-within .mz-arch .lat { opacity: .95 !important; }
+html body.ia main.pg-majlis.mz .mz-cu:hover .mz-arch .ln, html body.ia main.pg-majlis.mz .mz-cu:focus .mz-arch .ln { stroke-opacity: .8 !important; }
+html body.ia main.pg-majlis.mz .mz-cu-b { flex: 1 1 auto !important; padding: clamp(20px, 1.8vw, 28px) clamp(18px, 1.7vw, 26px) clamp(26px, 2.2vw, 34px) !important; border: 1px solid rgba(244, 239, 230, .5) !important; border-top: 0 !important; }
+html body.ia main.pg-majlis.mz h3.mz-cu-t { margin: 0 !important; min-height: 2.3em !important; font-family: var(--mz-serif) !important; font-weight: 400 !important; font-size: clamp(26px, 1.9vw, 28px) !important; line-height: 1.15 !important; letter-spacing: normal !important; text-transform: none !important; color: var(--mz-ink) !important; }
+html body.ia main.pg-majlis.mz .mz-cu-p { margin: 12px 0 0 !important; font-family: var(--mz-sans) !important; font-weight: 300 !important; font-size: 17px !important; line-height: 1.6 !important; letter-spacing: normal !important; text-transform: none !important; color: var(--mz-text) !important; }
+@media (max-width: 1199px) {
+  html body.ia main.pg-majlis.mz .mz-cus { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 30px 20px !important; }
+  html body.ia main.pg-majlis.mz h3.mz-cu-t { min-height: 0 !important; }
+}
+@media (max-width: 599px) {
+  html body.ia main.pg-majlis.mz .mz-cus { grid-template-columns: minmax(0, 1fr) !important; gap: 26px !important; }
+  html body.ia main.pg-majlis.mz .mz-arch { height: 200px !important; overflow: hidden !important; }
+  html body.ia main.pg-majlis.mz .mz-cu-b { border-top: 1px solid rgba(244, 239, 230, .28) !important; }
+  html body.ia main.pg-majlis.mz .mz-cu-b { padding: 20px 20px 26px !important; }
+  html body.ia main.pg-majlis.mz .mz-cu-p { font-size: 16.5px !important; }
+}
+
+/* ---------- 5. what a seat gives: four photograph panels in one row; the open one widens ---------- */
+html body.ia main.pg-majlis.mz .mz-seat { padding-top: clamp(24px, 3vw, 56px) !important; }
+html body.ia main.pg-majlis.mz .mz-seat .mz-h2 { margin-top: 22px !important; }
+html body.ia main.pg-majlis.mz .mz-acc { display: flex !important; gap: clamp(8px, .8vw, 12px) !important; height: clamp(440px, 37vw, 580px) !important; margin-top: clamp(36px, 3.8vw, 60px) !important; }
+html body.ia main.pg-majlis.mz .mz-pan { position: relative !important; flex: 1 1 0 !important; min-width: 0 !important; margin: 0 !important; overflow: hidden !important; background: #151412 !important; cursor: pointer !important; transition: flex-grow .8s var(--mz-ease) !important; }
+html body.ia main.pg-majlis.mz .mz-pan.is-open { flex-grow: 3 !important; cursor: default !important; }
+html body.ia main.pg-majlis.mz .mz-pan > img { position: absolute !important; inset: 0 !important; display: block !important; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover !important; filter: grayscale(1) contrast(1.05) brightness(.8) !important; }
+html body.ia main.pg-majlis.mz .mz-pan-shade { position: absolute !important; inset: 0 !important; background: linear-gradient(to top, rgba(11, 11, 9, .94) 0%, rgba(11, 11, 9, .72) 34%, rgba(11, 11, 9, .5) 100%) !important; transition: opacity .8s ease !important; }
+html body.ia main.pg-majlis.mz .mz-pan-shade::after { content: '' !important; position: absolute !important; inset: 0 !important; border: 1px solid rgba(244, 239, 230, .22) !important; }
+html body.ia main.pg-majlis.mz .mz-pan.is-open .mz-pan-shade { opacity: .78 !important; }
+html body.ia main.pg-majlis.mz .mz-pan-v { position: absolute !important; left: clamp(18px, 1.8vw, 30px) !important; bottom: clamp(20px, 2vw, 30px) !important; writing-mode: vertical-rl !important; transform: rotate(180deg) !important; font-family: var(--mz-serif) !important; font-weight: 400 !important; font-size: clamp(25px, 1.95vw, 30px) !important; line-height: 1.15 !important; letter-spacing: normal !important; text-transform: none !important; white-space: nowrap !important; color: var(--mz-ink) !important; opacity: 1 !important; transition: opacity .35s ease .3s !important; }
+html body.ia main.pg-majlis.mz .mz-pan.is-open .mz-pan-v { opacity: 0 !important; transition: opacity .15s ease !important; }
+html body.ia main.pg-majlis.mz .mz-pan-c { position: absolute !important; left: clamp(18px, 1.8vw, 30px) !important; bottom: clamp(20px, 2vw, 30px) !important; width: clamp(260px, 36vw, 520px) !important; opacity: 0 !important; transition: opacity .2s ease !important; }
+html body.ia main.pg-majlis.mz .mz-pan.is-open .mz-pan-c { opacity: 1 !important; transition: opacity .7s ease .35s !important; }
+html body.ia main.pg-majlis.mz h3.mz-pan-t { margin: 0 !important; min-height: 0 !important; font-family: var(--mz-serif) !important; font-weight: 400 !important; font-size: clamp(26px, 2.1vw, 32px) !important; line-height: 1.15 !important; letter-spacing: normal !important; text-transform: none !important; white-space: nowrap !important; color: var(--mz-ink) !important; }
+html body.ia main.pg-majlis.mz .mz-pan-p { margin: 12px 0 0 !important; max-width: 30em !important; font-family: var(--mz-sans) !important; font-weight: 300 !important; font-size: 17px !important; line-height: 1.6 !important; letter-spacing: normal !important; text-transform: none !important; color: var(--mz-ink) !important; }
+html body.ia main.pg-majlis.mz .mz-pan-b { position: absolute !important; inset: 0 !important; display: block !important; width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; -webkit-appearance: none !important; appearance: none !important; cursor: pointer !important; outline-offset: -6px !important; }
+html body.ia main.pg-majlis.mz .mz-pan.is-open .mz-pan-b { cursor: default !important; }
+@media (max-width: 1199px) {
+  html body.ia main.pg-majlis.mz .mz-acc { flex-direction: column !important; height: auto !important; gap: 12px !important; }
+  html body.ia main.pg-majlis.mz .mz-pan, html body.ia main.pg-majlis.mz .mz-pan.is-open { flex: none !important; min-height: 240px !important; cursor: default !important; }
+  html body.ia main.pg-majlis.mz .mz-pan .mz-pan-shade { opacity: .86 !important; }
+  html body.ia main.pg-majlis.mz .mz-pan .mz-pan-v { display: none !important; }
+  html body.ia main.pg-majlis.mz .mz-pan .mz-pan-c { position: relative !important; left: auto !important; bottom: auto !important; width: auto !important; padding: 110px 20px 22px !important; opacity: 1 !important; }
+  html body.ia main.pg-majlis.mz .mz-pan .mz-pan-t { white-space: normal !important; font-size: 26px !important; }
+  html body.ia main.pg-majlis.mz .mz-pan .mz-pan-p { font-size: 16.5px !important; }
+  html body.ia main.pg-majlis.mz .mz-pan .mz-pan-b { display: none !important; }
+}
+
+/* ---------- 6. the invitation ---------- */
+html body.ia main.pg-majlis.mz .mz-invite { padding-top: clamp(72px, 8vw, 140px) !important; }
+html body.ia main.pg-majlis.mz .mz-invite-head { text-align: center !important; }
+html body.ia main.pg-majlis.mz .mz-invite-head .mz-h2 { margin-top: 22px !important; font-size: clamp(40px, 5vw, 80px) !important; }
+html body.ia main.pg-majlis.mz .mz-invite-line { margin: 22px auto 0 !important; max-width: 32em !important; font-family: var(--mz-sans) !important; font-weight: 300 !important; font-size: clamp(16.5px, 1.25vw, 18.5px) !important; line-height: 1.65 !important; letter-spacing: normal !important; text-transform: none !important; color: var(--mz-text) !important; }
+html body.ia main.pg-majlis.mz .mz-invite-login { margin: 18px 0 0 !important; }
+html body.ia main.pg-majlis.mz .mz-card { position: relative !important; max-width: 1180px !important; margin: clamp(44px, 4.6vw, 72px) auto 0 !important; padding: clamp(12px, 1.5vw, 20px) !important; border: 1px solid var(--mz-line2) !important; background: var(--mz-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M20 0L40 20L20 40L0 20ZM5.86 5.86H34.14V34.14H5.86ZM20 11.6L28.4 20L20 28.4L11.6 20ZM14.06 14.06H25.94V25.94H14.06Z' fill='none' stroke='%23F4EFE6' stroke-opacity='.3' stroke-width='.8'/%3E%3C/svg%3E") 50% 0 / 40px 40px repeat !important; }
+html body.ia main.pg-majlis.mz .mz-card .form-panel { margin-top: 0 !important; outline: 1px solid rgba(11, 11, 9, .42) !important; outline-offset: -9px !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html body.ia main.pg-majlis.mz :is(.mz-threshold, .mz-sec, .mz-invite-head) :is(*, *::before, *::after) { transition: none !important; animation: none !important; }
+  html body.ia main.pg-majlis.mz .mz-fade { opacity: 1 !important; transform: none !important; }
+  html body.ia main.pg-majlis.mz .mz-plan .mz-g :is(.ln, .wash, .pt, .halo), html body.ia main.pg-majlis.mz .mz-grps .mz-grp { transition: none !important; }
+}
+
+/* the photograph strip moves sideways while held on screen (Shayan 28 Nov): wider frames, about two and a half in view */
+@media (min-width: 901px) {
+  html body.ia main.pg-majlis.mz .mz-strip.mz-run { position: relative !important; }
+  html body.ia main.pg-majlis.mz .mz-strip.mz-run .mz-pin { position: relative !important; overflow: visible !important; }
+  html body.ia main.pg-majlis.mz { overflow-x: clip !important; }
+  html body.ia main.pg-majlis.mz .mz-strip.mz-run .mz-track { display: flex !important; gap: clamp(20px, 2vw, 32px) !important; will-change: transform; }
+  html body.ia main.pg-majlis.mz .mz-strip.mz-run .mz-frame { flex: none !important; width: calc((var(--container) - 2 * clamp(20px, 2vw, 32px)) / 2.6) !important; }
+  html body.ia main.pg-majlis.mz .mz-strip.mz-run .mz-frame figure img, html body.ia main.pg-majlis.mz .mz-strip.mz-run .mz-frame figure > div { max-height: 62vh; }
+}
+
+/* customs: a real section heading, a numeral and a fine rule in each arch, centred, lighter lattice (Shayan 28 Nov) */
+html body.ia main.pg-majlis.mz .mz-cu-head { margin: 0 0 clamp(40px, 4vw, 64px) !important; }
+html body.ia main.pg-majlis.mz .mz-cu-h2 { margin: 14px 0 0 !important; font-family: var(--mz-serif) !important; font-weight: 400 !important; font-size: clamp(36px, 3.4vw, 52px) !important; line-height: 1.08 !important; letter-spacing: normal !important; text-transform: none !important; color: var(--mz-ink) !important; }
+html body.ia main.pg-majlis.mz .mz-arch .lat { opacity: .22 !important; }
+html body.ia main.pg-majlis.mz .mz-cu-b { text-align: center !important; padding-top: clamp(26px, 2.4vw, 36px) !important; }
+html body.ia main.pg-majlis.mz .mz-cu-n { display: block !important; font-family: var(--mz-sans) !important; font-size: 12px !important; font-weight: 500 !important; letter-spacing: .26em !important; color: var(--mz-meta) !important; }
+html body.ia main.pg-majlis.mz h3.mz-cu-t { min-height: 2.3em !important; margin-top: 12px !important; font-size: clamp(24px, 1.75vw, 27px) !important; line-height: 1.15 !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+html body.ia main.pg-majlis.mz .mz-cu-p { position: relative !important; margin-top: 18px !important; padding-top: 18px !important; color: var(--mz-text) !important; }
+html body.ia main.pg-majlis.mz .mz-cu-p::before { content: "" !important; position: absolute !important; left: 50% !important; top: 0 !important; width: 36px !important; height: 1px !important; transform: translateX(-50%) !important; background: rgba(244, 239, 230, .45) !important; }
+
+/* the whole arch lights together on hover: the arch line and the box below it, with a soft glow (Shayan 28 Nov) */
+html body.ia main.pg-majlis.mz .mz-cu-b { transition: border-color .5s ease, box-shadow .5s ease !important; }
+html body.ia main.pg-majlis.mz .mz-arch { transition: filter .5s ease !important; }
+html body.ia main.pg-majlis.mz .mz-cu:is(:hover, :focus, :focus-within) .mz-arch .ln { stroke-opacity: .95 !important; }
+html body.ia main.pg-majlis.mz .mz-cu:is(:hover, :focus, :focus-within) .mz-arch { filter: drop-shadow(0 0 4px rgba(255, 255, 255, .35)) !important; }
+html body.ia main.pg-majlis.mz .mz-cu:is(:hover, :focus, :focus-within) .mz-cu-b { border-color: rgba(244, 239, 230, .95) !important; }
+
+/* arches: the arch line and the box below it meet without a break (no slice scaling, 1px overlap) (Shayan 28 Nov) */
+@media (min-width: 391px) {
+  html body.ia main.pg-majlis.mz .mz-arch { aspect-ratio: 300 / 250 !important; height: auto !important; }
+}
+html body.ia main.pg-majlis.mz .mz-cu-b { margin-top: -1px !important; }
+
+/* arches as one outline: the curve is drawn in the SVG; the straight sides and the foot are one CSS frame from the
+   springing point of the curve to the bottom, so no join shows (Shayan 28 Nov) */
+@media (min-width: 391px) {
+  html body.ia main.pg-majlis.mz .mz-cu { position: relative !important; container-type: inline-size; }
+  html body.ia main.pg-majlis.mz .mz-cu::after { content: "" !important; position: absolute !important; left: 0 !important; right: 0 !important; top: calc(140cqw / 3 - .5px) !important; bottom: 0 !important; border: 1px solid rgba(244, 239, 230, .5) !important; border-top: 0 !important; pointer-events: none !important; transition: border-color .5s ease !important; }
+  html body.ia main.pg-majlis.mz .mz-cu-b, html body.ia main.pg-majlis.mz .mz-cu:is(:hover, :focus, :focus-within) .mz-cu-b { border-color: transparent !important; }
+  html body.ia main.pg-majlis.mz .mz-cu:is(:hover, :focus, :focus-within)::after { border-color: rgba(244, 239, 230, .95) !important; }
+}
+
+/* arches: the lattice is a still, crisp tile clipped to the arch, so it never shifts or shimmers while scrolling or on
+   hover; the glow is a change of line strength only (Shayan 28 Nov) */
+html body.ia main.pg-majlis.mz .mz-cu { position: relative !important; }
+html body.ia main.pg-majlis.mz .mz-alat { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; aspect-ratio: 300 / 250 !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M15 0L30 15L15 30L0 15ZM4.39 4.39H25.61V25.61H4.39ZM15 8.7L21.3 15L15 21.3L8.7 15ZM10.55 10.55H19.45V19.45H10.55ZM-2.55 -2.55H2.55V2.55H-2.55ZM27.45 -2.55H32.55V2.55H27.45ZM-2.55 27.45H2.55V32.55H-2.55ZM27.45 27.45H32.55V32.55H27.45Z' fill='none' stroke='%23F4EFE6' stroke-width='.7'/%3E%3C/svg%3E") 50% 0 / 30px 30px repeat !important; clip-path: url(#mzArchBB) !important; -webkit-clip-path: url(#mzArchBB) !important; opacity: .22 !important; transition: opacity .5s ease !important; pointer-events: none !important; }
+html body.ia main.pg-majlis.mz .mz-cu:is(:hover, :focus, :focus-within) .mz-alat { opacity: .75 !important; }
+html body.ia main.pg-majlis.mz .mz-cu:is(:hover, :focus, :focus-within) .mz-arch { filter: none !important; }
+html body.ia main.pg-majlis.mz .mz-arch { position: relative !important; z-index: 1 !important; }
+@media (max-width: 390px) { html body.ia main.pg-majlis.mz .mz-alat { aspect-ratio: auto !important; height: 200px !important; } }
+
+/* arches, rebuilt (Shayan 28 Nov, "moves when clicked, misaligned, break in the curve"): the lattice sits inside each
+   SVG, which now scales uniformly, so the pattern is identical and centred in all four arches and never shifts on
+   hover, focus or click. The outer line is one SVG path down both sides to the foot of the arch; the CSS frame only
+   continues it on a straight line below, so no join falls on the curve. Hover changes line and lattice strength only. */
+html body.ia main.pg-majlis.mz .mz-alat { display: none !important; }
+html body.ia main.pg-majlis.mz .mz-arch { aspect-ratio: 300 / 250 !important; height: auto !important; overflow: visible !important; filter: none !important; transition: none !important; }
+html body.ia main.pg-majlis.mz .mz-cu:is(:hover, :focus, :focus-within) .mz-arch { filter: none !important; }
+html body.ia main.pg-majlis.mz .mz-arch .lat { opacity: .22 !important; transition: opacity .5s ease !important; }
+html body.ia main.pg-majlis.mz .mz-cu:is(:hover, :focus, :focus-within) .mz-arch .lat { opacity: .7 !important; }
+html body.ia main.pg-majlis.mz .mz-cu { outline: none !important; -webkit-tap-highlight-color: transparent; }
+html body.ia main.pg-majlis.mz .mz-cu { container-type: inline-size; }
+html body.ia main.pg-majlis.mz .mz-cu::after { content: "" !important; position: absolute !important; left: 0 !important; right: 0 !important; top: calc(250cqw / 3 - 1px) !important; bottom: 0 !important; border: 1px solid rgba(244, 239, 230, .5) !important; border-top: 0 !important; pointer-events: none !important; transition: border-color .5s ease !important; }
+html body.ia main.pg-majlis.mz .mz-cu:is(:hover, :focus, :focus-within)::after { border-color: rgba(244, 239, 230, .95) !important; }
+html body.ia main.pg-majlis.mz .mz-cu-b, html body.ia main.pg-majlis.mz .mz-cu:is(:hover, :focus, :focus-within) .mz-cu-b { border-color: transparent !important; }
+
+/* arch outline is one JS-drawn path (.mz-outline); the old SVG outer curve and the CSS side frame are retired (28 Nov) */
+html body.ia main.pg-majlis.mz .mz-arch .ln-o { display: none !important; }
+html body.ia main.pg-majlis.mz .mz-cu::after { content: none !important; display: none !important; }
+html body.ia main.pg-majlis.mz .mz-outline { position: absolute !important; left: 0 !important; top: 0 !important; overflow: visible !important; pointer-events: none !important; z-index: 2 !important; }
+html body.ia main.pg-majlis.mz .mz-outline path { fill: none !important; stroke: #F4EFE6 !important; stroke-width: 1 !important; stroke-opacity: .5 !important; transition: stroke-opacity .5s ease !important; shape-rendering: geometricPrecision; }
+html body.ia main.pg-majlis.mz .mz-cu:is(:hover, :focus, :focus-within) .mz-outline path { stroke-opacity: .95 !important; }
+
+/* The four groups as compact cards, like the homepage region cards (Shayan 28 Nov): no rules between them, each in
+   its own thin-edged box, name and one line, tighter so all four sit beside the plan without scrolling. */
+html body.ia main.pg-majlis.mz .mz-grps { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; align-content: center !important; }
+html body.ia main.pg-majlis.mz .mz-grp { margin: 0 !important; padding: 18px 22px !important; border: 1px solid rgba(244, 239, 230, .16) !important; border-top: 1px solid rgba(244, 239, 230, .16) !important; border-bottom: 1px solid rgba(244, 239, 230, .16) !important; background: rgba(244, 239, 230, .015) !important; transition: border-color .4s ease, background-color .4s ease !important; }
+html body.ia main.pg-majlis.mz .mz-grp::before, html body.ia main.pg-majlis.mz .mz-grp::after { content: none !important; display: none !important; }
+html body.ia main.pg-majlis.mz .mz-grp:is(:hover, :focus-within, .is-on, [aria-current]) { border-color: rgba(244, 239, 230, .5) !important; background: rgba(244, 239, 230, .035) !important; }
+html body.ia main.pg-majlis.mz .mz-grp-b { display: flex !important; align-items: baseline !important; gap: 14px !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; }
+html body.ia main.pg-majlis.mz .mz-grp-t { font-size: clamp(22px, 1.7vw, 26px) !important; line-height: 1.15 !important; }
+html body.ia main.pg-majlis.mz .mz-grp-p { margin: 8px 0 0 !important; padding: 0 0 0 calc(14px + 1.6em) !important; font-size: 15px !important; line-height: 1.55 !important; border: 0 !important; }

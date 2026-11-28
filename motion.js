@@ -20,7 +20,7 @@
     '.ni-head > *', '.ni-sec-head', '.ni-card', '.ni-feat', '.art-head > *', '.art-body > *', '.ni-band-txt > *',
     '.ed-hero .wrap > *', '.sec-grid > *', '.stage', '.bro', '.dl', '.oc', '.svc4 > *', '.serves'
   ].join(',');
-  var IMG = ['.hero-media', '.split-media', '.profile-photo', '.art-hero', '.ni-feat-img'].join(',');
+  var IMG = ['.hero-media', '.split-media', '.profile-photo', '.art-hero', '.ni-feat-img', '.ni-card-img'].join(',');
   var WORDS = ['.pg-head h1', '.nf h1', '.ni-head h1', '.ed-hero h1'].join(',');
   var LINE = ['.stat-row'].join(',');
   var STAGGER = ['.grid-2', '.grid-3', '.grid-4', '.stories', '.people', '.stat-row', '.ni-grid', '.smap', '.brochure-row', '.cta-facts', '.svc4'].join(',');
@@ -67,7 +67,7 @@
     entries.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  }, { rootMargin: '0px 0px 50px 0px', threshold: 0 });
   els.forEach(function (el) { io.observe(el); });
 
   // anything already scrolled past (anchor jumps, back navigation) is shown without waiting

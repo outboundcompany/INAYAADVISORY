@@ -3,30 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inaya Advisory | Equity Capital Raising for Private Markets</title>
-<meta name="description" content="Inaya Advisory is an independent capital raising firm. We introduce you to allocators we know personally, and to those actively deploying into raises like yours.">
+<title>Inaya Advisory | Equity Capital Raising and Advisory for Private Markets</title>
+<meta name="description" content="Inaya Advisory advises fund managers, sponsors and founders raising equity, and owners weighing a sale, with investors in North America, Europe and the Gulf.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.inayaadvisory.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inaya Advisory">
-<meta property="og:title" content="Inaya Advisory | Equity Capital Raising for Private Markets">
-<meta property="og:description" content="Inaya Advisory is an independent capital raising firm. We introduce you to allocators we know personally, and to those actively deploying into raises like yours.">
+<meta property="og:title" content="Inaya Advisory | Equity Capital Raising and Advisory for Private Markets">
+<meta property="og:description" content="Inaya Advisory advises fund managers, sponsors and founders raising equity, and owners weighing a sale, with investors in North America, Europe and the Gulf.">
 <meta property="og:url" content="https://www.inayaadvisory.com/">
 <meta property="og:image" content="https://www.inayaadvisory.com/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Inaya Advisory | Equity Capital Raising for Private Markets">
-<meta name="twitter:description" content="Inaya Advisory is an independent capital raising firm. We introduce you to allocators we know personally, and to those actively deploying into raises like yours.">
+<meta name="twitter:title" content="Inaya Advisory | Equity Capital Raising and Advisory for Private Markets">
+<meta name="twitter:description" content="Inaya Advisory advises fund managers, sponsors and founders raising equity, and owners weighing a sale, with investors in North America, Europe and the Gulf.">
 <meta name="twitter:image" content="https://www.inayaadvisory.com/images/og.jpg">
 <link rel="preload" href="/fonts/Marcellus-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/DMSans-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=10">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="styles.css?v=123">
-<link rel="stylesheet" href="/inaya.css?v=26">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Inaya Advisory","legalName":"Inaya LLC","url":"https://www.inayaadvisory.com/","logo":"https://www.inayaadvisory.com/favicon.svg","email":"capital@inayaadvisory.com","sameAs":["https://www.linkedin.com/company/inaya-advisory"]}</script>
+<link rel="stylesheet" href="styles.css?v=123b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://www.inayaadvisory.com/#organization","name":"Inaya Advisory","legalName":"Inaya LLC","url":"https://www.inayaadvisory.com/","logo":"https://www.inayaadvisory.com/favicon.svg","image":"https://www.inayaadvisory.com/images/og.jpg","email":"capital@inayaadvisory.com","contactPoint":{"@type":"ContactPoint","contactType":"business enquiries","email":"capital@inayaadvisory.com"},"sameAs":["https://www.linkedin.com/company/inaya-advisory"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Inaya Advisory","url":"https://www.inayaadvisory.com/","publisher":{"@id":"https://www.inayaadvisory.com/#organization"}}</script>
 <!-- ix:head -->
-<link rel="stylesheet" href="/footer.css?v=8">
-<link rel="stylesheet" href="/shell.css?v=54">
+<link rel="stylesheet" href="/footer.css?v=7">
+<link rel="stylesheet" href="/shell.css?v=175">
 <script>(function(d){d.classList.add("rv-js");setTimeout(function(){if(!d.classList.contains("rv-ready"))d.classList.add("rv-done")},2500)})(document.documentElement)</script>
 <!-- /ix:head -->
 </head>
@@ -56,7 +56,7 @@
     var navEntry = performance.getEntriesByType('navigation')[0];
     if (navEntry && navEntry.type === 'reload') internalNav = false; // reloads always replay the intro
   } catch (e) {}
-  if (internalNav || reduced) {
+  if (internalNav || reduced || /[?&]noloader\b/.test(location.search)) {
     loader.parentNode.removeChild(loader);
     return;
   }
@@ -76,6 +76,18 @@
   }, 2700);
 })();
 </script>
+<style>
+/* Loader exactly as live on inayaadvisory.com (Shayan 28 Nov): strokes wipe in, then the curtain lifts.
+   Undo the later shell.css section-11 dot-loader overrides. */
+html body .loader { animation: none; }
+html body .loader-curtain { background: #000; animation: loaderLift 0.7s cubic-bezier(0.77, 0, 0.18, 1) 1.9s forwards; }
+html body .loader .loader-mark { opacity: 1; animation: none; }
+html body .loader .lm-bar, html body .loader .lm-bracket { transform-box: fill-box; transform-origin: center; clip-path: inset(100% 0 0 0); animation: lmWipe 0.55s cubic-bezier(0.4, 0, 0.2, 1) var(--dl, 0s) forwards; }
+html body .loader .lm-left, html body .loader .lm-right { animation-name: lmWipeRot; }
+html.has-intro { --intro-delay: 2.3s; }
+html.has-intro header.ix-hdr { animation: ixDrop .8s ease 2.1s forwards; }
+html.has-intro body.home .hero-mark-stack { animation: ixDrop .9s var(--ease-soft) 2.3s forwards; }
+</style>
 
 <!-- ix:header -->
 <a class="ix-skip" href="#ix-content">Skip to content</a>
@@ -84,17 +96,18 @@
     <a class="ix-mark" href="/" aria-label="Inaya Advisory, home">INAYA ADVISORY</a>
     <div class="ix-right">
       <nav class="ix-nav" aria-label="Main">
-        <ul class="ix-menu"><li class="ix-item ix-item--link"><a class="ix-top" href="/firm">The Firm</a></li><li class="ix-item ix-item--link"><a class="ix-top" href="/how-we-work">How we work</a></li><li class="ix-item ix-item--link"><a class="ix-top" href="/insights">Insights</a></li></ul>
+        <ul class="ix-menu"><li class="ix-item ix-item--drop" data-ix-item><a class="ix-top" href="/firm" aria-expanded="false" aria-controls="ix-p-firm">The Firm<span class="ix-chev" aria-hidden="true"></span></a><div class="ix-panel" id="ix-p-firm" role="region" aria-label="The Firm"><div class="ix-panel-in"><div class="ix-cols"><div class="ix-col"><p class="ix-h">The Firm</p><ul><li><a href="/firm"><span class="ix-c-img" style="background-image:url(/images/library/lux-pantheon-dome-portrait-1200.webp)" aria-hidden="true"></span><span class="ix-c-t">Overview</span></a></li><li><a href="/our-people"><span class="ix-c-img" style="background-image:url(/images/library/lux-pitti-chandelier-portrait-1200.webp)" aria-hidden="true"></span><span class="ix-c-t">Our People</span></a></li><li><a href="/our-principles"><span class="ix-c-img" style="background-image:url(/images/color/ac-re-residential-dusk-1200.webp)" aria-hidden="true"></span><span class="ix-c-t">Our Principles</span></a></li><li><a href="/mandate-selection"><span class="ix-c-img" style="background-image:url(/images/library/lux-sounion-temple-portrait-1200.webp)" aria-hidden="true"></span><span class="ix-c-t">Mandate Review</span></a></li></ul></div></div></div></div></li><li class="ix-item ix-item--drop" data-ix-item><a class="ix-top" href="/what-we-do" aria-expanded="false" aria-controls="ix-p-services">What We Do<span class="ix-chev" aria-hidden="true"></span></a><div class="ix-panel" id="ix-p-services" role="region" aria-label="What We Do"><div class="ix-panel-in"><div class="ix-cols"><div class="ix-col"><p class="ix-h">What We Do</p><ul><li><a href="/what-we-do"><span class="ix-c-img" style="background-image:url(/images/library/lux-stpeter-colonnade-portrait-1200.webp)" aria-hidden="true"></span><span class="ix-c-t">Overview</span></a></li><li><a href="/capital-raising"><span class="ix-c-img" style="background-image:url(/images/library/lux-trabucco-staircase-portrait-1200.webp)" aria-hidden="true"></span><span class="ix-c-t">Capital Raising</span></a></li><li><a href="/mergers-acquisitions"><span class="ix-c-img" style="background-image:url(/images/library/lux-aumale-arches-portrait-1200.webp)" aria-hidden="true"></span><span class="ix-c-t">M&amp;A</span></a></li></ul></div></div></div></div></li><li class="ix-item ix-item--link"><a class="ix-top" href="/majlis">The Majlis</a></li></ul>
       </nav>
-      <a class="ix-cta" href="/contact">Start a conversation</a>
+      <a class="ix-cta" href="/mandateconsultation">Partner With Us</a>
       <button class="ix-burger" type="button" aria-expanded="false" aria-controls="ix-mnav" aria-label="Menu"><span></span><span></span></button>
     </div>
   </div>
   <div class="ix-mnav" id="ix-mnav" role="dialog" aria-modal="true" aria-label="Menu">
     <nav class="ix-mnav-in" aria-label="Main">
-      <div class="ix-macc ix-macc--link"><a class="ix-mtop" href="/firm"><span>The Firm</span></a></div><div class="ix-macc ix-macc--link"><a class="ix-mtop" href="/how-we-work"><span>How we work</span></a></div><div class="ix-macc ix-macc--link"><a class="ix-mtop" href="/insights"><span>Insights</span></a></div>
+      <div class="ix-macc ix-macc--drop"><button class="ix-mtop" type="button" aria-expanded="false" aria-controls="ix-m-firm"><span>The Firm</span><span class="ix-pm" aria-hidden="true"></span></button><div class="ix-mpanel" id="ix-m-firm"><div class="ix-mpanel-in"><div class="ix-mgrp"><ul><li><a href="/firm">Overview</a></li><li><a href="/our-people">Our People</a></li><li><a href="/our-principles">Our Principles</a></li><li><a href="/mandate-selection">Mandate Review</a></li></ul></div></div></div></div><div class="ix-macc ix-macc--drop"><button class="ix-mtop" type="button" aria-expanded="false" aria-controls="ix-m-services"><span>What We Do</span><span class="ix-pm" aria-hidden="true"></span></button><div class="ix-mpanel" id="ix-m-services"><div class="ix-mpanel-in"><div class="ix-mgrp"><ul><li><a href="/what-we-do">Overview</a></li><li><a href="/capital-raising">Capital Raising</a></li><li><a href="/mergers-acquisitions">Mergers and Acquisitions</a></li></ul></div></div></div></div><div class="ix-macc ix-macc--link"><a class="ix-mtop" href="/majlis"><span>The Majlis</span></a></div>
       <div class="ix-mfoot">
-        <a class="ix-cta ix-cta--block" href="/contact">Start a conversation</a>
+        <a class="ix-cta ix-cta--block" href="/mandateconsultation">Partner With Us</a>
+        <a class="ix-mmail ph-hide" href="mailto:capital@inayaadvisory.com">capital@inayaadvisory.com</a>
       </div>
     </nav>
   </div>
@@ -103,104 +116,256 @@
 <div id="ix-content" tabindex="-1"></div>
 <!-- /ix:header -->
 
-<!-- Hero (black, left-aligned, giant outline mark right) -->
+<!-- Section 01: Hero (black, left-aligned; the original faint pillar lines at the right edge, with a few slow points of light on them) -->
 <div class="hero-stack">
   <svg class="hero-mark-bg hero-mark-stack" viewBox="0 0 200 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="40" y1="0" x2="40" y2="280"/><line x1="56" y1="0" x2="56" y2="280"/><line x1="70" y1="0" x2="70" y2="280"/><line x1="80" y1="0" x2="80" y2="280"/><line x1="95" y1="0" x2="95" y2="280"/><line x1="105" y1="0" x2="105" y2="280"/><line x1="120" y1="0" x2="120" y2="280"/><line x1="130" y1="0" x2="130" y2="280"/><line x1="144" y1="0" x2="144" y2="280"/><line x1="160" y1="0" x2="160" y2="280"/></svg>
 <header class="hero hero-dark">
   <div class="wrap">
-    <div class="label" data-reveal style="--reveal-delay: calc(var(--intro-delay) - 0.1s)">Independent capital raising firm</div>
-    <h1><span class="w" style="--i:0">Equity</span> <span class="w" style="--i:1">Capital</span> <span class="w" style="--i:2">Raising</span> <span class="w" style="--i:3">for</span> <span class="w" style="--i:4">Private</span> <span class="w" style="--i:5">Markets.</span></h1>
-    <p data-reveal style="--reveal-delay: calc(var(--intro-delay) + 0.5s)">We introduce you to allocators we know personally, and to those actively deploying into raises like yours. We work with you until the capital is committed.</p>
-    <div class="btn-row hm-btns" data-reveal style="--reveal-delay: calc(var(--intro-delay) + 0.7s)"><a class="btn" href="/contact">Start a conversation</a><a class="btn" href="/majlis">For investors</a></div>
+    <div class="label hero-in">The Layer Above The Rolodex</div>
+    <h1><span class="w" style="--i:0">Equity</span> <span class="w" style="--i:1">capital</span> <span class="w" style="--i:2">raising</span> <span class="w" style="--i:3">and</span> <span class="w" style="--i:4">advisory</span> <span class="w" style="--i:5">for</span> <span class="w" style="--i:6">private</span> <span class="w" style="--i:7">markets.</span></h1>
+    <p class="hero-in">Inaya Advisory advises fund managers, sponsors and founders on equity raises of US$50 million and above, and advises owners on the sale of a business.</p>
+    <div class="btn-row hero-in"><a class="btn" href="/mandateconsultation">Submit a Mandate</a></div>
   </div>
 </header>
+<!-- Find your path: audience router (13 Nov) -->
+<section class="ar-sec" aria-labelledby="ar-t">
+  <div class="wrap">
+    <div class="label" id="ar-t">Who We Work With</div>
+    <div class="ar-grid">
+      <a class="ar-card" href="/capital-raising"><span class="ar-k">01</span><span class="ar-h">For managers and sponsors raising capital</span><span class="ar-p">A full capital raising mandate, from positioning and materials to investor commitments.</span><span class="ar-arrow" aria-hidden="true"></span></a>
+      <a class="ar-card" href="/mergers-acquisitions"><span class="ar-k">02</span><span class="ar-h">For owners weighing a sale</span><span class="ar-p">We advise owners on whether to sell, when to sell and which buyers to approach.</span><span class="ar-arrow" aria-hidden="true"></span></a>
+      <a class="ar-card" href="/majlis"><span class="ar-k">03</span><span class="ar-h">For investors and allocators</span><span class="ar-p">The Majlis is our private room for allocators, with a direct line to our senior team.</span><span class="ar-arrow" aria-hidden="true"></span></a>
+      <a class="ar-card" href="/mandateconsultation"><span class="ar-k">04</span><span class="ar-h">For partners and introducers</span><span class="ar-p">We work alongside advisers and introducers on a raise or a sale they are close to.</span><span class="ar-arrow" aria-hidden="true"></span></a>
+    </div>
+  </div>
+</section>
 </div>
 
-<!-- Full-bleed photo -->
-<div class="full-photo">
-  <img src="images/towers.webp" alt="Towers from below" loading="eager">
+
+
+<!-- Section 02: the towers photograph of the 17 Nov homepage, in the world map's dot language (dots.js, second block) -->
+<div class="wrap"><figure class="home-photo rv-img"><img src="images/library/lux-galleria-dome-1200.webp" srcset="images/library/lux-galleria-dome-1200.webp 1200w, images/library/lux-galleria-dome-2400.webp 2400w" sizes="(min-width:1440px) 1264px, 92vw" width="1200" height="500" alt="" loading="lazy" decoding="async" aria-hidden="true"></figure></div>
+
+<!-- Section 02c: The Firm -->
+<section class="divider-top" id="about">
+  <div class="wrap">
+    <!-- The Firm with the Senior Advisor (Shayan 28 Nov 2026): heading, then David Hunter's portrait directly below it,
+         the line from the Firm Deck, and the Partner With Us button, whose foot lines up with the foot of the figures. -->
+    <div class="label">Leadership</div>
+    <div class="abx">
+      <div class="abx-l">
+        <h2 data-reveal>Reviewed and run by the senior team.</h2>
+        <div class="sa-id"><img class="sa-ph" src="/images/david.webp" alt="David Hunter, Senior Advisor" width="816" height="632" loading="lazy" decoding="async"><div><span class="sa-name">David Hunter</span><span class="sa-role">Senior Advisor</span></div></div>
+        <p class="sa-p">He leads the senior team's review of every mandate. He led the investment programs of two US public retirement systems after twenty-four years in banking at Citi, SMBC and HSBC.</p>
+        <a class="btn about-cta sa-cta" href="/mandateconsultation">Partner With Us</a>
+      </div>
+      <div class="abx-r" data-reveal style="--reveal-delay:.15s">
+        <div class="abx-body">
+          <p>Each mandate is reviewed at the outset by the senior people who then run it, from the first read of the materials to investor relations after the close.</p>
+          <p>Inaya Advisory works in equity only: fund commitments, growth equity, real assets equity and the sale of a business. The scope and terms of each engagement are confirmed in writing before work begins.</p>
+        </div>
+        <div class="sa-nums">
+          <div class="sa-num"><span class="sa-n">Top quartile</span><span class="sa-k">TMRS returns two years running, a first for the system</span></div>
+          <div class="sa-num"><span class="sa-n">US$9B</span><span class="sa-k">Allocated to new external managers at TMRS</span></div>
+          <div class="sa-num"><span class="sa-n">US$20B</span><span class="sa-k">NDRIO assets under his leadership, from US$8B</span></div>
+          <div class="sa-num"><span class="sa-n">Power 100</span><span class="sa-k">Chief Investment Officer magazine, 2023</span></div>
+        </div>
+        <div class="sa-logos" aria-label="Senior Advisor's prior institutions">
+          <img src="/images/logos/inst-ndrio.webp" alt="North Dakota Retirement and Investment Office" height="34" width="178" loading="lazy" decoding="async">
+          <img src="/images/logos/inst-tmrs.webp" alt="Texas Municipal Retirement System" height="30" width="90" loading="lazy" decoding="async">
+          <img src="/images/logos/inst-hsbc.svg" alt="HSBC" height="20" width="74" loading="lazy" decoding="async">
+          <img src="/images/logos/inst-citi.svg" alt="Citi" height="24" loading="lazy" decoding="async" width="37">
+          <span class="sa-logo-t">SMBC</span>
+        </div>
+        <span class="sa-fine abx-fine">Figures reflect David Hunter's prior roles and are not transactions of Inaya Advisory.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 02b: Global Access: the dot map across the content width, then the statement beneath it -->
+<div class="split-section">
+  <div class="split-photo"><div class="dv" data-dots="map" aria-hidden="true"><canvas></canvas></div><span class="ga-pin ga-pin--na" data-reveal>North America</span><span class="ga-pin ga-pin--eu" data-reveal style="--reveal-delay:.15s">Europe</span><span class="ga-pin ga-pin--gulf" data-reveal style="--reveal-delay:.3s">The Gulf</span></div>
+  <div class="split-panel" data-reveal>
+    <div class="ga-left">
+    <div class="label">Coverage by Region</div>
+    <h2>Investor coverage by region.</h2>
+    <p class="ga-p">We hold standing relationships with pension funds, sovereign wealth funds, endowments, family offices and private wealth principals in North America, Europe and the Gulf. A raise is presented to this network first. Our origination research then extends the approach to further investors in each region. It tracks fund closes, new mandates, allocation changes and liquidity events across North America, Europe and the Gulf.</p>
+    </div>
+    <div class="ga-regions">
+      <button class="ga-region" type="button" data-region="ga-na" aria-haspopup="dialog"><span class="ga-r-n">North America</span><span class="ga-r-l">US public pensions, family offices, endowments and foundations.</span><span class="ga-r-more">Read more</span></button>
+      <button class="ga-region" type="button" data-region="ga-eu" aria-haspopup="dialog"><span class="ga-r-n">Europe</span><span class="ga-r-l">Pension funds, family offices and private wealth.</span><span class="ga-r-more">Read more</span></button>
+      <button class="ga-region" type="button" data-region="ga-gulf" aria-haspopup="dialog"><span class="ga-r-n">The Gulf</span><span class="ga-r-l">Family offices, private wealth principals and sovereign funds.</span><span class="ga-r-more">Read more</span></button>
+    </div>
+  </div>
 </div>
+<div class="ga-modal" id="ga-na" role="dialog" aria-modal="true" aria-labelledby="ga-na-t" hidden><div class="ga-modal-box" tabindex="-1"><button class="ga-x ga-close" type="button" aria-label="Close"></button><div class="ga-modal-copy"><div class="ga-modal-head"><p class="label">Coverage by Region</p><h3 id="ga-na-t">North America</h3></div><div class="ga-modal-body"><p>We hold established investor relationships with chief investment officers and investment staff at US public and corporate pension plans, endowments and foundations, and with family offices and private wealth principals across North America. Our Senior Advisor has spent close to forty years in institutional capital in this market, including leading the investment programs of two US public retirement systems.</p><p>US public plans approve in stages. The board sets an allocation target, investment staff run diligence, a consultant often reviews the manager and the board approves the commitment. Our Senior Advisor has worked inside this process, and we prepare the materials and answers that each stage requires before a raise reaches it.</p><p>Corporate plans, endowments and foundations each follow their own committees and review calendars, and we time every approach to the calendar of the investor concerned.</p><p>Family offices and private wealth principals in North America increasingly invest alongside institutions, with shorter review cycles and an interest in direct exposure next to a fund commitment. We bring them in where the structure of the raise allows.</p><p>A raise begins with the relationships we hold. Our origination research then identifies further plans, endowments and family offices whose current allocations and recent commitments fit the mandate.</p></div></div><div class="ga-modal-map"><div class="dv" data-dots="region" data-region="na" aria-hidden="true"><canvas></canvas></div></div></div></div>
+<div class="ga-modal" id="ga-eu" role="dialog" aria-modal="true" aria-labelledby="ga-eu-t" hidden><div class="ga-modal-box" tabindex="-1"><button class="ga-x ga-close" type="button" aria-label="Close"></button><div class="ga-modal-copy"><div class="ga-modal-head"><p class="label">Coverage by Region</p><h3 id="ga-eu-t">Europe</h3></div><div class="ga-modal-body"><p>We hold established investor relationships with investment heads at pension funds, single and multi-family offices and private wealth principals across Europe.</p><p>European family offices range from single families investing their own capital to multi-family offices managing the wealth of several. Many invest both in funds and directly in companies, and most commit to a new manager through someone they already trust.</p><p>European pension investors and family offices often hold capital in different currencies and under different regulatory regimes. We prepare the materials and terms for each jurisdiction we approach, with those differences taken into account.</p><p>Many European investors prefer an established relationship before a first commitment. Our standing relationships allow a raise to be introduced on that basis.</p><p>European pension investors review a new manager over several months and place weight on governance, reporting and how the strategy fits their existing book. We prepare the manager's answers on each of these points before the first meeting.</p><p>Our origination research identifies further European investors whose mandates fit each raise, including investors new to the manager. We add them to the order of approach alongside our standing relationships.</p></div></div><div class="ga-modal-map"><div class="dv" data-dots="region" data-region="eu" aria-hidden="true"><canvas></canvas></div></div></div></div>
+<div class="ga-modal" id="ga-gulf" role="dialog" aria-modal="true" aria-labelledby="ga-gulf-t" hidden><div class="ga-modal-box" tabindex="-1"><button class="ga-x ga-close" type="button" aria-label="Close"></button><div class="ga-modal-copy"><div class="ga-modal-head"><p class="label">Coverage by Region</p><h3 id="ga-gulf-t">The Gulf</h3></div><div class="ga-modal-body"><p>Our Gulf coverage spans family offices, private wealth principals and sovereign funds.</p><p>Sovereign funds invest national reserves for a state and its citizens, often across generations. Several of the most active investors in private markets are in the Gulf, and they invest with large internal teams and clear sector priorities.</p><p>Gulf investors expect a manager to understand their priorities before the first meeting, including the sectors they are building at home and how a commitment can support them. We prepare each raise with those priorities in view.</p><p>Our introductions in the Gulf are made directly, and we remain in each conversation through diligence and the negotiation of terms.</p><p>Gulf family offices often invest alongside a fund as well as in it. They look at how much capital a strategy can take and at the direct opportunities that come with it, and a manager approaching them needs to be prepared on both.</p><p>Our origination research maps which Gulf investors are active in each strategy at the time of a raise.</p></div></div><div class="ga-modal-map"><div class="dv" data-dots="region" data-region="gulf" aria-hidden="true"><canvas></canvas></div></div></div></div>
 
-<main class="fx hm-fx">
-<section class="fx-sec" id="team"><div class="wrap">
-  <div class="fx-head">
-    <div><h2 class="fx-h2">Team</h2></div>
-    <p class="fx-head-p"><a class="fx-more-link" href="/firm">Read more about the firm</a></p>
+<!-- Section 02e: Network Profiles marquee -->
+<section class="network-band divider-top">
+  <div class="wrap"><div class="label">Our Network Profiles</div></div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="chip">Sovereign Wealth Funds</span><span class="chip">Family Offices</span><span class="chip">Pension Funds &amp; Endowments</span><span class="chip">Institutional Allocators</span><span class="chip">Institutional Asset Managers</span><span class="chip">Private Equity Funds</span><span class="chip">Venture Capital Funds</span><span class="chip">Private Wealth</span><span class="chip">Sovereign Wealth Funds</span><span class="chip">Family Offices</span><span class="chip">Pension Funds &amp; Endowments</span><span class="chip">Institutional Allocators</span><span class="chip">Institutional Asset Managers</span><span class="chip">Private Equity Funds</span><span class="chip">Venture Capital Funds</span><span class="chip">Private Wealth</span>
+    </div>
   </div>
-  <div class="fx-people">
-    <article class="fx-person" data-reveal>
-      <figure class="fx-ph"><img src="/images/david.webp" alt="David Hunter, Senior Advisor" loading="eager" decoding="async"></figure>
-      <div class="fx-person-id"><h3 class="fx-name">David Hunter</h3><p class="fx-role">Senior Advisor</p></div>
-      <p class="fx-bio">Takes your raise to the institutions and allocators he has worked with for 40 years.</p>
-      <p class="fx-more"></p>
-    </article>
-    <article class="fx-person" data-reveal>
-      <figure class="fx-ph"><img src="/images/anas-ansar.webp" alt="Anas Ansar, Managing Partner" loading="eager" decoding="async"></figure>
-      <div class="fx-person-id"><h3 class="fx-name">Anas Ansar</h3><p class="fx-role">Managing Partner</p></div>
-      <p class="fx-bio">Runs every signed mandate through to the close, and leads Inaya's origination.</p>
-      <p class="fx-more"></p>
-    </article>
-    <article class="fx-person" data-reveal>
-      <figure class="fx-ph"><img src="/images/abbas-chothia-2.webp" alt="Abbas Chothia, Client Advisor" loading="eager" decoding="async"></figure>
-      <div class="fx-person-id"><h3 class="fx-name">Abbas Chothia</h3><p class="fx-role">Client Advisor</p></div>
-      <p class="fx-bio">Your first point of contact. A former business owner and operator who has sat on both sides of the table.</p>
-      <p class="fx-more"></p>
-    </article>
-    <article class="fx-person" data-reveal>
-      <figure class="fx-ph"><img src="/images/shayan.webp" alt="Shayan Mohammed, Mandate Origination" loading="eager" decoding="async"></figure>
-      <div class="fx-person-id"><h3 class="fx-name">Shayan Mohammed</h3><p class="fx-role">Mandate Origination</p></div>
-      <p class="fx-bio">Your first contact when Inaya reaches out about a raise.</p>
-      <p class="fx-more"></p>
-    </article>
+  <div class="marquee reverse" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="chip">Strategic Acquirers</span><span class="chip">Corporate Development Teams</span><span class="chip">Holding Companies &amp; Conglomerates</span><span class="chip">Corporate Venture Arms</span><span class="chip">Growth Equity Investors</span><span class="chip">Infrastructure Sponsors</span><span class="chip">Real Estate Platforms</span><span class="chip">Industrial &amp; Strategic Groups</span><span class="chip">Strategic Acquirers</span><span class="chip">Corporate Development Teams</span><span class="chip">Holding Companies &amp; Conglomerates</span><span class="chip">Corporate Venture Arms</span><span class="chip">Growth Equity Investors</span><span class="chip">Infrastructure Sponsors</span><span class="chip">Real Estate Platforms</span><span class="chip">Industrial &amp; Strategic Groups</span>
+    </div>
   </div>
-</div></section>
+  <div class="wrap net-foot">
+    <h2 class="network-heading" data-reveal><a class="net-link" href="/majlis">The Majlis<span class="net-arrow" aria-hidden="true"></span></a></h2>
+    <p class="net-sub" data-reveal>The Majlis is our private gathering of allocators, family offices, fund managers and consultants across North America, Europe and the Gulf.</p>
+  </div>
+</section>
 
-<section class="fx-sec fx-rule" id="how-we-work"><div class="wrap">
-  <div class="fx-head">
-    <div><h2 class="fx-h2">How we work</h2></div>
-    <p class="fx-head-p"><a class="fx-more-link" href="/how-we-work">See how a raise runs</a></p>
-  </div>
-  <ol class="fx-grid fx-grid--4"><li><span class="fx-n">01</span><h3 class="fx-h3">We map your investors.</h3><p>Allocators we know, plus those committing to raises like yours now, ranked and approved by you.</p></li><li><span class="fx-n">02</span><h3 class="fx-h3">We make the introductions.</h3><p>Personal introductions from David Hunter, and approaches written for each investor.</p></li><li><span class="fx-n">03</span><h3 class="fx-h3">We report every week.</h3><p>Every investor contacted, their response and the next step.</p></li><li><span class="fx-n">04</span><h3 class="fx-h3">We stay in the raise until close.</h3><p>We prepare you for each meeting and follow up with every investor until there is an answer.</p></li></ol>
-</div></section>
+<!-- Section 03: What We Do (clickable service switcher) -->
+<section class="svc-switch" id="thesis">
+  <div class="wrap">
+    <div class="label svc-label">Our Practices</div>
 
-<section class="fx-sec fx-rule fx-cta" id="start"><div class="wrap">
-  <div class="fx-head">
-    <div><h2 class="fx-h2">Tell us what you are raising.</h2></div>
-    <div><p class="fx-head-p">A discovery conversation covers your raise, your timeline and what has already been tried.</p>
-    <div class="fx-actions"><a class="fx-btn" href="/contact">Start a conversation</a><a class="fx-more-link" href="/majlis">For investors</a></div></div>
+    <div class="svc-stage">
+
+    <div class="svc-panel active" data-svc-panel="cma">
+      <div class="svc-text">
+        <h3>Capital Raising</h3>
+        <p>We advise fund managers, sponsors and founders raising equity from institutional and private investors. The work covers positioning and materials, investment committee review, targeted introductions and investor relations.</p>
+        <p>On a full mandate, we remain in the investor conversations through diligence and the negotiation of terms until the raise is closed.</p>
+        <a class="svc-more" href="/capital-raising">Capital Raising</a>
+      </div>
+      <div class="svc-image"><div class="dv" data-dots="sphere" aria-hidden="true"><canvas></canvas></div></div>
+    </div>
+    <div class="svc-panel" data-svc-panel="ma" aria-hidden="true">
+      <div class="svc-text">
+        <h3>Mergers and Acquisitions</h3>
+        <p>Owners come to us when they are weighing a full exit, a succession or the sale of a minority stake. We advise on whether and when to sell, and on how the sale is prepared.</p>
+        <p>The mandate covers preparation, the approach to buyers and the negotiation of terms through to completion.</p>
+        <a class="svc-more" href="/mergers-acquisitions">Mergers and Acquisitions</a>
+      </div>
+      <div class="svc-image"><div class="dv" data-dots="merge" aria-hidden="true"><canvas></canvas></div></div>
+    </div>
+
+    </div>
+
+    <div class="svc-tabs">
+      <button class="svc-tab active" data-svc-tab="cma" data-n="01">Capital Raising</button>
+      <button class="svc-tab" data-svc-tab="ma" data-n="02">Mergers and Acquisitions</button>
+    </div>
   </div>
-</div></section>
-</main>
+</section>
+
+<!-- Section 04: The Funnel (scroll-activated timeline) -->
+<section class="funnel-flow divider-top" id="mandate">
+  <div class="wrap">
+    <div class="label">On a Mandate</div>
+    <h2 class="funnel-heading" data-reveal>The course of a mandate.</h2>
+    <div class="flow-grid">
+    <div class="flow-left">
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-node"></div>
+        <div class="flow-body">
+          <h4>First conversation</h4>
+          <div class="flow-tag">In Confidence</div>
+          <p>A confidential call with Abbas Chothia, our Client Advisor, on the raise, its timetable and the investors already approached, followed by a first view of how allocators are likely to receive it.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-node"></div>
+        <div class="flow-body">
+          <h4>Senior review</h4>
+          <div class="flow-tag">Before Engagement</div>
+          <p>David Hunter leads a review of the materials, the track record and the terms. The manager receives a written review with the changes we recommend.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-node"></div>
+        <div class="flow-body">
+          <h4>Positioning</h4>
+          <div class="flow-tag">Before Outreach</div>
+          <p>The investment case, investor presentation, summary of terms and data room are prepared to the standard of an institutional investment committee.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-node"></div>
+        <div class="flow-body">
+          <h4>Introductions</h4>
+          <div class="flow-tag">First Approach</div>
+          <p>The raise is presented first to the pension funds, endowments, family offices and institutions with which we hold relationships.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-node"></div>
+        <div class="flow-body">
+          <h4>Meetings and diligence</h4>
+          <div class="flow-tag">With The Manager</div>
+          <p>Each investor meeting is prepared with the manager, and we attend those that decide a commitment. Diligence is managed to each investor's own timetable.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-node"></div>
+        <div class="flow-body">
+          <h4>Terms and close</h4>
+          <div class="flow-tag">Through To Close</div>
+          <p>We remain in each negotiation from the first indication of interest, through terms and side letters, to the final close.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-node"></div>
+        <div class="flow-body">
+          <h4>Origination</h4>
+          <div class="flow-tag">Where Required</div>
+          <p>Our origination research identifies further investors whose current allocations and recent commitments fit the fund, and each is approached individually.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-node"></div>
+        <div class="flow-body">
+          <h4>Investor relations</h4>
+          <div class="flow-tag">After Close</div>
+          <p>After the close, committed investors receive reporting on an agreed schedule, and the relationships remain in place for the manager's next fund.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+    <aside class="flow-viz" aria-hidden="true"><div class="dv flow-ring" data-dots="steps" data-dots-size="1.3"><canvas></canvas></div></aside>
+    </div>
+    <div class="funnel-cta" data-reveal><a class="btn" href="/mandateconsultation">Request a Confidential Mandate</a></div>
+  </div>
+</section>
+
 
 <!-- ix:footer -->
 <footer class="ifoot">
-  <div class="ifw ifoot-top ifoot-top--cols">
+  <div class="ifw ifoot-top">
     <div class="ifoot-brand">
       <div class="ifoot-mark">INAYA ADVISORY</div>
-      <p>Independent capital raising firm.</p>
       <a href="mailto:capital@inayaadvisory.com">capital@inayaadvisory.com</a>
-      <div class="ifoot-cta"><a class="ifoot-btn" href="/contact">Start a conversation</a></div>
     </div>
-    <div class="ifoot-col"><h4>Navigate</h4><a href="/firm">The Firm</a><a href="/how-we-work">How we work</a><a href="/insights">Insights</a><a href="/contact">Contact</a></div>
-    <div class="ifoot-col"><h4>Legal</h4><a href="/disclosures">Disclosures</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclosures#fraud">Fraud Notice</a></div>
-    <div class="ifoot-col"><h4>Media</h4><a href="https://www.linkedin.com/company/inaya-advisory" target="_blank" rel="noopener">LinkedIn</a></div>
+    <a class="ifoot-li" href="https://www.linkedin.com/company/inaya-advisory" target="_blank" rel="noopener" aria-label="Inaya Advisory on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.16h4.56V23H.22V8.16zM8.34 8.16h4.37v2.02h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 6.99V23h-4.55v-7.21c0-1.72-.03-3.93-2.4-3.93-2.4 0-2.77 1.87-2.77 3.8V23H8.34V8.16z"/></svg></a>
   </div>
   <div class="ifw ifoot-legal">
     <p>Securities are offered through Finalis Securities LLC (CRD# 305908), Member <a href="https://www.finra.org" target="_blank" rel="noopener">FINRA</a>/<a href="https://www.sipc.org" target="_blank" rel="noopener">SIPC</a>. Inaya Advisory is not a registered broker-dealer. Inaya Advisory and Finalis Securities LLC are separate, unaffiliated entities. The Office of Supervisory Jurisdiction of Finalis Securities LLC is located at 450 Lexington Ave, New York, NY 10017, telephone <a href="tel:8009620418">800-962-0418</a>.</p>
-    <p class="ifoot-reg"><a href="https://www.finalis.com/privacy" target="_blank" rel="noopener">Finalis Privacy Policy</a><span>&middot;</span><a href="https://www.finalis.com/regulatory-disclaimers?business-continuity-planning" target="_blank" rel="noopener">Business Continuity Plan</a><span>&middot;</span><a href="https://brokercheck.finra.org/firm/summary/305908" target="_blank" rel="noopener">FINRA BrokerCheck</a><span>&middot;</span><a href="https://www.finalis.com/regulatory-disclaimers?form-CRS" target="_blank" rel="noopener">Form CRS</a></p>
-    <p><a href="https://www.inayaadvisory.com/">inayaadvisory.com</a> is operated by Inaya LLC, a privately held Wyoming limited liability company (filing ID 2026-001995889). Nothing on this site is an offer to sell or a solicitation of an offer to buy any security, or investment, legal or tax advice. Private placements carry a high degree of risk, including the loss of all capital invested. See <a href="/disclosures">Disclosures</a> for our fees, risks and how to verify us.</p>
+    <p><a href="https://www.inayaadvisory.com/">inayaadvisory.com</a> is operated by Inaya LLC, a privately held Wyoming limited liability company ("Inaya Advisory"). The content of this website is provided for information only. It is not an offer to sell or a solicitation of an offer to buy any security, it is not a recommendation, and it is not investment, legal or tax advice. Services described here may not be available in every jurisdiction. Figures describing the prior experience of members of our team relate to their earlier roles and are not transactions of Inaya Advisory. Information on this website is not warranted as to completeness or accuracy and may change without notice.</p>
+    <p>Private placements carry a high degree of risk. They may be illiquid and speculative, may be subject to restrictions on transfer, and can result in the loss of all or part of the capital invested. Prospective investors should conduct their own diligence and take legal, tax and financial advice before investing. The <a href="https://www.finalis.com/regulatory-disclaimers?form-CRS" target="_blank" rel="noopener">Form CRS</a> of Finalis Securities LLC describes its services, how it is compensated and other important information.</p>
+    <p class="ifoot-reg"><a href="https://www.finalis.com/privacy" target="_blank" rel="noopener">Finalis Privacy Policy</a><span>|</span><a href="https://www.finalis.com/regulatory-disclaimers?business-continuity-planning" target="_blank" rel="noopener">Business Continuity Plan</a><span>|</span><a href="https://brokercheck.finra.org/firm/summary/305908" target="_blank" rel="noopener">FINRA BrokerCheck</a><span>|</span><a href="https://www.finalis.com/regulatory-disclaimers?form-CRS" target="_blank" rel="noopener">Form CRS</a></p>
     <div class="ifoot-base">
       <span>&copy; 2026 Inaya LLC. All rights reserved.</span>
+      <nav aria-label="Footer"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
     </div>
   </div>
   <div class="ifoot-wm" aria-hidden="true">INAYA</div>
 </footer>
 <!-- /ix:footer -->
 
-<script src="script.js?v=100"></script>
+<script src="script.js?v=116"></script>
+<script src="/dots.js?v=59" defer></script>
 <!-- ix:scripts -->
-<script src="/shell.js?v=19" defer></script>
-<script src="/motion.js?v=1" defer></script>
+<script src="/shell.js?v=74" defer></script>
+<script src="/motion.js?v=3" defer></script>
 <!-- /ix:scripts -->
 </body>
 </html>

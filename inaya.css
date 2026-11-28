@@ -507,7 +507,7 @@ html.ia-js:not(.ia-done) .ia [data-reveal].is-revealed { opacity: 1; transform: 
 .fx .fx-h1 { margin: 0; }
 .fx .fx-lede { margin-top: 28px; max-width: 600px; font-size: 16px; line-height: 1.75; }
 .fx .fx-actions { margin-top: 40px; }
-.fx .fx-cover-ph { margin: clamp(64px, 6.5vw, 104px) 0 0; aspect-ratio: 2.2 / 1; overflow: hidden; background: #0B0B09; }
+.fx .fx-cover-ph { margin: clamp(64px, 6.5vw, 104px) 0 0; aspect-ratio: 16 / 5;  /* same as the News and Insights cover (owner, 23 Nov 2026) */ overflow: hidden; background: #0B0B09; }
 .fx .fx-cover-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; filter: grayscale(1) contrast(1.04) brightness(.84); }
 /* figures: a hairline above each, as the homepage stat rule */
 .fx .fx-figs { display: grid; gap: 32px clamp(24px, 3vw, 48px); margin-top: clamp(56px, 5.5vw, 88px); }
@@ -602,7 +602,7 @@ html.ia-js:not(.ia-done) .ia [data-reveal].is-revealed { opacity: 1; transform: 
 @media (max-width: 767px) {
   .fx { --fx-sec: 88px; }
   .fx .fx-cover { padding-top: 40px; }
-  .fx .fx-cover-ph { aspect-ratio: 4 / 3; }
+  .fx .fx-cover-ph { aspect-ratio: 16 / 9; }
   .fx .fx-cover-ph img { object-position: 62% 55%; }
   .fx .fx-figs--3, .fx .fx-figs--2 { grid-template-columns: minmax(0, 1fr); }
   .fx .fx-grid--3, .fx .fx-grid--4, .fx .fx-boxes { grid-template-columns: minmax(0, 1fr); }
@@ -681,7 +681,7 @@ html.ia-js:not(.ia-done) .ia [data-reveal].is-revealed { opacity: 1; transform: 
    photograph on the right), the same mandate-dashboard panel with four rows, and the same tag row.
    ===================================================================================================== */
 .ia .sv-index-sec { padding: clamp(56px, 5.5vw, 88px) 0 0; }
-.ia .sv-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.ia .sv-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .ia .sv-tab { position: relative; display: grid; grid-template-rows: auto auto auto; gap: 12px; padding: 28px 28px 26px; border: 1px solid rgba(245, 242, 235, .18); background: transparent; text-decoration: none; transition: border-color .25s ease, background-color .25s ease; }
 .ia .sv-tab:hover, .ia .sv-tab:focus-visible { border-color: rgba(245, 242, 235, .55); background: rgba(245, 242, 235, .03); outline: none; }
 .ia .sv-tab-n { font-family: var(--font-display); font-size: 18px; line-height: 1; color: #8A8277; font-variant-numeric: lining-nums; }
@@ -922,132 +922,512 @@ html.mr-away #mr-main, html.mr-away #mr-gate { filter: blur(16px); transition: f
 .fx .fx-cover:has(.fx-figs) .fx-figs { margin-top: clamp(72px, 7vw, 112px); }
 .fx .fx-cover:has(.fx-figs) + .fx-sec:not(.fx-rule):not(.band-paper) { padding-top: clamp(72px, 7vw, 112px); }
 
-/* =====================================================================================================
-   v9 (owner, 17 Nov 2026): Anas's draft copy on the fx system. Pair of text blocks, people rows,
-   the five stages, heading-beside-list sections, the Q&A accordion, booking box, legal lists.
-   ===================================================================================================== */
-.fx .fx-stamp { margin-top: 14px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--fx-label); }
-.fx .fx-points li + li { margin-top: 4px; }
-.fx .fx-points li { font-size: 15px; line-height: 1.75; }
-.fx p + p { margin-top: 14px; }
-.fx .fx-note { margin-top: clamp(48px, 4.5vw, 72px); color: var(--fx-warm); }
-.fx a.fx-inl, .fx .fx-points a { color: var(--fx-cream); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-/* two text blocks side by side, each under its own hairline */
-.fx .fx-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(40px, 6vw, 120px); align-items: start; }
-.fx .fx-pair > div { border-top: 1px solid var(--fx-line); padding-top: 32px; }
-.fx .fx-pair .fx-h2 { margin-bottom: 28px; }
-/* people rows: portrait, then name, role, line and record */
-.fx .fx-biorows { display: grid; gap: 0; }
-.fx .fx-biorow { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 40px clamp(40px, 6vw, 120px); align-items: start; padding: clamp(48px, 4.5vw, 72px) 0; border-top: 1px solid var(--fx-line); }
-.fx .fx-biorow:first-child { padding-top: 0; border-top: 0; }
-.fx .fx-biorow:last-child { padding-bottom: 0; }
-.fx .fx-biorow .fx-person-id { margin-top: 0; padding-top: 0; border-top: 0; }
-.fx .fx-biorow-line { margin-top: 20px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: var(--fx-warm); max-width: 40em; }
-.fx .fx-biorow .fx-points { max-width: 52em; }
-.fx .fx-biorows--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 6vw, 120px); }
-.fx .fx-biorows--2 .fx-biorow { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; padding: 0; border-top: 0; }
-/* the five stages */
-.fx .fx-stages { border-bottom: 1px solid var(--fx-line); }
-.fx .fx-stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(40px, 6vw, 120px); padding: clamp(40px, 4vw, 64px) 0; border-top: 1px solid var(--fx-line); }
-.fx .fx-stage:first-child { border-top: 0; padding-top: 0; }
-.fx .fx-stage .fx-label { margin-bottom: 16px; }
-.fx .fx-stage-by { margin-top: 14px; font-size: 13.5px; color: var(--fx-warm); }
-.fx .fx-stage-b p { font-size: 16px; }
-/* heading beside a list */
-.fx .fx-side { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 6vw, 120px); align-items: start; }
-.fx .fx-side-h .fx-h2 { margin-bottom: 20px; }
-.fx .fx-side .fx-points { display: grid; gap: 0; border-top: 1px solid var(--fx-line); }
-.fx .fx-side .fx-points li { padding: 18px 0 18px 24px; margin: 0; border-bottom: 1px solid var(--fx-line); }
-.fx .fx-side .fx-points li::before { top: calc(18px + .85em); }
-/* overview */
-.fx .fx-intro { max-width: 52em; }
-.fx .fx-intro-lead { font-family: var(--font-display); font-weight: 300; font-size: clamp(24px, 2.2vw, 32px) !important; line-height: 1.4 !important; color: var(--fx-cream) !important; }
-.fx .fx-intro p + p { margin-top: 28px; font-size: 16px; }
-/* Q&A accordion (the Majlis room's plus and minus) */
-.fx .fx-qa { border-top: 1px solid var(--fx-line); }
-.fx .fx-qa-item { border-bottom: 1px solid var(--fx-line); }
-.fx .fx-qa-sum { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 24px; align-items: center; padding: 22px 0; }
-.fx .fx-qa-sum::-webkit-details-marker { display: none; }
-.fx .fx-qa-sum:focus-visible { outline: 1px solid var(--fx-cream); outline-offset: 4px; }
-.fx .fx-qa-q { font-family: var(--font-display); font-size: clamp(19px, 1.5vw, 22px); line-height: 1.3; color: var(--fx-cream); }
-.fx .fx-qa-sum:hover .fx-qa-q { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.fx .fx-qa-pm { position: relative; width: 14px; height: 14px; }
-.fx .fx-qa-pm::before, .fx .fx-qa-pm::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--fx-warm); }
-.fx .fx-qa-pm::after { transform: rotate(90deg); transition: transform .3s ease; }
-.fx .fx-qa-item[open] .fx-qa-pm::after { transform: rotate(0deg); }
-.fx .fx-qa-a { padding: 0 38px 26px 0; }
-.fx .fx-qa-a p { max-width: 46em; }
-/* closing line */
-.fx .fx-cta .fx-head { margin-bottom: 0; align-items: center; }
-.fx .fx-cta .fx-head-p { padding-bottom: 0; margin-bottom: 28px; }
-.fx .fx-reg--top { margin-top: 0; padding-top: 0; border-top: 0; }
-.fx .fx-reg-side > p { margin-bottom: 22px; }
-/* booking box (the existing Cal.com slot picker, restyled on the fx tokens) */
-.fx .bk { border: 1px solid rgba(245, 242, 235, .18); padding: clamp(24px, 2.6vw, 40px); }
-.fx .bk .slots { display: grid; gap: 8px; margin-bottom: 10px; }
-.fx .bk .slots-day { grid-template-columns: repeat(4, minmax(0, 96px)); margin-bottom: 12px; }
-.fx .bk .slots-time { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.fx .bk .slot { border: 1px solid var(--fx-line); background: transparent; color: var(--fx-warm); font-family: var(--font-body); font-size: 12px; font-weight: 300; padding: 12px 4px; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
-.fx .bk .slot:hover { border-color: var(--fx-line-2); color: var(--fx-cream); }
-.fx .bk .slot[aria-pressed="true"] { background: var(--fx-cream); color: #0B0B09; border-color: var(--fx-cream); }
-.fx .bk .slot-day { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-.fx .bk .slot-day .d-wd, .fx .bk .slot-day .d-mo { font-size: 9px; letter-spacing: .12em; color: #8A8277; }
-.fx .bk .slot-day .d-dd { font-family: var(--font-display); font-size: 20px; line-height: 1; color: var(--fx-cream); }
-.fx .bk .slot-day[aria-pressed="true"] .d-dd { color: #0B0B09; }
-.fx .bk .tz { font-size: 12px; color: #8A8277; margin: 0 0 26px; }
-.fx .bk .tz a { color: var(--fx-cream); }
-.fx .bk .frow { display: grid; gap: 22px; margin-bottom: 22px; }
-.fx .bk .f2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.fx .bk label { display: block; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--fx-label); margin-bottom: 8px; }
-.fx .bk input, .fx .bk select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--fx-line-2); border-radius: 0; color: var(--fx-cream); font-family: var(--font-body); font-weight: 300; font-size: 15px; padding: 8px 0; outline: none; }
-.fx .bk input:focus, .fx .bk select:focus { border-bottom-color: var(--fx-cream); }
-.fx .bk select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, #8A8277 50%), linear-gradient(135deg, #8A8277 50%, transparent 50%); background-position: calc(100% - 9px) 16px, calc(100% - 4px) 16px; background-size: 5px 5px; background-repeat: no-repeat; }
-.fx .bk select option { background: #0B0B09; }
-.fx .bk .bk-go { width: 100%; margin-top: 12px; cursor: pointer; }
-.fx .bk .field-err { margin-top: 14px; font-size: 13px; color: #C58A70; }
-.fx .bk .field-err a { color: var(--fx-cream); }
-.fx .bk.is-confirmed { display: flex; align-items: center; justify-content: center; }
-.fx .bk .confirmed { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 16px 0; }
-.fx .bk .conf-badge { width: 58px; height: 58px; margin-bottom: 22px; }
-.fx .bk .conf-badge circle { fill: none; stroke: var(--fx-line-2); stroke-width: 1.5; }
-.fx .bk .conf-badge path { fill: none; stroke: var(--fx-cream); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.fx .bk .confirmed h3 { font-family: var(--font-display); font-weight: 300; font-size: 28px; color: var(--fx-cream); }
-.fx .bk .card-label { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--fx-label); }
-/* homepage: the fx blocks under the existing hero */
-.hm-btns { display: flex; flex-wrap: wrap; gap: 16px; }
-.hm-fx .fx-sec:first-child { padding-top: var(--fx-sec); }
-/* legal lists */
-.legal-body .lg-list { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(245, 242, 235, .12); }
-.legal-body .lg-list li { position: relative; padding: 14px 0 14px 24px; border-bottom: 1px solid rgba(245, 242, 235, .12); font-size: inherit; line-height: 1.7; }
-.legal-body .lg-list li::before { content: ''; position: absolute; left: 0; top: calc(14px + .85em); width: 10px; height: 1px; background: #A79E92; }
-.legal-body .lg-list + p { margin-top: 22px; }
-.legal-body .lg-list b { font-weight: 400; color: #F4EFE6; }
+/* 25 Nov 2026: service tables grouped by phase (What We Do). A phase row sits on the table's own columns. */
+.ia .sv-phase { display: grid; grid-template-columns: 56px minmax(0, 4fr) minmax(0, 7fr) minmax(150px, 2fr); gap: 0 28px; align-items: baseline; padding: 18px 22px; border-top: 1px solid rgba(245, 242, 235, .22); }
+.ia .sv-phase-n { font-family: var(--font-display); font-size: 16px; color: #8A8277; }
+.ia .sv-phase-t { font-family: var(--font-body); font-weight: 300; font-size: 12px; line-height: 1.5; letter-spacing: .22em; text-transform: uppercase; color: #F4EFE6; }
+.ia .sv-phase-p { grid-column: 3 / -1; font-size: 13.5px; line-height: 1.6; color: #A79E92; }
 @media (max-width: 1279px) {
-  .fx .fx-pair, .fx .fx-stage, .fx .fx-side, .fx .fx-biorows--2 { grid-template-columns: minmax(0, 1fr); }
-  .fx .fx-biorows--2 { row-gap: 56px; }
+  .ia .sv-phase { grid-template-columns: 44px minmax(0, 1fr); gap: 6px 16px; }
+  .ia .sv-phase-p { grid-column: 2; }
+}
+
+/* =====================================================================================================
+   25 Nov 2026 (owner): the whole site is black. The light paper band is retired (class removed from every
+   page); parts that were drawn for paper take the same cream-on-black tokens as the rest of the site.
+   ===================================================================================================== */
+html body.ia .mj-benefits .mj-ben-col { border-color: rgba(245, 242, 235, .18); }
+html body.ia .mj-benefits .mj-ben-col::before { background: rgba(245, 242, 235, .55); }
+html body.ia .mj-benefits .mj-ben-n, html body.ia .mj-benefits .mj-ben-col h3 { color: #F4EFE6; }
+html body.ia .mj-benefits .mj-ben-col h3 { border-bottom-color: rgba(245, 242, 235, .22); }
+html body.ia .mj-benefits .mj-ben-col li { color: #C9C1B5; border-top-color: rgba(245, 242, 235, .12); }
+html body.ia .mj-benefits .mj-ben-col li::before { border-color: #A79E92; }
+@media (max-width: 1023px) { html body.ia .mj-benefits .mj-ben-col ul { border-top-color: rgba(245, 242, 235, .22); } }
+
+/* -----------------------------------------------------------------------------------------------------
+   25 Nov 2026 (owner): one system on every page. This file is now linked sitewide (after shell.css on
+   pages that are not .ia). The rules below are deliberately unscoped: they align the older page families
+   (homepage, News and Insights, guides, perspectives, contact, legal) to the .ia tokens.
+   The homepage does not load this file and keeps its own look (owner, 25 Nov).
+   1. Black everywhere: the guide cover card.
+   2. One section rhythm and one section-heading size and weight.
+   ----------------------------------------------------------------------------------------------------- */
+/* 1. black everywhere */
+html body .cover { background: #0B0B09 !important; color: #F4EFE6 !important; border: 1px solid rgba(245, 242, 235, .18); box-shadow: none !important; }
+html body .cover .cv-img { background: #0B0B09 !important; }
+html body .cover .cv-s { color: #A79E92 !important; }
+/* 2. one rhythm, one section heading */
+html:root, html .ni { --sec: clamp(88px, 9vw, 150px); --fs-section: clamp(30px, 3.4vw, 48px); --t-sec: clamp(30px, 3.4vw, 48px); --t-feat: clamp(30px, 3.4vw, 48px); }
+@media (min-width: 1920px) { html:root, html .ni { --sec: 190px; } }
+html body.ia .sv-name, html body.ia main .display { font-size: clamp(30px, 3.4vw, 48px) !important; line-height: 1.15 !important; }
+html body main :is(h2.statement, .fc-h2, .split-body > h2, .legal-body h2, .blk h2) { font-weight: 300; }
+html body main :is(.fc-h2, .fc-case-t, .fc-bro-t) { font-weight: 300 !important; }
+html body main .fc-case-t { font-size: var(--fs-section) !important; }
+
+/* 25 Nov 2026 (owner): The Firm on the What We Do components. Small variants only; no new component. */
+.ia .sv-index--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ia .sv-index--3 .sv-tab { align-content: start; }
+.ia div.sv-tab:hover { border-color: rgba(245, 242, 235, .18); background: transparent; }
+.ia div.sv-tab:hover .sv-tab-t { text-decoration: none; }
+.ia .sv-dash--plain .sv-row { grid-template-columns: 56px minmax(0, 4fr) minmax(0, 9fr); }
+.ia .sv-dash--plain .sv-row:first-of-type { border-top: 0; }
+.ia .sv-dash--plain .sv-row-p b { font-weight: 400; color: #F4EFE6; }
+.ia .sv > .wrap > .head + .tiles, .ia .tiles--after { margin-top: 0; }
+.ia .tiles--after { margin-top: var(--ia-gap); }
+.ia .tiles + .sv-dash { margin-top: var(--ia-gap); }
+.ia .tile .ph { margin: 0 0 24px; }
+.ia .tile .ph--card { aspect-ratio: 3 / 2; }
+.ia .tile .ph--card img { filter: grayscale(1) contrast(1.04) brightness(.86); }
+.ia .tile .ph--person img { filter: grayscale(1) contrast(1.04); object-position: 50% 20%; }
+.ia .tiles--people .tile-top { margin-bottom: 20px; }
+.ia .tile .tile-foot { margin-top: auto; padding-top: 24px; }
+.ia .tile .tile-link { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: #F4EFE6; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; }
+.ia .tile .tile-link::after { content: ''; width: 28px; height: 1px; background: currentColor; transition: width .3s cubic-bezier(.22, 1, .36, 1); }
+.ia .tile .tile-link:hover::after { width: 44px; }
+.ia .tile .points { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(245, 242, 235, .12); }
+.ia .sv-tags--links { margin-top: 0; }
+.ia .sv-tags--links .sv-tags-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ia .btn-row--after { margin-top: 40px; }
+@media (min-width: 1280px) { .ia .tiles--h2 .tile h3 { min-height: 2.5em; } }
+@media (max-width: 767px) { .ia .sv-tags--links .sv-tags-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ia .sv-tags--links .sv-tags-row a { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: 10px 12px; border: 1px solid rgba(245, 242, 235, .18); font-size: 10.5px; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: #D9D3C9; text-decoration: none; transition: border-color .25s ease; }
+.ia .sv-tags--links .sv-tags-row a:hover { border-color: rgba(245, 242, 235, .55); }
+@media (max-width: 1279px) { .ia .sv-index--3 { grid-template-columns: minmax(0, 1fr); } .ia .sv-dash--plain .sv-row { grid-template-columns: 44px minmax(0, 1fr); } }
+
+/* 25 Nov 2026 (owner): the one light surface outside the homepage. The Majlis application form (01 to the
+   submit button) sits on the site's warm white with black text. Everything around it stays black. */
+html body.ia main #join .form-panel { background: #F4EFE6 !important; color: #0B0B09; color-scheme: light; padding: clamp(28px, 3.6vw, 56px) clamp(20px, 3.6vw, 56px) clamp(28px, 3.2vw, 48px) !important; }
+html body.ia main #join .form-panel .mj-fs { border-top-color: rgba(11, 11, 9, .18); }
+html body.ia main #join .form-panel .mj-fs:first-of-type { border-top: 0; padding-top: 0; }
+html body.ia main #join .form-panel .mj-legend span { color: #6F685E !important; } /* !important: a shell.css span rule made it cream on the cream panel (SEO pass 28 Nov) */
+html body.ia main #join .form-panel .mj-legend b { color: #0B0B09 !important; }
+html body.ia main #join .form-panel .field label { color: #4A453E !important; }
+html body.ia main #join .form-panel .field:focus-within label { color: #0B0B09 !important; }
+html body.ia main #join .form-panel .field :is(input, select, textarea) { border-bottom-color: rgba(11, 11, 9, .38) !important; color: #0B0B09; -webkit-text-fill-color: #0B0B09; caret-color: #0B0B09; }
+html body.ia main #join .form-panel .field input::placeholder { color: #736C61; -webkit-text-fill-color: #736C61; }
+html body.ia main #join .form-panel .field::after { background: #0B0B09; }
+html body.ia main #join .form-panel .field select { background-image: linear-gradient(45deg, transparent 50%, #4A453E 50%), linear-gradient(135deg, #4A453E 50%, transparent 50%) !important; }
+html body.ia main #join .form-panel .field select:invalid { color: #736C61; -webkit-text-fill-color: #736C61; }
+html body.ia main #join .form-panel .field select option { background: #F4EFE6; color: #0B0B09; }
+html body.ia main #join .form-panel .field :is(input, select, textarea):focus-visible { outline: none !important; }
+html body.ia main #join .form-panel .field :is(input, textarea):-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #F4EFE6 inset !important; -webkit-text-fill-color: #0B0B09; }
+html body.ia main #join .form-panel .btn-row { border-top-color: rgba(11, 11, 9, .18); }
+html body.ia main #join .form-panel .mj-submit { background: #0B0B09 !important; color: #F4EFE6 !important; border-color: #0B0B09 !important; }
+html body.ia main #join .form-panel .mj-submit:hover { background: transparent !important; color: #0B0B09 !important; }
+html body.ia main #join .form-panel .mj-submit:focus-visible { outline: 2px solid #0B0B09 !important; outline-offset: 3px; }
+html body.ia main #join .form-panel .form-err { color: #8C2F1B !important; }
+html body.ia main #join .form-panel .small { color: #4A453E !important; }
+html body.ia main #join .form-panel .small .textlink, html body.ia main #join .form-panel .small a { color: #0B0B09 !important; -webkit-text-fill-color: #0B0B09; text-decoration-color: rgba(11, 11, 9, .45) !important; border-color: rgba(11, 11, 9, .45) !important; }
+html body.ia main #join .form-panel .mj-ok .lede { color: #0B0B09; }
+
+/* 25 Nov 2026 (owner): infographics. Inline SVG on black, monochrome, with subtle motion (dash offset, opacity and
+   transform only, so nothing shifts layout). Static under prefers-reduced-motion. Built by scratchpad ig/build_ig.py. */
+.ia .ig { margin: clamp(56px, 5.5vw, 88px) 0 0; border: 1px solid rgba(245, 242, 235, .14); background: #0B0B09; overflow: hidden; }
+.ia .ig + .sv-dash { margin-top: var(--ia-gap); }
+.ia .ig--after { margin-top: var(--ia-gap); }
+.ia .ig--dash { margin-top: 0; }
+.ia .ig-svg { display: block; width: 100%; height: auto; }
+.ia .ig-svg--tall { display: none; }
+.ia .ig-grid line { stroke: #F4EFE6; stroke-opacity: .035; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ia .ig-l { fill: none; stroke: #F4EFE6; stroke-opacity: .2; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ia .ig-l--b { stroke-opacity: .5; }
+.ia .ig-gate { stroke: #F4EFE6; stroke-opacity: .2; stroke-width: 1; stroke-dasharray: 2 5; vector-effect: non-scaling-stroke; }
+.ia .ig-tick { stroke: #F4EFE6; stroke-opacity: .55; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ia .ig-d { fill: #F4EFE6; }
+.ia .ig-d--f { fill-opacity: .35; }
+.ia .ig-d--o { fill: #0B0B09; stroke: #F4EFE6; stroke-opacity: .45; stroke-width: 1; }
+.ia .ig-node { fill: #0B0B09; stroke: #F4EFE6; stroke-width: 1.2; }
+.ia .ig-node--on { fill: #F4EFE6; }
+.ia .ig-ring { fill: none; stroke: #F4EFE6; stroke-opacity: .22; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ia .ig-bar { fill: #F4EFE6; fill-opacity: .16; }
+.ia .ig-trail { fill: none; stroke: #F4EFE6; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 7 93; stroke-dashoffset: 7; opacity: .9; vector-effect: non-scaling-stroke; }
+.ia .ig-t, .ia .ig-s { font-family: var(--font-body); font-weight: 300; font-size: 12.5px; fill: #A79E92; }
+.ia .ig-h { font-family: var(--font-body); font-weight: 300; font-size: 11.5px; letter-spacing: .22em; fill: #F4EFE6; }
+.ia .ig-n { font-family: var(--font-display); font-size: 16px; fill: #8A8277; }
+.ia .ig-pulse { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .ia .ig-flow { stroke-dasharray: 3 7; animation: ig-flow 5s linear infinite; }
+  .ia .ig-trail { animation: ig-trail 6.5s cubic-bezier(.45, 0, .55, 1) infinite; }
+  .ia .ig-pulse { animation: ig-pulse 3.6s ease-in-out infinite; }
+  .ia .ig-rise { animation: ig-rise 4.8s ease-in-out infinite; }
+}
+@keyframes ig-flow { to { stroke-dashoffset: -100; } }
+@keyframes ig-trail { 0% { stroke-dashoffset: 7; opacity: 0; } 12% { opacity: .9; } 88% { opacity: .9; } 100% { stroke-dashoffset: -93; opacity: 0; } }
+@keyframes ig-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(1.18); } }
+@keyframes ig-rise { 0%, 100% { fill-opacity: .14; } 50% { fill-opacity: .34; } }
+@media (max-width: 767px) {
+  .ia .ig-svg--wide { display: none; }
+  .ia .ig-svg--tall { display: block; max-width: 420px; margin: 0 auto; }
+  .ia .ig-t, .ia .ig-s { font-size: 13.5px; }
+  .ia .ig-h { font-size: 12px; }
+  .ia .ig-flow, .ia .ig-rise { animation: none; }   /* phone: pulses and one trail only */
+  .ia .ig--dash .ig-s { font-size: 17px; } .ia .ig--dash .ig-h { font-size: 15px; letter-spacing: .14em; }
+}
+
+/* =====================================================================================================
+   v7 READABILITY (25 Nov 2026, owner: "improve readability, better retention; Firm and What We Do are not
+   as good as News and Insights"). Design only, no copy changed.
+   Rules taken from the News and Insights articles:
+     1. running text is 17 to 20px at 1.6 to 1.7, in #D9D3C9, never grey;  2. a line runs to about 68 characters;
+     3. one serif heading size per level, the small label above it, a short rule beside the label;
+     4. open layout: hairlines and space separate things, no boxes around text;
+     5. labels never below 12px;  6. each section ends by pointing at the next one.
+   Part A applies the type tokens (shell.css --rd-*) to every .ia page. Part B (main.pg) is the layout of
+   /firm and /what-we-do: section index under the cover, open phase tables, numbered rows instead of boxes.
+   ===================================================================================================== */
+
+/* ---------- A. type and contrast on every .ia page ---------- */
+html body.ia main p { font-size: var(--rd-body); line-height: var(--rd-lh); color: var(--rd-text); }
+html body.ia main .lede { font-size: var(--rd-lede); color: var(--rd-ink); }
+html body.ia main :is(.label, .sv-tags-l, .fx-label, .mj-hero-label) { font-size: var(--rd-label); font-weight: 400; letter-spacing: .26em; color: var(--rd-meta); }
+html body.ia main .fx-cover-r .fx-lede { color: var(--rd-text); }
+html body.ia main .tile p { font-size: var(--rd-small); line-height: 1.65; color: var(--rd-text); }
+html body.ia main .points li { font-size: var(--rd-small); line-height: 1.6; color: var(--rd-text); }
+html body.ia main .points li::before { background: var(--rd-meta); }
+html body.ia main :is(.tag, .step-tag, .sv-row-tag) { font-size: 11.5px; letter-spacing: .16em; color: var(--rd-ink); }
+html body.ia main .tag { color: var(--rd-meta); }
+html body.ia main :is(.sv-tags-row span, .sv-tags--links .sv-tags-row a) { font-size: 11.5px; color: var(--rd-ink); min-height: 56px; }
+html body.ia main .tile .tile-link { font-size: 11.5px; }
+html body.ia main :is(.num, .sv-row-n, .sv-phase-n, .sv-tab-n, .index-n, .sv-n) { color: var(--rd-meta); }
+html body.ia main .steps p { max-width: var(--rd-measure); }
+html body.ia main :is(.mj-g-l, .mj-ben-col li) { font-size: var(--rd-small); line-height: 1.6; color: var(--rd-text); }
+html body.ia main .mj-g-d { font-size: var(--rd-label); color: var(--rd-meta); }
+html body.ia main .sv-tab-l { font-size: var(--rd-small); line-height: 1.55; color: var(--rd-text); }
+html body.ia main .sv-row-p { font-size: var(--rd-body); line-height: 1.6; color: var(--rd-text); }
+html body.ia main .sv-phase-p { font-size: var(--rd-body); line-height: 1.6; color: var(--rd-ink); }
+html body.ia main .sv-p { font-size: var(--rd-body); line-height: 1.7; color: var(--rd-text); max-width: var(--rd-measure); }
+html body.ia main .sv-dash-bar em, html body.ia main .sv-dash-h span { font-size: var(--rd-label); color: var(--rd-meta); }
+html body.ia main .ig-t, html body.ia main .ig-s { fill: #C9C1B5; }
+
+/* ---------- B. /firm and /what-we-do (main.pg) ---------- */
+html body.ia main.pg [id] { scroll-margin-top: calc(var(--hdr-h) + 84px); }
+
+/* B1. section index: a slim bar under the cover that follows the reader, built by inaya.js from the
+   section labels already on the page. The hairline under it is the reading progress. */
+.ia .pg-idx { position: sticky; top: var(--hdr-h); z-index: 90; margin-top: clamp(56px, 5.5vw, 88px); background: rgba(11, 11, 9, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--rd-rule); border-bottom: 1px solid var(--rd-rule); }
+.ia .pg-idx[hidden] { display: none; }
+.ia .pg-idx-in { position: relative; width: var(--container); margin: 0 auto; display: flex; align-items: stretch; gap: 0 clamp(20px, 2.3vw, 38px); height: 54px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.ia .pg-idx-in::-webkit-scrollbar { display: none; }
+.ia .pg-idx a { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; color: var(--rd-meta) !important; text-decoration: none; transition: color .25s ease; }
+.ia .pg-idx a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--rd-ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.ia .pg-idx a:hover, .ia .pg-idx a.is-on { color: var(--rd-ink) !important; }
+.ia .pg-idx a.is-on::after { transform: scaleX(1); }
+.ia .pg-idx-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--rd-meta); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; pointer-events: none; }
+.ia .pg-idx + .sv-index-sec { padding-top: clamp(56px, 5.5vw, 88px); }
+@media (max-width: 767px) {
+  .ia .pg-idx-in { width: 100%; padding: 0 calc((100vw - var(--container)) / 2); height: 48px; gap: 0 24px; }
+  .ia .pg-idx a { font-size: 11px; letter-spacing: .16em; }
+}
+
+/* B2. the end of a section points at the next one (label of the next section, the site's link rule) */
+.ia .pg-next { display: flex; width: max-content; max-width: 100%; margin: clamp(48px, 5vw, 80px) 0 0 auto; align-items: center; gap: 14px; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--rd-ink) !important; text-decoration: none; }
+.ia .pg-next::after { content: ''; width: 32px; height: 1px; background: currentColor; transition: width .3s cubic-bezier(.22, 1, .36, 1); }
+.ia .pg-next:hover::after { width: 56px; }
+.ia .wrap.split > .pg-next { grid-column: 1 / -1; }
+
+/* B3. section openers: label with a short rule, heading, then the paragraph at reading size */
+html body.ia main.pg :is(.head, .sv-copy, .copy) > .label, html body.ia main.pg .head > div > .label { display: flex; align-items: center; gap: 16px; }
+html body.ia main.pg :is(.head, .sv-copy, .copy) > .label::after, html body.ia main.pg .head > div > .label::after { content: ''; width: 48px; height: 1px; background: currentColor; opacity: .7; }
+html body.ia main.pg .head .label + *, html body.ia main.pg .sv-copy .label + *, html body.ia main.pg .copy .label + * { margin-top: 24px; }
+html body.ia main.pg .head--row > p { font-size: var(--rd-lede); line-height: 1.6; color: var(--rd-text); max-width: 30em; }
+html body.ia main.pg .copy > p:not(.label):not(.lede) { max-width: var(--rd-measure); }
+
+html body.ia main.pg .fx-cover { padding-top: clamp(28px, 3.6vw, 56px); }
+
+/* B4. cover figures (Firm) and service links (What We Do): the figure or the name is the large thing */
+html body.ia main.pg .sv-tab { border: 0; border-top: 1px solid var(--rd-rule-2); padding: 22px 0 0; gap: 14px; background: transparent; }
+html body.ia main.pg a.sv-tab { padding-bottom: 8px; transition: border-color .25s ease; }
+html body.ia main.pg a.sv-tab:hover, html body.ia main.pg a.sv-tab:focus-visible { border-top-color: var(--rd-ink); background: transparent; }
+html body.ia main.pg .sv-tab-n { font-size: 18px; }
+html body.ia main.pg .sv-tab-t { font-family: var(--font-display); font-weight: 300; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.1; letter-spacing: 0; text-transform: none; color: var(--rd-ink); font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+html body.ia main.pg .sv-index--3 .sv-tab-t { font-size: clamp(44px, 4.6vw, 68px); line-height: 1; }
+html body.ia main.pg .sv-tab-l { max-width: 24em; }
+html body.ia main.pg .sv-index { gap: 32px clamp(24px, 3vw, 48px); }
+
+/* B5. a service opens as a chapter: its numeral large, the name, the two paragraphs at reading size */
+html body.ia main.pg .sv-intro { align-items: center; }
+html body.ia main.pg .sv-n { font-size: clamp(56px, 6vw, 92px); line-height: .9; font-weight: 300; }
+html body.ia main.pg .sv-n + .sv-name { margin-top: 20px; }
+html body.ia main.pg .sv-p { margin-top: 26px; }
+html body.ia main.pg .sv-p + .sv-p { margin-top: 18px; }
+
+/* B6. service tables: open, ruled, one block per phase. The phase name is a serif heading with its line of
+   text beside it; the services sit under it on the same columns. No box, no panel fill. */
+html body.ia main.pg .sv-dash { border: 0; background: transparent; margin-top: clamp(48px, 5vw, 80px); }
+html body.ia main.pg .sv-dash-bar { padding: 0 0 16px; border-bottom: 1px solid var(--rd-rule-2); }
+html body.ia main.pg .sv-dash-bar span { display: none; }
+html body.ia main.pg .sv-dash-bar em { margin-left: 0; letter-spacing: .22em; }
+html body.ia main.pg .sv-dash-h, html body.ia main.pg .sv-row, html body.ia main.pg .sv-phase { padding-left: 0; padding-right: 0; }
+html body.ia main.pg .sv-dash-h { padding-top: 16px; padding-bottom: 0; }
+html body.ia main.pg .sv-phase { padding-top: clamp(44px, 4.4vw, 64px); padding-bottom: 24px; border-top: 0; align-items: baseline; }
+html body.ia main.pg .sv-row + .sv-phase { margin-top: clamp(20px, 2vw, 32px); border-top: 1px solid var(--rd-rule-2); }
+html body.ia main.pg .sv-phase-n { font-size: 20px; }
+html body.ia main.pg .sv-phase-t { font-family: var(--font-display); font-weight: 300; font-size: clamp(30px, 2.9vw, 40px); line-height: 1.1; letter-spacing: 0; text-transform: none; color: var(--rd-ink); }
+html body.ia main.pg .sv-row { padding-top: 24px; padding-bottom: 26px; border-top: 1px solid var(--rd-rule); transition: background-color .25s ease; }
+html body.ia main.pg .sv-row-n { font-size: 17px; }
+html body.ia main.pg .sv-row-t { font-size: clamp(23px, 1.9vw, 27px); line-height: 1.2; }
+html body.ia main.pg .sv-row-p { min-height: 0; max-width: var(--rd-measure); }
+html body.ia main.pg .sv-row-tag { justify-self: end; border-color: var(--rd-rule-2); padding: 7px 12px; }
+html body.ia main.pg .sv-dash--plain .sv-row:first-of-type { border-top: 0; }
+html body.ia main.pg #people .sv-dash--plain .sv-row { align-items: center; }
+html body.ia main.pg #people .sv-dash--plain .sv-row-t { font-weight: 300; font-size: clamp(36px, 3.6vw, 52px); line-height: 1; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+html body.ia main.pg .sv-dash--plain .sv-row-p b { color: var(--rd-ink); }
+@media (max-width: 1279px) {
+  html body.ia main.pg .sv-row-tag { justify-self: start; margin-top: 6px; }
+  html body.ia main.pg .sv-phase { gap: 10px 16px; }
+  html body.ia main.pg .sv-row { gap: 10px 16px; }
+}
+
+/* B7. infographics sit in the same open language: a hairline frame, the labels at a readable size */
+html body.ia main.pg .ig { border-color: var(--rd-rule); }
+html body.ia main.pg .sv-dash + .ig--after { margin-top: clamp(40px, 4vw, 64px); }
+html body.ia main.pg .sv-dash:has(+ .ig--after) { border-bottom: 1px solid var(--rd-rule); }
+
+/* B8. text tiles become numbered rows on a hairline, two across, so a line runs to a readable length.
+   Portrait and photograph tiles keep their columns and lose the box. */
+html body.ia main.pg .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(40px, 5vw, 96px); }
+html body.ia main.pg .tile { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 8px; align-content: start; background: transparent; border: 0; border-top: 1px solid var(--rd-rule); padding: 28px 0 clamp(36px, 3.4vw, 52px); }
+html body.ia main.pg .tile-top { display: contents; }
+html body.ia main.pg .tile .num { grid-column: 1; grid-row: 1 / span 4; font-size: 20px; line-height: 1.5; }
+html body.ia main.pg .tile .tag { grid-column: 2; text-align: left; margin: 4px 0 12px; }
+html body.ia main.pg .tile h3 { grid-column: 2; margin: 0 0 12px; min-height: 0; font-size: clamp(23px, 2vw, 29px); font-weight: 400; line-height: 1.2; }
+html body.ia main.pg .tile p { grid-column: 2; min-height: 0; font-size: var(--rd-body); max-width: 32em; }
+html body.ia main.pg .tiles--after { margin-top: clamp(40px, 4vw, 64px); }
+/* photograph tiles (people, clients) */
+html body.ia main.pg .tiles--people { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--ia-gap); }
+html body.ia main.pg .tiles:has(.ph--card) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 2.6vw, 40px); }
+html body.ia main.pg .tile:has(.ph) { display: flex; flex-direction: column; padding-top: 20px; }
+html body.ia main.pg .tile:has(.ph) .tile-top { display: flex; margin-bottom: 18px; }
+html body.ia main.pg .tile:has(.ph) .tag { margin: 0; text-align: right; color: var(--rd-ink); }
+html body.ia main.pg .tile:has(.ph) .ph { margin-bottom: 26px; }
+html body.ia main.pg .tile:has(.ph) p { font-size: var(--rd-small); max-width: none; }
+html body.ia main.pg .tile:has(.ph--card) p { font-size: var(--rd-body); }
+html body.ia main.pg .tile:has(.ph) .tile-foot { margin-top: auto; padding-top: 24px; }
+html body.ia main.pg .tiles--people + .sv-dash { margin-top: clamp(24px, 2.4vw, 40px); border-top: 1px solid var(--rd-rule-2); padding-top: 28px; }
+@media (max-width: 1279px) {
+  html body.ia main.pg .tiles { grid-template-columns: minmax(0, 1fr); }
+  html body.ia main.pg .tiles--people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body.ia main.pg .tiles:has(.ph--card) { grid-template-columns: minmax(0, 1fr); }
+  html body.ia main.pg .tile:has(.ph) p { font-size: var(--rd-body); }
 }
 @media (max-width: 767px) {
-  .fx .fx-biorow, .fx .fx-biorows--2 .fx-biorow { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); column-gap: 20px; }
-  .fx .fx-biorow .fx-biorow-t { display: contents; }
-  .fx .fx-biorow .fx-person-id { grid-column: 2; grid-row: 1; align-self: end; }
-  .fx .fx-biorow-line, .fx .fx-biorow .fx-points { grid-column: 1 / -1; }
-  .fx .fx-biorow-line { margin-top: 4px; font-size: 17px; }
-  .fx .bk .slots-day { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .fx .bk .slots-time { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .fx .bk .f2 { grid-template-columns: minmax(0, 1fr); }
-  .fx .fx-qa-a { padding-right: 0; }
+  html body.ia main.pg .tiles--people { grid-template-columns: minmax(0, 1fr); }
+  html body.ia main.pg .tile { grid-template-columns: 40px minmax(0, 1fr); }
 }
-.hm-fx, .hm-fx *, .hm-fx *::before, .hm-fx *::after { box-sizing: border-box; }
-.hm-fx :where(h2, h3, p, ul, ol, figure) { margin: 0; padding: 0; }
-.hm-fx :where(ul, ol) { list-style: none; }
-.hm-fx img { display: block; max-width: 100%; }
-.hm-fx a { color: inherit; }
-.hero-dark .hm-btns .btn { margin: 0; }
-/* even rhythm: cover photograph to the first section */
-.fx .fx-cover:has(.fx-cover-ph):not(:has(.fx-figs)) { padding-bottom: 0; }
-.fx .fx-cover:has(.fx-cover-ph):not(:has(.fx-figs)) + .fx-sec { padding-top: clamp(88px, 8vw, 128px); }
-.fx .fx-posts:empty + .fx-note { margin-top: 0; }
-.legal-toc > p { min-height: 0 !important; height: auto !important; }
-.legal-body .lg-list li { padding: 8px 0 8px 24px; }
-.legal-body .lg-list li::before { top: calc(8px + .85em); }
-@media (max-width: 767px) { .fx .fx-biorow, .fx .fx-biorows--2 .fx-biorow { row-gap: 20px; } .fx .fx-biorow .fx-points { margin-top: 8px; } }
+
+/* B9. remaining pieces at reading size */
+html body.ia main.pg .if-grid li { font-size: clamp(21px, 1.7vw, 26px); }
+html body.ia main.pg .if-grid li span { color: var(--rd-meta); }
+html body.ia main.pg .steps h3 { margin-bottom: 10px; }
+html body.ia main.pg .sv-tags { margin-top: clamp(40px, 4vw, 64px); }
+
+/* ---------- C. sub-pages of The Firm and What We Do (25 Nov 2026, built by tools/split_pages.py) ---------- */
+/* cover without a photograph; the section statement set in the cover's right column */
+html body.ia main.pg .fx-cover--plain { padding-bottom: 0; }
+html body.ia main.pg .fx-label a { color: inherit; text-decoration: none; transition: color .25s ease; }
+html body.ia main.pg .fx-label a:hover { color: var(--rd-ink); }
+html body.ia main.pg .fx-statement { max-width: 22ch; margin: 0; }
+html body.ia main.pg .fx-statement + .fx-lede { margin-top: 28px; }
+html body.ia main.pg .fx-cover-r > :is(.fx-statement, .fx-lede) + .fx-actions { margin-top: 36px; }
+html body.ia main.pg .pg-idx + .sec { padding-top: clamp(64px, 6.5vw, 104px); }
+html body.ia main.pg .fx-cover-wrap + .pg-idx[hidden] + .sec { padding-top: clamp(72px, 7vw, 112px); }
+/* overview: the sub-pages as a row of links under the figures */
+html body.ia main.pg .sv-index-sec--pages { border-top: 0 !important; padding-top: clamp(64px, 6.5vw, 104px); }
+html body.ia main.pg .sv-index--pages .sv-tab-t { font-size: clamp(28px, 2.9vw, 40px); }
+html body.ia main.pg .sv-index--pages .sv-tab-l { font-size: var(--rd-body); max-width: 22em; }
+html body.ia main.pg a.sv-tab::after { content: ''; display: block; width: 32px; height: 1px; margin-top: 10px; background: var(--rd-ink); transition: width .3s cubic-bezier(.22, 1, .36, 1); }
+html body.ia main.pg a.sv-tab:hover::after { width: 56px; }
+html body.ia main.pg a.sv-tab:hover .sv-tab-t { text-decoration: none; }
+/* a service page opens with its numeral and its two paragraphs, the first at lede size */
+html body.ia main.pg .sv-open { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(40px, 6vw, 120px); align-items: start; }
+html body.ia main.pg .sv-open .sv-p { margin: 0; max-width: 36em; }
+html body.ia main.pg .sv-open .sv-p + .sv-p { margin-top: 22px; }
+html body.ia main.pg .sv-open .sv-p--lead { font-size: clamp(21px, 1.9vw, 27px); line-height: 1.45; color: var(--rd-ink); max-width: 28em; }
+@media (max-width: 1279px) { html body.ia main.pg .sv-open { grid-template-columns: minmax(0, 1fr); } }
+/* the end of a page points at the next page */
+.ia .pg-end { padding: 0 0 clamp(72px, 8vw, 128px); }
+.ia .pg-end .pg-next { margin-top: 0; font-size: 12.5px; }
+.ia .pg-end .pg-next::after { width: 48px; }
+.ia .pg-end .pg-next:hover::after { width: 80px; }
+html body.ia main.pg .sv-index-sec + .sec:not(.sv-index-sec) { border-top: 0 !important; }
+
+/* 25 Nov 2026 (owner: "I don't like this design language"): the service / sub-page links are now
+   editorial image cards: a full photograph, then a hairline, numeral, serif name, one line, arrow. */
+html body.ia main.pg .sv-index-sec { padding-top: clamp(48px, 5vw, 80px); padding-bottom: clamp(56px, 6vw, 96px); }
+html body.ia main.pg .sv-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); }
+html body.ia main.pg .sv-index--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html body.ia main.pg a.sv-tab { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "img img" "n t" ". l"; column-gap: 20px; align-content: start; padding: 0 !important; border: 0 !important; text-decoration: none; position: relative; }
+html body.ia main.pg a.sv-tab::after { display: none; }
+html body.ia main.pg .sv-tab-img { grid-area: img; display: block; aspect-ratio: 16 / 10; margin-bottom: 24px; background: #161613 center / cover no-repeat; filter: grayscale(1) brightness(.7); transition: filter .6s ease; border-bottom: 1px solid rgba(245, 242, 235, .22); }
+html body.ia main.pg .sv-index--3 .sv-tab-img { aspect-ratio: 4 / 5; }
+html body.ia main.pg a.sv-tab:hover .sv-tab-img, html body.ia main.pg a.sv-tab:focus-visible .sv-tab-img { filter: grayscale(.1) brightness(.95); }
+html body.ia main.pg a.sv-tab .sv-tab-n { grid-area: n; padding-top: .55em; font-size: 14px; letter-spacing: .14em; color: var(--rd-meta); }
+html body.ia main.pg a.sv-tab .sv-tab-t { grid-area: t; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+html body.ia main.pg a.sv-tab .sv-tab-t::after { content: '\2192'; font-family: var(--font-body, sans-serif); font-size: 20px; color: var(--rd-ink); opacity: .6; transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .35s ease; }
+html body.ia main.pg a.sv-tab:hover .sv-tab-t::after { transform: translateX(6px); opacity: 1; }
+html body.ia main.pg .sv-index--pages a.sv-tab .sv-tab-t { font-size: clamp(26px, 2.4vw, 36px); line-height: 1.1; }
+html body.ia main.pg a.sv-tab .sv-tab-l { grid-area: l; margin-top: 10px; max-width: 30em; color: var(--rd-text); }
+@media (max-width: 760px) {
+  html body.ia main.pg .sv-index, html body.ia main.pg .sv-index--3 { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  html body.ia main.pg .sv-index--3 .sv-tab-img { aspect-ratio: 16 / 10; }
+}
+html body.ia main.pg a.sv-tab { column-gap: 0; }
+html body.ia main.pg a.sv-tab .sv-tab-n { margin-right: 20px; }
+
+/* 25 Nov 2026 (owner: "this format is ugly"): services leave the table. Each phase opens with a large
+   numeral and serif title across the width; its services sit below as thin-bordered cards, two across:
+   number and deliverable on top, serif name, then the description. Single cards span the full width. */
+html body.ia main.pg .sv-dash { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 1.6vw, 24px); border: 0; background: none; }
+html body.ia main.pg .sv-dash-bar { grid-column: 1 / -1; padding: 0 0 8px; border: 0; }
+html body.ia main.pg .sv-dash-bar span { display: none; }
+html body.ia main.pg .sv-dash-bar em { margin: 0; font-size: 12px; color: var(--rd-meta); }
+html body.ia main.pg .sv-dash-h { display: none; }
+html body.ia main.pg .sv-phase { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "n t" "n p"; column-gap: clamp(20px, 2.4vw, 40px); align-items: end; margin: clamp(48px, 5vw, 80px) 0 clamp(4px, .6vw, 10px); padding: 0 0 clamp(20px, 2vw, 28px); border: 0; border-bottom: 1px solid rgba(245, 242, 235, .22); background: none; }
+html body.ia main.pg .sv-dash-bar + .sv-phase { margin-top: clamp(16px, 2vw, 28px); }
+html body.ia main.pg .sv-phase-n { grid-area: n; font-family: var(--font-display); font-weight: 300; font-size: clamp(64px, 7vw, 112px); line-height: .8; color: var(--rd-ink); opacity: .9; }
+html body.ia main.pg .sv-phase-t { grid-area: t; margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(32px, 3.2vw, 48px); line-height: 1.05; color: var(--rd-ink); text-transform: none; letter-spacing: 0; }
+html body.ia main.pg .sv-phase-p { grid-area: p; margin: 8px 0 0; max-width: 40em; font-size: var(--rd-body); color: var(--rd-text); }
+html body.ia main.pg .sv-row { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "n tag" "t t" "p p"; gap: 0; align-content: start; padding: clamp(24px, 2.4vw, 36px); border: 1px solid rgba(245, 242, 235, .16); background: rgba(245, 242, 235, .015); transition: border-color .35s ease, background-color .35s ease; }
+html body.ia main.pg .sv-row:hover { border-color: rgba(245, 242, 235, .42); background: rgba(245, 242, 235, .035); }
+html body.ia main.pg .sv-phase + .sv-row:has(+ .sv-phase), html body.ia main.pg .sv-phase + .sv-row:last-child { grid-column: 1 / -1; }
+html body.ia main.pg .sv-row-n { grid-area: n; font-family: var(--font-display); font-size: 18px; color: var(--rd-meta); }
+html body.ia main.pg .sv-row-tag { grid-area: tag; justify-self: end; align-self: center; padding: 0; border: 0; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--rd-meta); background: none; }
+html body.ia main.pg .sv-row-t { grid-area: t; margin: clamp(28px, 3vw, 44px) 0 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1; color: var(--rd-ink); }
+html body.ia main.pg .sv-row-p { grid-area: p; margin: 14px 0 0; max-width: 34em; font-size: var(--rd-body); line-height: var(--rd-lh); color: var(--rd-text); }
+@media (max-width: 760px) {
+  html body.ia main.pg .sv-dash { grid-template-columns: minmax(0, 1fr); }
+  html body.ia main.pg .sv-phase-n { font-size: 56px; }
+}
+html body.ia main.pg .sv-phase { border-top: 0 !important; padding-top: 0; grid-template-columns: clamp(92px, 9vw, 150px) minmax(0, 1fr); column-gap: 0; }
+@media (max-width: 760px) { html body.ia main.pg .sv-phase { grid-template-columns: 84px minmax(0, 1fr); } }
+
+/* 25 Nov 2026 (owner: "not stacked one after the other, tabular boxes"): the services read as a table.
+   One column per phase, the phase name as a small header cell, its services as equal boxes beneath.
+   Rows line up across columns (subgrid). The large phase numerals, titles and rules are gone. */
+html body.ia main.pg .sv-dash { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto repeat(4, auto); gap: 12px; align-items: stretch; }
+html body.ia main.pg .sv-col { grid-row: 2 / span 5; display: grid; grid-template-rows: subgrid; min-width: 0; }
+html body.ia main.pg .sv-col .sv-phase { grid-column: auto; display: flex; align-items: baseline; gap: 12px; margin: 0; padding: 16px 22px; border: 0 !important; background: rgba(245, 242, 235, .07); }
+html body.ia main.pg .sv-col .sv-phase-n { font-family: var(--font-body, sans-serif); font-size: 12px; line-height: 1; letter-spacing: .14em; color: var(--rd-meta); opacity: 1; }
+html body.ia main.pg .sv-col .sv-phase-t { font-family: var(--font-body, sans-serif); font-size: 13px; font-weight: 500; line-height: 1.2; letter-spacing: .22em; text-transform: uppercase; color: var(--rd-ink); }
+html body.ia main.pg .sv-col .sv-phase-p { display: none; }
+html body.ia main.pg .sv-col .sv-row { grid-column: auto; padding: 22px 22px 26px; }
+html body.ia main.pg .sv-col .sv-row-t { margin-top: 18px; font-size: clamp(22px, 1.8vw, 27px); }
+html body.ia main.pg .sv-col .sv-row-p { margin-top: 10px; font-size: 16px; line-height: 1.6; }
+html body.ia main.pg .sv-col .sv-row-tag { font-size: 10.5px; letter-spacing: .16em; text-align: right; }
+@media (max-width: 1023px) {
+  html body.ia main.pg .sv-dash { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 32px; }
+  html body.ia main.pg .sv-col { grid-row: auto; grid-template-rows: none; gap: 12px; }
+}
+/* columns with fewer services: the last box runs to the bottom so every column ends on the same line */
+html body.ia main.pg .sv-col .sv-row:last-child:nth-child(2) { grid-row: span 4; }
+html body.ia main.pg .sv-col .sv-row:last-child:nth-child(3) { grid-row: span 3; }
+html body.ia main.pg .sv-col .sv-row:last-child:nth-child(4) { grid-row: span 2; }
+@media (max-width: 1023px) { html body.ia main.pg .sv-col .sv-row:last-child { grid-row: auto; } }
+
+/* ---------- D. service holder (owner, 25 Nov 2026, evening): one bordered holder per service page.
+   Left: the services by phase (phase names are small labels). Right: the motion graphic of the selected
+   service, then its description and deliverable. Below 1024px each service opens in place.
+   Markup and graphics: tools/build_service_graphics.py. Behaviour: inaya.js. Without JS everything is stacked
+   and readable. Motion is CSS only and stops under prefers-reduced-motion (the final frame shows). ---------- */
+html body.ia main .svx-sec > .wrap > .svx-label { display: flex; align-items: center; gap: 16px; margin: 0; font-family: var(--font-body); font-weight: 400; font-size: var(--rd-label); line-height: 1.5; letter-spacing: .26em; text-transform: uppercase; color: var(--rd-meta); }
+html body.ia main .svx-sec > .wrap > .svx-label em { font-style: normal; }
+html body.ia main .svx-sec > .wrap > .svx-label::after { content: ''; flex: 0 0 48px; height: 1px; background: currentColor; opacity: .7; }
+html body.ia main .svx-sec .ig { margin-top: clamp(32px, 3.4vw, 52px); }
+html body.ia main .svx-sec .ig-grid { display: none; }
+html body.ia main .svx { margin-top: var(--ia-gap); border: 1px solid var(--rd-rule); background: #0B0B09; }
+html body.ia main .svx-cols[hidden], html body.ia main .svx-phase-p[hidden] { display: none; }
+html body.ia main .svx-phase { display: flex; align-items: baseline; gap: 12px; margin: 0; padding: 26px clamp(20px, 2vw, 30px) 10px; scroll-margin-top: calc(var(--hdr-h, 72px) + 80px); }
+html body.ia main .svx-phase-n { font-family: var(--font-body); font-size: 11.5px; letter-spacing: .14em; color: var(--rd-meta); }
+html body.ia main .svx-phase-t { margin: 0; font-family: var(--font-body); font-weight: 400; font-size: 11.5px; line-height: 1.4; letter-spacing: .24em; text-transform: uppercase; color: var(--rd-meta); }
+html body.ia main .svx-item { scroll-margin-top: calc(var(--hdr-h, 72px) + 80px); }
+html body.ia main .svx-h { margin: 0; font: inherit; }
+html body.ia main .svx-btn { position: relative; display: flex; align-items: baseline; gap: 16px; width: 100%; margin: 0; padding: 11px clamp(20px, 2vw, 30px); border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-appearance: none; appearance: none; transition: background-color .3s ease; }
+html body.ia main .svx-n { flex: 0 0 26px; font-family: var(--font-display); font-size: 15px; line-height: 1; color: var(--rd-meta); font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+html body.ia main .svx-t { font-family: var(--font-display); font-weight: 400; font-size: clamp(20px, 1.55vw, 23px); line-height: 1.2; color: var(--rd-ink); opacity: .62; transition: opacity .3s ease; }
+html body.ia main .svx-btn::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--rd-ink); transform: scaleY(0); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+html body.ia main .svx-btn:hover .svx-t, html body.ia main .svx-item.is-on .svx-t { opacity: 1; }
+html body.ia main .svx-btn:focus-visible { outline: 1px solid var(--rd-ink); outline-offset: -3px; }
+html body.ia main .svx-item.is-on .svx-btn { background: rgba(245, 242, 235, .055); }
+html body.ia main .svx-item.is-on .svx-btn::before { transform: scaleY(1); }
+html body.ia main .svx-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--rd-ink); opacity: .55; transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+html body.ia main .svx-panel { padding: 4px clamp(20px, 2vw, 30px) 28px; }
+html body.ia main .svx-gfx { display: block; aspect-ratio: 560 / 380; max-width: 620px; margin: 0 auto; }
+html body.ia main .svx-cap { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 14px; }
+html body.ia main .svx-p { margin: 0; max-width: 36em; font-size: var(--rd-body); line-height: var(--rd-lh); color: var(--rd-text); }
+html body.ia main .svx-tag { display: inline-block; padding: 7px 12px; border: 1px solid var(--rd-rule-2); font-size: 11.5px; line-height: 1.3; letter-spacing: .18em; text-transform: uppercase; color: var(--rd-ink); white-space: nowrap; }
+/* with JS below 1024px: one service open at a time */
+html body.ia main .svx.is-js .svx-item:not(.is-on) .svx-panel { display: none; }
+html body.ia main .svx.is-js .svx-item + .svx-item, html body.ia main .svx:not(.is-js) .svx-item + .svx-item { border-top: 1px solid rgba(245, 242, 235, .08); }
+html body.ia main .svx-group:last-child { padding-bottom: 14px; }
+@media (min-width: 1024px) {
+  html body.ia main .svx.is-js .svx-body { position: relative; min-height: 700px; --svx-l: clamp(320px, 31%, 400px); }
+  html body.ia main .svx.is-js .svx-group { width: var(--svx-l); }
+  html body.ia main .svx.is-js .svx-body::before { content: ''; position: absolute; left: var(--svx-l); top: 0; bottom: 0; width: 1px; background: var(--rd-rule); }
+  html body.ia main .svx.is-js .svx-item + .svx-item { border-top: 0; }
+  html body.ia main .svx.is-js .svx-btn { padding-top: 10px; padding-bottom: 10px; }
+  html body.ia main .svx.is-js .svx-item.is-on .svx-panel { position: absolute; left: var(--svx-l); right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; padding: clamp(22px, 2.2vw, 34px) clamp(26px, 3vw, 48px) clamp(26px, 2.6vw, 38px); animation: svx-in .5s ease both; }
+  html body.ia main .svx.is-js .svx-gfx { flex: 1 1 auto; min-height: 0; width: 100%; max-width: none; aspect-ratio: auto; }
+  html body.ia main .svx.is-js .svx-cap { flex: 0 0 auto; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; margin-top: 18px; padding-top: 22px; border-top: 1px solid var(--rd-rule); min-height: 6.6em; }
+  html body.ia main .svx.is-js .svx-p { max-width: 34em; }
+}
+@keyframes svx-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* the graphics: thin warm-white strokes on black, no grid */
+html body.ia main .gx { display: block; width: 100%; height: 100%; overflow: visible; }
+html body.ia main .gx-l { fill: none; stroke: #F4EFE6; stroke-opacity: .3; stroke-width: 1; }
+html body.ia main .gx-b { stroke-opacity: .88; stroke-width: 1.15; }
+html body.ia main .gx-faint { stroke-opacity: .12; }
+html body.ia main .gx-dash { stroke-dasharray: 2 5; stroke-opacity: .5; }
+html body.ia main .gx-f { fill: #F4EFE6; fill-opacity: .13; }
+html body.ia main .gx-f--on { fill-opacity: .9; }
+html body.ia main .gx-node { fill: #0B0B09; stroke: #F4EFE6; stroke-width: 1.2; }
+html body.ia main .gx-node--dim { stroke-opacity: .45; }
+html body.ia main .gx-on { fill: #F4EFE6; }
+html body.ia main .gx-dim { fill: #F4EFE6; fill-opacity: .55; }
+html body.ia main .gx-ring { fill: none; stroke: #F4EFE6; stroke-opacity: .32; stroke-width: 1; }
+html body.ia main .gx-pulse { fill: none; stroke: #F4EFE6; stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center; }
+html body.ia main .gx-run { fill: none; stroke: #F4EFE6; stroke-width: 3; stroke-linecap: round; stroke-dasharray: .6 99.4; stroke-dashoffset: .6; opacity: 0; }
+html body.ia main .gx-t { font-family: var(--font-body); font-weight: 300; font-size: 12.5px; letter-spacing: .02em; fill: #D9D3C9; }
+html body.ia main .gx-m { fill: #A79E92; }
+html body.ia main .gx-h { font-family: var(--font-body); font-weight: 400; font-size: 9.5px; letter-spacing: .22em; fill: #F4EFE6; }
+html body.ia main .gx-n { font-family: var(--font-display); font-size: 14px; fill: #A79E92; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+@media (max-width: 1023px) {
+  html body.ia main .gx-t { font-size: 17px; letter-spacing: 0; }
+  html body.ia main .gx-h { font-size: 13.5px; letter-spacing: .14em; }
+  html body.ia main .gx-n { font-size: 20px; }
+  html body.ia main .gx-l { stroke-width: 1.5; } html body.ia main .gx-b { stroke-width: 1.8; }
+  html body.ia main .gx-node, html body.ia main .gx-ring { stroke-width: 1.7; }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  html body.ia main .gx-t { font-size: 13px; } html body.ia main .gx-h { font-size: 11px; } html body.ia main .gx-n { font-size: 16px; }
+  html body.ia main .gx-l { stroke-width: 1.1; } html body.ia main .gx-b { stroke-width: 1.3; }
+}
+/* motion: plays when the service is selected and the holder is on screen (.is-live, set by inaya.js) */
+html body.ia main .svx.is-js:not(.is-live) .gx { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  html body.ia main .svx.is-live .is-on .gx-d { stroke-dasharray: 1; animation: gx-draw var(--u, .8s) cubic-bezier(.4, 0, .2, 1) var(--d, 0s) both; }
+  html body.ia main .svx.is-live .is-on .gx-i { animation: gx-fade .7s ease var(--d, 0s) both; }
+  html body.ia main .svx.is-live .is-on .gx-p { transform-box: fill-box; transform-origin: center; animation: gx-pop .55s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+  html body.ia main .svx.is-live .is-on .gx-w { transform-box: fill-box; transform-origin: 0 50%; animation: gx-grow .8s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+  html body.ia main .svx.is-live .is-on .gx-pulse { animation: gx-pulse 3.4s ease-out var(--d, 0s) infinite; }
+  html body.ia main .svx.is-live .is-on .gx-run { animation: gx-run var(--u, 4s) linear var(--d, 0s) infinite; }
+  html body.ia main .svx.is-auto .svx-item.is-on .svx-prog { animation: svx-prog 10s linear both; }
+  html body.ia main .svx.is-auto.is-paused .svx-item.is-on .svx-prog { animation-play-state: paused; }
+}
+@keyframes gx-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes gx-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gx-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+@keyframes gx-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes gx-pulse { 0% { opacity: .6; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.6); } }
+@keyframes gx-run { 0% { opacity: 1; stroke-dashoffset: .6; } 55% { opacity: 1; stroke-dashoffset: -99.4; } 56%, 100% { opacity: 0; stroke-dashoffset: -99.4; } }
+@keyframes svx-prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- E. service pages read as chapters (owner, 25 Nov 2026): every chapter starts on a full-width
+   hairline with the same opener (small label and short rule, then the serif heading where one exists). ---------- */
+html body.ia main.pg .sec + .sec { border-top: 1px solid rgba(245, 242, 235, .12); }
+html body.ia main.pg .sv-sit { padding-top: clamp(56px, 5.5vw, 88px); padding-bottom: clamp(56px, 5.5vw, 88px); }
+html body.ia main.pg .sv-sit .sv-tags { margin-top: 0; }
+html body.ia main.pg .sv-sit .sv-tags-l { display: flex; align-items: center; gap: 16px; }
+html body.ia main.pg .sv-sit .sv-tags-l::after { content: ''; flex: 0 0 48px; height: 1px; background: currentColor; opacity: .7; }
+html body.ia main.pg .sv-sit .sv-tags-row { margin-top: 28px; }
+@media (max-width: 599px) { html body.ia main .svx-gfx { margin: 0 -10px; } html body.ia main .svx-panel { padding-top: 10px; } }

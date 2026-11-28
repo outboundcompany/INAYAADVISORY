@@ -215,3 +215,234 @@
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(later);
   window.addEventListener('resize', later);
 })();
+
+/* ---------------------------------------------------------------------------------------------------
+   SOFT MOTION (26 Nov 2026, owner): one motion system for every click on the site.
+   Timing lives in shell.css (--ease-soft, --dur-soft, --dur-hover). This helper grows or closes a panel
+   from its measured height and then hands it back to height:auto, so nothing jumps and nothing slides.
+     IBMotion.open(panel) / IBMotion.close(panel, done)      any element
+     <details>                                               enhanced automatically (summary stays native)
+     "Read more"                                             built below from long passages
+   prefers-reduced-motion: every change is instant. No library; one reflow per click.
+   --------------------------------------------------------------------------------------------------- */
+(function () {
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function settle(el, fn) {
+    var token = (el._ibT = (el._ibT || 0) + 1), done = false;
+    function end(e) {
+      if (e && (e.target !== el || e.propertyName !== 'height')) return;
+      if (done || el._ibT !== token) return; done = true;
+      el.removeEventListener('transitionend', end); fn();
+    }
+    el.addEventListener('transitionend', end);
+    setTimeout(end, 950);                         /* WebKit can drop transitionend when a tab is throttled */
+  }
+  /* animate el from one height to another (numbers, px), then clear the inline height */
+  function run(el, from, to, after) {
+    if (REDUCED || from === to) { el.style.height = ''; el.classList.remove('ib-anim', 'ib-opening'); if (after) after(); return; }
+    el.style.height = from + 'px'; el.classList.add('ib-clip');
+    void el.offsetHeight;                          /* one reflow: commit the start height */
+    el.classList.add('ib-anim'); el.style.height = to + 'px';
+    settle(el, function () { el.classList.remove('ib-anim', 'ib-opening', 'ib-clip'); el.style.height = ''; if (after) after(); });
+  }
+  function open(el) { el.hidden = false; var to = el.scrollHeight; el.classList.add('ib-opening'); run(el, 0, to); }
+  function close(el, after) { run(el, el.offsetHeight, 0, function () { if (after) after(); }); }
+  window.IBMotion = { open: open, close: close, run: run, reduced: REDUCED };
+
+  /* every <details> outside the header */
+  var ds = document.querySelectorAll('details');
+  [].forEach.call(ds, function (d) {
+    if (d.closest('.ix-hdr') || d.hasAttribute('data-no-soft')) return;
+    var sum = d.querySelector('summary'); if (!sum) return;
+    var panel = document.createElement('div'); panel.className = 'ib-dc';
+    while (sum.nextSibling) panel.appendChild(sum.nextSibling);
+    d.appendChild(panel); d.classList.add('ib-d'); if (d.open) d.classList.add('ib-open');
+    sum.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (d.classList.contains('ib-open')) { d.classList.remove('ib-open'); close(panel, function () { if (!d.classList.contains('ib-open')) d.open = false; }); }
+      else { d.open = true; d.classList.add('ib-open'); panel.classList.add('ib-opening'); run(panel, 0, panel.scrollHeight); }
+    });
+  });
+
+  /* "Read more": a passage keeps its opening sentence(s); the rest opens in place. Nothing is removed from
+     the source, so without JavaScript the whole text shows. A group is a container whose direct, text-only
+     paragraphs are read as one passage. */
+  var GROUPS = '[data-read-more]';             /* opt-in per container; the homepage shows its text in full (owner, 26 Nov) */
+  var LIMIT = 40;                                   /* words that may stay visible */
+  function words(s) { s = s.replace(/\s+/g, ' ').trim(); return s ? s.split(' ').length : 0; }
+  function sentences(s) { return s.match(/[^.!?]+[.!?]+(?=\s|$)\s*|[^.!?]+$/g) || [s]; }
+  var groups = document.querySelectorAll(GROUPS), uid = 0;
+  [].forEach.call(groups, function (box) {
+    var ps = [], i, total = 0;
+    for (i = 0; i < box.children.length; i++) { var el = box.children[i]; if (el.tagName === 'P' && !el.children.length && !el.className) ps.push(el); }
+    for (i = 0; i < ps.length; i++) total += words(ps[i].textContent);
+    if (!ps.length || total <= LIMIT) return;
+    var first = ps[0], parts = sentences(first.textContent), keep = parts[0], k = 1;
+    while (k < parts.length && words(keep + parts[k]) <= LIMIT) { keep += parts[k]; k++; }
+    var rest = parts.slice(k).join(''), hidden = [], id = 'ib-rm-' + (++uid);
+    if (!rest && ps.length < 2) return;
+    var wrap = document.createElement('div'); wrap.className = 'ib-rm-box'; wrap.id = id;
+    first.parentNode.insertBefore(wrap, first);
+    for (i = 0; i < ps.length; i++) wrap.appendChild(ps[i]);
+    if (rest) {
+      var span = document.createElement('span'); span.className = 'ib-rm-rest'; span.textContent = rest;
+      first.textContent = keep.replace(/\s+$/, '') + ' '; first.appendChild(span); hidden.push(span);
+    }
+    for (i = 1; i < ps.length; i++) { ps[i].classList.add('ib-rm-rest'); hidden.push(ps[i]); }
+    function show(v) { for (var j = 0; j < hidden.length; j++) hidden[j].hidden = !v; }
+    show(false);
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ib-rm';
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', id); btn.textContent = 'Read more';
+    wrap.insertAdjacentElement('afterend', btn);
+    btn.addEventListener('click', function () {
+      var opening = btn.getAttribute('aria-expanded') !== 'true', h0 = wrap.offsetHeight, h1;
+      btn.setAttribute('aria-expanded', opening ? 'true' : 'false'); btn.textContent = opening ? 'Read less' : 'Read more';
+      wrap.style.height = '';
+      if (opening) { show(true); h1 = wrap.offsetHeight; wrap.classList.add('ib-opening'); run(wrap, h0, h1); }
+      else { show(false); h1 = wrap.offsetHeight; show(true); run(wrap, h0, h1, function () { if (btn.getAttribute('aria-expanded') !== 'true') show(false); }); }
+    });
+  });
+})();
+
+/* ---------------------------------------------------------------------------------------------------
+   Pages that carry a dot visual (a cover band with data-dots) fetch dots.js here if they have not loaded
+   it themselves, so the generated pages need no extra script tag.
+   --------------------------------------------------------------------------------------------------- */
+(function () {
+  if (!document.querySelector('[data-dots]') || window.IBDots) return;
+  if (document.querySelector('script[src*="dots.js"]')) return;
+  var sc = document.createElement('script'); sc.src = '/dots.js?v=57'; sc.defer = true; document.head.appendChild(sc);
+})();
+
+/* The image curtain on the pages built by tools/build_pages.py: mark each image as it scrolls in. */
+(function () {
+  var imgs = document.querySelectorAll('main.p2 .rv-img'); if (!imgs.length) return;
+  if (!('IntersectionObserver' in window)) { [].forEach.call(imgs, function (el) { el.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px 50px 0px', threshold: 0 });
+  [].forEach.call(imgs, function (el) { io.observe(el); });
+  window.addEventListener('load', function () { [].forEach.call(imgs, function (el) { if (el.getBoundingClientRect().bottom < 0) el.classList.add('is-in'); }); });
+})();
+
+/* Sticky index on the inner pages: the entry for the item nearest the middle of the screen is bright. */
+(function () {
+  var groups = document.querySelectorAll('.in-idx'); if (!groups.length) return;
+  var tick = false;
+  function update() {
+    tick = false; var mid = window.innerHeight / 2;
+    [].forEach.call(groups, function (g) {
+      var items = g.querySelectorAll('.in-idx-item'), nav = g.querySelectorAll('.in-idx-nav li'), best = 0, bd = Infinity;
+      [].forEach.call(items, function (it, i) { var r = it.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      [].forEach.call(nav, function (li, i) { li.classList.toggle('is-on', i === best); });
+    });
+  }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update); update();
+})();
+
+
+/* ---------------------------------------------------------------------------------------------------
+   PHONE EDITION (Shayan, 28 Nov 2026). Runs at 760px and under only; nothing here runs on desktop.
+   1. The menu opens with both groups standing open (a tap on a group label closes or opens it).
+   2. The desktop notice: about 12 seconds after the page opens (after the homepage loader has finished),
+      once per visit, a short pop-up says the full site is designed for desktop. It closes on the cross,
+      on "Continue on this phone", on Escape and on a tap outside it. It never opens while a form is being
+      filled, while the menu or another pop-up is open, or on the member pages of the Majlis.
+      /?popnow shortens the wait for testing and ignores the once-per-visit record.
+   --------------------------------------------------------------------------------------------------- */
+(function () {
+  var d = document, w = window, root = d.documentElement;
+  var mq = w.matchMedia ? w.matchMedia('(max-width: 760px)') : null;
+  if (!mq || !mq.matches) return;
+
+  /* ---------- 1. menu ---------- */
+  var hdr = d.getElementById('ix-hdr'), burger = hdr && hdr.querySelector('.ix-burger'), mnav = d.getElementById('ix-mnav');
+  if (burger && mnav) {
+    var opened = false;
+    burger.addEventListener('click', function () {
+      if (opened || !mq.matches) return;
+      opened = true;
+      [].forEach.call(mnav.querySelectorAll('.ix-macc--drop'), function (acc) {
+        var b = acc.querySelector('.ix-mtop');
+        acc.classList.add('is-open');
+        if (b) b.setAttribute('aria-expanded', 'true');
+      });
+    });
+  }
+
+  /* ---------- 2. the desktop notice ---------- */
+  if (/^\/majlis\/./.test(location.pathname)) return;
+  var KEY = 'ix-desktop-notice', TEST = /[?&]popnow\b/.test(location.search), DELAY = TEST ? 600 : 12000;
+  function seen() { try { return w.sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function remember() { try { w.sessionStorage.setItem(KEY, '1'); } catch (e) {} }
+  if (!TEST && seen()) return;
+
+  var typed = false, pop = null, last = null;
+  function isField(el) { return !!el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && el.type !== 'hidden'; }
+  d.addEventListener('input', function (e) { if (isField(e.target)) typed = true; }, true);
+  d.addEventListener('change', function (e) { if (isField(e.target)) typed = true; }, true);
+
+  function busy() {
+    if (d.getElementById('loader') || root.classList.contains('intro-lock')) return true;      /* homepage loader */
+    if (hdr && hdr.classList.contains('is-menu')) return true;                                 /* menu open */
+    if (d.querySelector('.ga-modal.is-open, .ga-modal:not([hidden])')) return true;            /* another pop-up */
+    if (isField(d.activeElement)) return true;                                                 /* a field has the cursor */
+    return false;
+  }
+
+  function close() {
+    if (!pop) return;
+    var el = pop; pop = null;
+    d.removeEventListener('keydown', onKey, true);
+    el.classList.remove('is-open');
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 260);
+    if (last && last.focus && d.contains(last)) { try { last.focus({ preventScroll: true }); } catch (e) { last.focus(); } }
+    last = null;
+  }
+  function onKey(e) {
+    if (!pop) return;
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === 'Tab') {
+      var f = pop.querySelectorAll('button'), first = f[0], end = f[f.length - 1];
+      if (e.shiftKey && (d.activeElement === first || !pop.contains(d.activeElement))) { e.preventDefault(); end.focus(); }
+      else if (!e.shiftKey && (d.activeElement === end || !pop.contains(d.activeElement))) { e.preventDefault(); first.focus(); }
+    }
+  }
+  function show() {
+    if (pop || typed || !mq.matches) return;
+    if (!TEST && seen()) return;
+    if (busy()) { setTimeout(show, 4000); return; }
+    remember();
+    pop = d.createElement('div');
+    pop.className = 'ix-dpop';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-modal', 'true');
+    pop.setAttribute('aria-labelledby', 'ix-dpop-t');
+    pop.setAttribute('aria-describedby', 'ix-dpop-p');
+    pop.innerHTML =
+      '<div class="ix-dpop-box" tabindex="-1">' +
+        '<button class="ix-dpop-x" type="button" aria-label="Close"></button>' +
+        '<p class="ix-dpop-l">Inaya Advisory</p>' +
+        '<h2 class="ix-dpop-t" id="ix-dpop-t">The full site is designed for desktop.</h2>' +
+        '<p class="ix-dpop-p" id="ix-dpop-p">The phone edition carries the essentials. Our full materials, including the course of a mandate and our network profiles, are presented on a larger screen.</p>' +
+        '<button class="ix-dpop-go" type="button">Continue on this phone</button>' +
+      '</div>';
+    d.body.appendChild(pop);
+    pop.addEventListener('click', function (e) {
+      if (e.target === pop || (e.target.closest && e.target.closest('.ix-dpop-x, .ix-dpop-go'))) close();
+    });
+    d.addEventListener('keydown', onKey, true);
+    last = d.activeElement && d.activeElement !== d.body ? d.activeElement : null;
+    void pop.offsetWidth;                          /* commit the start state, then a plain 250ms fade */
+    pop.classList.add('is-open');
+    var box = pop.querySelector('.ix-dpop-box');
+    try { box.focus({ preventScroll: true }); } catch (e) { box.focus(); }
+  }
+  function leave() { if (!mq.matches) close(); }
+  if (mq.addEventListener) mq.addEventListener('change', leave); else if (mq.addListener) mq.addListener(leave);
+
+  /* the wait starts once the homepage loader has left */
+  (function start() {
+    if (d.getElementById('loader') || root.classList.contains('intro-lock')) { setTimeout(start, 300); return; }
+    setTimeout(show, DELAY);
+  })();
+})();

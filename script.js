@@ -45,7 +45,7 @@ if ('IntersectionObserver' in window && revealEls.length) {
         io.unobserve(entry.target);
       }
     });
-  }, { rootMargin: '0px 0px -8% 0px' });
+  }, { rootMargin: '0px 0px 50px 0px' });
   revealEls.forEach(function (el) { io.observe(el); });
 } else {
   revealEls.forEach(function (el) { el.classList.add('is-revealed'); });
@@ -88,13 +88,16 @@ if (location.hash === '#thesis' || location.hash === '#about' || location.hash =
   });
 }
 
-// Service switcher — clicking a card swaps the panel above
-document.querySelectorAll('.svc-tab').forEach(function (tab) {
+// Service switcher: choosing a tab switches the text and the graphic together (CSS fades one out, then the other in).
+document.querySelectorAll('[data-svc-tab]').forEach(function (tab) {
   tab.addEventListener('click', function () {
     var key = tab.getAttribute('data-svc-tab');
-    document.querySelectorAll('.svc-tab').forEach(function (t) { t.classList.toggle('active', t === tab); });
-    document.querySelectorAll('.svc-panel').forEach(function (p) {
-      p.classList.toggle('active', p.getAttribute('data-svc-panel') === key);
+    document.querySelectorAll('[data-svc-tab]').forEach(function (t) { var on = t.getAttribute('data-svc-tab') === key; t.classList.toggle('active', on); if (t.hasAttribute('aria-pressed')) t.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    document.querySelectorAll('[data-svc-panel]').forEach(function (p) {
+      var on = p.getAttribute('data-svc-panel') === key;
+      p.classList.toggle('active', on);
+      if (on) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true');
+      if (on) { var dv = p.querySelector('[data-dots]'); if (dv) dv._reset = true; }      /* a looping graphic starts from its first frame */
     });
   });
 });
@@ -102,6 +105,15 @@ document.querySelectorAll('.svc-tab').forEach(function (tab) {
 // Funnel timeline — on every frame, the step nearest mid-viewport is active.
 // Computed from scroll position (not an observer), so no scroll speed can skip a step.
 var flowSteps = document.querySelectorAll('.flow-step');
+// The dot field beside the steps follows the same active step: dots.js morphs it to that step's formation.
+var flowRingAt = -1;
+function flowRing(idx) {
+  if (idx < 0 || idx === flowRingAt) return;
+  flowRingAt = idx;
+  var ring = document.querySelector('.flow-ring'); if (!ring) return;
+  ring._step = idx;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.IBDots && window.IBDots.redraw) window.IBDots.redraw();
+}
 if (flowSteps.length) {
   var flowTicking = false;
   var updateFlow = function () {
@@ -114,6 +126,7 @@ if (flowSteps.length) {
       if (d < bestDist) { bestDist = d; best = s; }
     });
     flowSteps.forEach(function (s) { s.classList.toggle('active', s === best); });
+    flowRing(Array.prototype.indexOf.call(flowSteps, best));
     flowTicking = false;
   };
   var onFlowScroll = function () {
@@ -349,3 +362,56 @@ function mountCalEmbed(container, calLink, name, email, onBooked) {
     Cal('on', { action: 'bookingSuccessfulV2', callback: fireBooked });
   } catch (e) {}
 }
+
+// Global Access: each region box opens a pop-up on the black. Esc, the Close button and a click outside close it;
+// focus stays inside while it is open and returns to the box afterwards; the page behind does not scroll.
+(function () {
+  var boxes = document.querySelectorAll('.ga-region'); if (!boxes.length) return;
+  var open = null, from = null;
+  function focusables(m) { return m.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])'); }
+  function show(id, btn) {
+    var m = document.getElementById(id); if (!m) return;
+    var sw = window.innerWidth - document.documentElement.clientWidth;           /* keep the page from shifting when its scrollbar goes */
+    open = m; from = btn; m.hidden = false; document.documentElement.classList.add('ga-lock'); if (sw > 0) document.body.style.paddingRight = sw + 'px';
+    void m.offsetHeight; m.classList.add('is-open');
+    var body = m.querySelector('.ga-modal-body'); if (body) body.scrollTop = 0; m.querySelector('.ga-modal-box').focus({ preventScroll: true });
+  }
+  function hide() {
+    if (!open) return; var m = open; open = null;
+    m.classList.remove('is-open'); document.documentElement.classList.remove('ga-lock'); document.body.style.paddingRight = '';
+    setTimeout(function () { m.hidden = true; }, 420);
+    if (from) from.focus({ preventScroll: true });
+  }
+  [].forEach.call(boxes, function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-region'), b); }); });
+  [].forEach.call(document.querySelectorAll('.ga-modal'), function (m) {
+    m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.ga-close')) hide(); });
+    // only the text inside the panel scrolls: wheel and touch anywhere else on the pop-up do nothing
+    var stop = function (e) {
+      var b = e.target.closest && e.target.closest('.ga-modal-body');
+      if (!b || b.scrollHeight <= b.clientHeight) { e.preventDefault(); return; }
+      if (e.type === 'wheel') { var up = e.deltaY < 0; if ((up && b.scrollTop <= 0) || (!up && b.scrollTop + b.clientHeight >= b.scrollHeight - 1)) e.preventDefault(); }
+    };
+    m.addEventListener('wheel', stop, { passive: false }); m.addEventListener('touchmove', stop, { passive: false });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!open) return;
+    if (e.key === 'Escape') { hide(); return; }
+    if (e.key === 'Tab') {
+      var f = focusables(open), first = f[0], last = f[f.length - 1];
+      if (!f.length) { e.preventDefault(); return; }
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === open.querySelector('.ga-modal-box'))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+
+// Image curtain (the .rv-img reveal used on the inner pages): mark each image as it scrolls in.
+(function () {
+  var imgs = document.querySelectorAll('.rv-img'); if (!imgs.length) return;
+  if (!('IntersectionObserver' in window)) { imgs.forEach(function (el) { el.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px 50px 0px', threshold: 0 });
+  imgs.forEach(function (el) { io.observe(el); });
+  window.addEventListener('load', function () { imgs.forEach(function (el) { if (el.getBoundingClientRect().bottom < 0) el.classList.add('is-in'); }); });
+})();

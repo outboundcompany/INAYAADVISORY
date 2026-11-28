@@ -1,5 +1,6 @@
 /* Education pages: same dark system as /insights and /privacy */
-:root{
+/* not on the four guides (html.edu-doc): they take the site tokens from styles.css and shell.css */
+:root:where(:not(.edu-doc)){
   --ink:#0B0B09;--panel:#11100E;--line:rgba(245,242,235,.12);--line-2:#3B3730;
   --cream:#F4EFE6;--warm:#A79E92;--muted:#7E766C;--faint:#5F594F;
   --serif:"Cormorant Garamond",Georgia,serif;
@@ -7,15 +8,18 @@
   --wm:"Marcellus",Georgia,serif;
   --gut:clamp(20px,5vw,64px);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
-img{display:block;max-width:100%}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
-p{font-size:15px;line-height:1.75;color:var(--warm)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+/* 28 Nov 2026: the base rules below do not apply on the four education guides (body.nx.edu), which are inner pages
+   and take their base from styles.css and inner.css. :where() keeps every selector's weight as it was for the other pages. */
+html,body:where(:not(.edu)),:where(body:not(.edu)) *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html:where(:not(.edu-doc)){scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html,body:where(:not(.edu)),:where(body:not(.edu)) *{animation:none!important;transition:none!important}}
+body:where(:not(.edu)){background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+:where(body:not(.edu)) img{display:block;max-width:100%}
+:where(body:not(.edu)) a{color:inherit}
+:where(body:not(.edu)) .wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+:where(body:not(.edu)) p{font-size:15px;line-height:1.75;color:var(--warm)}
+:where(body:not(.edu)) a:focus-visible,:where(body:not(.edu)) button:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
 .eyebrow{font-size:10px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
 
 /* header, identical geometry to every other page */
@@ -28,11 +32,11 @@ header.site.scrolled{background:rgba(11,11,9,.82);backdrop-filter:blur(10px);-we
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
 ::view-transition-group(inaya-logo){animation-duration:0s}
 
-.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-size:13px;letter-spacing:.04em;padding:14px 26px;border:1px solid var(--cream);background:var(--cream);color:var(--ink);text-decoration:none;cursor:pointer;transition:opacity .2s}
-.btn:hover{opacity:.86}
-.btn-ghost{background:transparent;color:var(--cream);border-color:var(--line-2)}
-.btn-ghost:hover{border-color:var(--warm);opacity:1}
-.btn-sm{padding:10px 18px;font-size:12px}
+:where(body:not(.edu)) .btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-size:13px;letter-spacing:.04em;padding:14px 26px;border:1px solid var(--cream);background:var(--cream);color:var(--ink);text-decoration:none;cursor:pointer;transition:opacity .2s}
+:where(body:not(.edu)) .btn:hover{opacity:.86}
+:where(body:not(.edu)) .btn-ghost{background:transparent;color:var(--cream);border-color:var(--line-2)}
+:where(body:not(.edu)) .btn-ghost:hover{border-color:var(--warm);opacity:1}
+:where(body:not(.edu)) .btn-sm{padding:10px 18px;font-size:12px}
 .btn-dl svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.4}
 .textlink{font-size:13px;color:var(--warm);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:2px}
 .textlink:hover{color:var(--cream)}
@@ -232,3 +236,74 @@ header.site.scrolled{background:rgba(11,11,9,.82);backdrop-filter:blur(10px);-we
 .serves-img img{filter:grayscale(1) contrast(1.04) brightness(.85)}
 .serves-line{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,36px);line-height:1.25;color:var(--cream);margin-top:16px;max-width:22ch}
 @media(max-width:860px){.serves-grid{grid-template-columns:1fr}.serves-img{aspect-ratio:4/3}}
+
+
+/* =====================================================================================================
+   EDUCATION GUIDES, inner-page design (28 Nov 2026). Pages: /education/<four guides>, built by
+   tools/build_edu_deep.py with body class "nx edu". The layout is inner.css; only the additions the
+   guides need are here, with inner.css values: label 12px/500/.26em #A79E92, text #D9D3C9, ink #F4EFE6,
+   edge rgba(245,242,235,.18), Cormorant Garamond headings, DM Sans 300 text. All black, no fills, no colour.
+   ===================================================================================================== */
+html body.nx.edu .nx-hero .label a { color: inherit; }
+/* market figures: the number in the heading band, the line beneath */
+html body.nx.edu .edu-num { font-family: var(--nx-serif); font-weight: 300; font-size: clamp(44px, 4.4vw, 64px); line-height: 1; color: var(--nx-ink); font-variant-numeric: lining-nums; white-space: nowrap; }
+html body.nx.edu .edu-num .u { font-size: .46em; letter-spacing: .02em; color: var(--nx-meta); margin: 0 .16em; }
+html body.nx.edu .edu-num .u:first-child { margin-left: 0; }
+html body.nx.edu .edu-fig .hd { padding-top: clamp(22px, 2.2vw, 30px); padding-bottom: clamp(20px, 2vw, 28px); }
+html body.nx.edu sup { font-size: .68em; line-height: 0; vertical-align: super; margin-left: 3px; color: var(--nx-meta); }
+html body.nx.edu sup a { color: inherit; }
+html body.nx.edu sup a:hover, html body.nx.edu sup a:focus-visible { color: var(--nx-ink); }
+/* bar chart: one thin-edged panel, white bars on fine tracks */
+html body.nx.edu .edu-chart { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 80px); align-items: center; margin-top: var(--nx-gap); padding: clamp(24px, 2.8vw, 40px) clamp(20px, 2.8vw, 40px); border: 1px solid var(--nx-line); background: rgba(244, 239, 230, .012); }
+html body.nx.edu .edu-chart h3 { font-family: var(--nx-serif); font-size: var(--nx-h3); line-height: 1.15; color: var(--nx-ink); }
+html body.nx.edu .edu-chart figcaption p { margin-top: 12px; font-size: 16px; font-weight: 300; line-height: 1.62; color: var(--nx-text); }
+html body.nx.edu .edu-bars { display: grid; row-gap: 14px; min-width: 0; }
+html body.nx.edu .edu-bar { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) auto; column-gap: 16px; align-items: center; font-size: 15px; line-height: 1.4; color: var(--nx-text); }
+html body.nx.edu .edu-bar-t { position: relative; display: block; height: 7px; background: rgba(245, 242, 235, .1); }
+html body.nx.edu .edu-bar-t i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); background: rgba(245, 242, 235, .46); }
+html body.nx.edu .edu-bar.is-hi .edu-bar-t i { background: var(--nx-ink); }
+html body.nx.edu .edu-bar-v { min-width: 5.6em; text-align: right; color: var(--nx-ink); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+html body.nx.edu .edu-bar.is-hi .edu-bar-l { color: var(--nx-ink); }
+/* photograph beside the opening text: inside the margins, black and white */
+html body.nx.edu .edu-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 80px); align-items: center; }
+html body.nx.edu .edu-split .nx-ph { aspect-ratio: 4 / 3; }
+html body.nx.edu .edu-split-t p + p { margin-top: 1.1em; }
+/* small label inside a card or panel */
+html body.nx.edu .edu-k { display: block; margin: 0 0 8px; font-family: var(--nx-sans); font-size: 10.5px; font-weight: 500; line-height: 1.6; letter-spacing: .22em; text-transform: uppercase; color: var(--nx-meta); }
+html body.nx.edu .edu-gw .nx-gw-c h3 { margin-bottom: 14px; font-weight: 300; }
+html body.nx.edu .edu-gw .nx-gw-c p { font-size: 16px; font-weight: 300; line-height: 1.62; color: var(--nx-text); }
+html body.nx.edu .edu-gw .edu-k { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--nx-line); }
+html body.nx.edu .nx-cmp .rw p { font-size: 15.5px; line-height: 1.55; }
+html body.nx.edu .nx-tl .nx-box p { font-size: 15.5px; line-height: 1.55; }
+/* links inside a card */
+html body.nx.edu .edu-links { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 1.1em; }
+html body.nx.edu .nx-box .nx-fine { margin-top: 1.1em; font-size: 13.5px; color: var(--nx-meta); }
+/* notes and sources */
+html body.nx.edu .edu-notes { max-width: 62em; padding-top: clamp(24px, 2.6vw, 36px); border-top: 1px solid var(--nx-line); }
+html body.nx.edu .edu-notes .label { margin-bottom: 16px; }
+html body.nx.edu .edu-notes li { font-size: 13.5px; font-weight: 300; line-height: 1.6; color: var(--nx-meta); scroll-margin-top: 150px; overflow-wrap: anywhere; }
+html body.nx.edu .edu-notes li + li { margin-top: 6px; }
+html body.nx.edu .edu-notes li a { color: var(--nx-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+html body.nx.edu .edu-notes ol + .nx-fine { margin-top: 16px; }
+/* other guides */
+html body.nx.edu .edu-guides .nx-card > a { display: block; }
+html body.nx.edu .edu-guides .nx-card-t > span:first-child { white-space: normal; }
+html body.nx.edu .edu-guides .nx-card-p { margin-top: 12px; font-size: 15px; }
+html body.nx.edu .nx-head--split .nx-p .nx-ul { white-space: nowrap; }
+/* further reading: the heading band is the card */
+html body.nx.edu .edu-read .nx-box .hd { justify-content: flex-start; background: none; }
+html body.nx.edu .edu-read .nx-box h3 { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; height: 100%; font-size: clamp(20px, 1.6vw, 23px); }
+html body.nx.edu .edu-read .nx-box h3 .nx-more { margin-top: auto; }
+@media (max-width: 1180px) {
+  html body.nx.edu .edu-chart { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+}
+@media (max-width: 900px) {
+  html body.nx.edu .edu-split { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+}
+@media (max-width: 640px) {
+  html body.nx.edu .edu-bar { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+  html body.nx.edu .edu-bar-l { grid-column: 1; grid-row: 1; }
+  html body.nx.edu .edu-bar-v { grid-column: 2; grid-row: 1; min-width: 0; }
+  html body.nx.edu .edu-bar-t { grid-column: 1 / -1; grid-row: 2; }
+  html body.nx.edu .edu-gw .nx-gw-c { padding-left: 20px; padding-right: 20px; }
+}
