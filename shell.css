@@ -2109,3 +2109,8 @@ html.img-fade main img { transition: opacity .8s ease; }
   html:root body.home section.svc-switch .svc-tabs { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; margin-top: 26px !important; }
   html:root body.home section.svc-switch .svc-tab { min-height: 46px !important; height: auto !important; padding: 10px 8px !important; font-size: 10.5px !important; letter-spacing: .14em !important; line-height: 1.35 !important; width: 100% !important; margin: 0 !important; }
 }
+
+/* Phone (Shayan 28 Nov): the institutions' logos sit centred, including a row that wraps. */
+@media (max-width: 760px) {
+  html:root body.home .sa-logos, html:root body.nx .nx-pm .dh-lg { justify-content: center !important; flex-wrap: wrap !important; }
+}
