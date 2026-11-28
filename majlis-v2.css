@@ -295,3 +295,11 @@ html body.ia main.pg-majlis.mz .mz-grp:is(:hover, :focus-within, .is-on, [aria-c
 html body.ia main.pg-majlis.mz .mz-grp-b { display: flex !important; align-items: baseline !important; gap: 14px !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; }
 html body.ia main.pg-majlis.mz .mz-grp-t { font-size: clamp(22px, 1.7vw, 26px) !important; line-height: 1.15 !important; }
 html body.ia main.pg-majlis.mz .mz-grp-p { margin: 8px 0 0 !important; padding: 0 0 0 calc(14px + 1.6em) !important; font-size: 15px !important; line-height: 1.55 !important; border: 0 !important; }
+
+/* 28 Nov (Shayan): the black tint on the membership panels covers each photo evenly from top to bottom, and the
+   four arches are smaller, centred in a narrower row. */
+html body.ia main.pg-majlis.mz .mz-pan-shade { background: linear-gradient(to top, rgba(11, 11, 9, .92) 0%, rgba(11, 11, 9, .78) 45%, rgba(11, 11, 9, .7) 100%) !important; }
+html body.ia main.pg-majlis.mz .mz-pan.is-open .mz-pan-shade { opacity: .9 !important; }
+@media (min-width: 600px) {
+  html body.ia main.pg-majlis.mz .mz-cus { max-width: 1000px !important; margin-left: auto !important; margin-right: auto !important; }
+}
