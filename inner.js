@@ -24,6 +24,8 @@
     m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.ga-close')) hide(); });
     var stop = function (e) {
       var b = e.target.closest && e.target.closest('.ga-modal-body');
+      /* on phones the whole box scrolls (Shayan 28 Nov), so the box is the scroller when the body is not */
+      if (!b || b.scrollHeight <= b.clientHeight) b = e.target.closest && e.target.closest('.ga-modal-box');
       if (!b || b.scrollHeight <= b.clientHeight) { e.preventDefault(); return; }
       if (e.type === 'wheel') { var up = e.deltaY < 0; if ((up && b.scrollTop <= 0) || (!up && b.scrollTop + b.clientHeight >= b.scrollHeight - 1)) e.preventDefault(); }
     };

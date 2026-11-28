@@ -2132,3 +2132,16 @@ html.img-fade main img { transition: opacity .8s ease; }
 @media (max-width: 760px) {
   .ix-dpop, .ga-modal { -webkit-backdrop-filter: blur(16px) !important; backdrop-filter: blur(16px) !important; }
 }
+
+/* Phone map (Shayan 28 Nov): the region names sit on a dark chip so they read over the dots, and the band keeps clear
+   space above the heading that follows. */
+@media (max-width: 760px) {
+  html:root body.home .ga-pin { font-size: 9px !important; letter-spacing: .14em !important; }
+  html:root body.home .ga-pin > *, html:root body.home .ga-pin { text-shadow: 0 0 6px #0B0B09, 0 0 3px #0B0B09; }
+  html:root body.home .ga-pin { background: none; }
+  html:root body.home .ga-pin { padding: 2px 6px 3px 8px !important; }
+  html:root body.home .ga-pin::after { left: -2px !important; }
+  html:root body.home .ga-pin { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  html:root body.home .ga-pin { background: linear-gradient(rgba(11, 11, 9, .82), rgba(11, 11, 9, .82)) no-repeat 6px 0 / calc(100% - 6px) 100%; }
+  html:root body.home .split-photo { margin-bottom: 56px !important; }
+}
