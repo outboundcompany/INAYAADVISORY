@@ -2081,3 +2081,6 @@ html body .ga-modal .ga-modal-map, html body.home .ga-modal-map, html body.nx .n
 html body.nx .nx-hero--legal .wrap { display: grid !important; justify-content: center !important; justify-items: start !important; text-align: left !important; }
 html body.nx .nx-hero--legal .wrap > .label { margin: 0 0 6px !important; padding-left: .26em !important; justify-self: center !important; text-align: center !important; }
 html body.nx .nx-hero--legal .wrap > h1 { margin: 0 !important; text-align: left !important; }
+/* "Who we work with" cards are solid, so the hero's pillar lines pass behind them, not through their text (28 Nov) */
+html body.home .hero-stack .ar-sec a.ar-card { background-color: #0B0B09 !important; z-index: 1; }
+html body.home .hero-stack .ar-sec a.ar-card:hover, html body.home .hero-stack .ar-sec a.ar-card:focus-visible { background-color: #111110 !important; }
