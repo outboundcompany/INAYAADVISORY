@@ -432,7 +432,7 @@
         '<button class="ix-dpop-x" type="button" aria-label="Close"></button>' +
         '<p class="ix-dpop-l">Inaya Advisory</p>' +
         '<h2 class="ix-dpop-t" id="ix-dpop-t">The full site is designed for desktop.</h2>' +
-        '<p class="ix-dpop-p" id="ix-dpop-p">The phone edition carries the essentials. Our full materials, including the course of a mandate and our network profiles, are presented on a larger screen.</p>' +
+        '<p class="ix-dpop-p" id="ix-dpop-p">The phone edition carries the essentials. Our full materials, including the course of a mandate, are presented on a larger screen.</p>' +
         '<button class="ix-dpop-go" type="button">Continue on this phone</button>' +
       '</div>';
     d.body.appendChild(pop);
