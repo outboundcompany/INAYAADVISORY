@@ -237,6 +237,11 @@
       "source": "/mandates.html",
       "destination": "/what-we-do",
       "permanent": true
+    },
+    {
+      "source": "/brochures/:path*",
+      "destination": "/what-we-do",
+      "permanent": false
     }
   ],
   "headers": [
@@ -289,6 +294,21 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(css|js)",
+      "has": [
+        {
+          "type": "query",
+          "key": "v"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=2592000"
         }
       ]
     },

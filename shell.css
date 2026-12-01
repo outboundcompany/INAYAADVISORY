@@ -2145,3 +2145,493 @@ html.img-fade main img { transition: opacity .8s ease; }
   html:root body.home .ga-pin { background: linear-gradient(rgba(11, 11, 9, .82), rgba(11, 11, 9, .82)) no-repeat 6px 0 / calc(100% - 6px) 100%; }
   html:root body.home .split-photo { margin-bottom: 56px !important; }
 }
+
+/* LOADING (30 Nov 2026), every width. Nothing on screen waits for a script, a photograph or a font.
+   1. The title area of an inner page is painted at once and settles in .35s (it used to wait for script.js, then
+      fade for .9s). 2. The homepage cover does the same when the opening curtain is not playing. 3. .is-now: what is
+   already on screen when the page opens. 4. If script.js has not run, everything shows after 1.2s. 5. The menu
+   photographs (about 900 KB) load after the page, or when the pointer reaches the header (shell.js sets ix-mi). */
+@keyframes ixNow { from { opacity: .3; transform: translate3d(0, 8px, 0); } }
+@keyframes ixSafe { to { opacity: 1; transform: none; filter: none; } }
+html body.nx .nx-main .nx-hero [data-reveal]:not(#_) { opacity: 1; transform: none; transition: none; animation: ixNow .35s cubic-bezier(.22, 1, .36, 1) backwards; }
+html:not(.has-intro) body.home .hero h1 .w { animation-duration: .35s; animation-delay: calc(var(--i, 0) * 20ms); }
+html:not(.has-intro) body.home .hero-dark .hero-in { animation-duration: .35s; animation-delay: 60ms; }
+html body [data-reveal].is-now:not(#_) { transition-duration: .35s; transition-delay: 0s; }
+html:not(.rv-io) body.home [data-reveal]:not(.is-revealed) { animation: ixSafe 0s linear 1.2s forwards; }
+html:not(.ix-mi) .ix-c-img { background-image: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html body.nx .nx-main .nx-hero [data-reveal]:not(#_), html:not(.has-intro) body.home .hero h1 .w, html:not(.has-intro) body.home .hero-dark .hero-in { animation: none; }
+}
+
+/* LAPTOP WIDTHS 961 to 1279 (30 Nov 2026): a laptop at 125% or 150% scaling lands here. fonts.css capped the content at
+   688px for this whole range while the pages were laid out in desktop columns: 270px of empty margin on each side, text in
+   strips, the menu running past the content edge. The cap is lifted; phones and upright tablets are not touched. */
+@media (min-width: 961px) and (max-width: 1279.98px) {
+  :root { --gutter: 56px; --container-max: 1136px; }
+}
+
+/* =====================================================================================================
+   PHONE EDITION v5 (1 Dec 2026), 760px and under only; nothing here reaches a desktop.
+   It replaces v3, "compact" and v4 to v4e (29 Nov; all of it is in shell.css.bak-2026-12-01-phone).
+   Fit and alignment follow atomikgrowth.com at 390px (24px gutter, one type scale, small buttons, 2 x 2 grids, photograph
+   above its text, accordions for long sets); the design language and the staggered alignments are the desktop site's.
+   1. frame and rhythm   2. type   3. openings   4. buttons   5. homepage   6. inner pages   7. accordion
+   8. the Majlis   9. forms   10. footer and menu   11. motion
+   Edit here. "html:root:root:root:root" outranks every older rule.
+   ===================================================================================================== */
+@media (min-width: 761px) { .ix-hero-more, .ix-acc-ic { display: none !important; } }
+@media (max-width: 760px) {
+  /* ---------- 1. frame and rhythm ---------- */
+  html:root:root:root:root { --gutter: 24px; --ph-sec: 68px; --ph-line: rgba(244, 239, 230, .16); --ph-line-2: rgba(244, 239, 230, .28); --ph-ink: #F4EFE6; --ph-text: #CFC9BE; --ph-mute: #A79E92; --ph-tone: #141311; --ph-serif: 'Cormorant Garamond', 'Cormorant Fallback', serif; --ph-sans: 'DM Sans', sans-serif; }
+  html:root:root:root:root body { overflow-x: clip; }
+  html:root:root:root:root body.home:not(.nx) :is(.ar-sec, section#about, .split-section, section.network-band, section.svc-switch, section.funnel-flow),
+  html:root:root:root:root body.nx .nx-main > :is(section.nx-s, .nx-photo, section.nx-cta),
+  html:root:root:root:root body.ia main.pg-majlis.mz > :is(section.mz-sec, section.mz-invite) { padding: var(--ph-sec) 0 !important; margin: 0 !important; border: 0 !important; min-height: 0 !important; }
+  /* sections alternate between black and one lighter ground, so each reads as its own band */
+  html:root:root:root:root body.home:not(.nx) :is(.ar-sec, .split-section, section.svc-switch), html:root:root:root:root body.nx .nx-main > section.nx-s:nth-of-type(even), html:root:root:root:root body.ia main.pg-majlis.mz > section.mz-sec:nth-of-type(odd) { background: var(--ph-tone) !important; }
+  html:root:root:root:root body.home:not(.nx) section#about, html:root:root:root:root body.home:not(.nx) section.network-band, html:root:root:root:root body.home:not(.nx) section.funnel-flow, html:root:root:root:root body.nx .nx-main > section.nx-s:nth-of-type(odd), html:root:root:root:root body.ia main.pg-majlis.mz > section.mz-sec:nth-of-type(even), html:root:root:root:root body.ia main.pg-majlis.mz > section.mz-invite { background: #0B0B09 !important; }
+  html:root:root:root:root body.nx .nx-main > section.nx-s:nth-of-type(n) + .nx-photo { padding: 0 0 var(--ph-sec) !important; background: inherit; }
+  html:root:root:root:root body.nx .nx-main > section.nx-s:empty { display: none !important; }
+
+  /* ---------- 2. type: opening 34, heading 28, title 20, text 15, boxes 13.5, labels 11 ---------- */
+  html:root:root:root:root body.home .label, html:root:root:root:root body main .label, html:root:root:root:root body.ia main.pg-majlis.mz .mz-label { font-size: 11px !important; line-height: 1.5 !important; letter-spacing: .2em !important; text-align: left !important; }
+  html:root:root:root:root body.home h2, html:root:root:root:root body.nx .nx-h2, html:root:root:root:root body.ia main.pg-majlis.mz :is(.mz-h2, .mz-cu-h2) { margin: 10px 0 0 !important; max-width: none !important; font-size: 28px !important; line-height: 1.14 !important; font-weight: 400 !important; letter-spacing: 0 !important; text-align: left !important; text-wrap: balance; color: var(--ph-ink) !important; }
+  html:root:root:root:root body main :is(p, li), html:root:root:root:root body.home:not(.nx) :is(section, .split-section) > .wrap p, html:root:root:root:root body.home .ga-p { font-size: 15px !important; line-height: 1.6 !important; letter-spacing: 0 !important; }
+
+  html:root:root:root:root body.home:not(.nx) :is(section, .split-section) .label { margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+
+  /* ---------- 3. openings: the whole first screen; the desktop stagger, scaled; the photograph in the lower half ---------- */
+  html:root:root:root:root body.home .hero-stack > .hero, html:root:root:root:root body.nx .nx-main .nx-hero:not(.nx-hero--legal) { position: relative !important; isolation: isolate; overflow: hidden; display: flex !important; flex-direction: column; justify-content: flex-start !important; box-sizing: border-box; min-height: calc(100vh - var(--hdr-h) - 1px) !important; min-height: calc(100svh - var(--hdr-h) - 1px) !important; margin: 0 !important; padding: clamp(40px, 9svh, 76px) 0 40px !important; text-align: left !important; }
+  html:root:root:root:root body.home .hero-stack > .hero::before, html:root:root:root:root body.nx .nx-main .nx-hero:not(.nx-hero--legal)::before { content: '' !important; position: absolute !important; left: 0 !important; right: 0 !important; bottom: 0 !important; top: 36% !important; width: auto !important; height: auto !important; z-index: -1 !important; display: block !important; opacity: 1 !important; transform: none !important; border: 0 !important; filter: none !important; background: linear-gradient(180deg, #0B0B09 0%, rgba(11, 11, 9, .86) 28%, rgba(11, 11, 9, .34) 62%, rgba(11, 11, 9, .5) 100%), var(--ph-hero, url('images/phone/hero-home.webp')) 50% 0 / cover no-repeat #0B0B09 !important; }
+  html:root:root:root:root body.home .hero-stack > .hero > .wrap, html:root:root:root:root body.nx .nx-main .nx-hero:not(.nx-hero--legal) > .wrap { display: block !important; width: auto !important; max-width: none !important; margin: 0 var(--gutter) !important; padding: 0 !important; text-align: left !important; }
+  html:root:root:root:root body.home .hero .label, html:root:root:root:root body.nx .nx-hero:not(.nx-hero--legal) .label { margin: 0 !important; text-align: left !important; }
+  html:root:root:root:root body.home .hero h1, html:root:root:root:root body.nx .nx-hero:not(.nx-hero--legal) h1 { margin: 18px 0 0 !important; max-width: none !important; font-size: clamp(30px, 8.8vw, 37px) !important; line-height: 1.13 !important; letter-spacing: -.005em !important; text-align: left !important; text-wrap: balance !important; color: var(--ph-ink) !important; }
+  html:root:root:root:root body.nx .nx-hero--st h1 :is(.nx-hl1, .nx-hl2) { display: inline !important; padding: 0 !important; }
+  html:root:root:root:root body.nx .nx-hero--st h1 { text-indent: 13vw; }
+  html:root:root:root:root body.home .hero-dark .wrap > p, html:root:root:root:root body.nx .nx-hero:not(.nx-hero--legal) .nx-hero-p { max-width: none !important; margin: 20px 0 0 13vw !important; padding: 0 !important; font-size: 15px !important; line-height: 1.6 !important; text-align: left !important; color: #D9D3C9 !important; text-wrap: pretty; }
+  html:root:root:root:root body.home .hero .btn-row, html:root:root:root:root body.nx .nx-hero .nx-hero-b { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: flex-start !important; gap: 20px !important; margin: 28px 0 0 13vw !important; padding: 0 !important; }
+  html:root:root:root:root body.home:not(.nx) .hero-dark .wrap > p, html:root:root:root:root body.home:not(.nx) .hero .btn-row { margin-left: 0 !important; }
+  html:root:root:root:root body.home:not(.nx) .hero-mark-stack { display: none !important; }
+  html:root:root:root:root body.nx .nx-hero .nx-down { margin: 0 !important; }
+  html:root:root:root:root body .ix-hero-more { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 2px; font-family: var(--ph-sans); font-weight: 400; font-size: 11.5px; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; color: var(--ph-ink); text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  html:root:root:root:root body .ix-hero-more::after { content: ''; flex: none; width: 5px; height: 5px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+
+  /* ---------- 4. buttons: square, 44px, as wide as their words; small ones 'Read more' with the desktop's fine rule ---------- */
+  html:root:root:root:root body.home .btn:not(.ix-hdr .btn):not(.svc-tab), html:root:root:root:root body main .btn, html:root:root:root:root body.ia main.pg-majlis.mz .mz-card .btn { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 12px !important; width: auto !important; max-width: 100%; min-width: 0 !important; min-height: 44px !important; height: auto !important; margin: 0; padding: 0 20px !important; border-radius: 0 !important; font-size: 11.5px !important; font-weight: 400 !important; letter-spacing: .12em !important; line-height: 1.3 !important; text-align: center; white-space: nowrap; }
+  html:root:root:root:root body.home .hero .btn, html:root:root:root:root body.nx .nx-hero .btn, html:root:root:root:root body.home .funnel-cta .btn, html:root:root:root:root body.nx .nx-cta .btn, html:root:root:root:root body.nx .nx-form .btn { background: #F4EFE6 !important; border: 1px solid #F4EFE6 !important; color: #0B0B09 !important; box-shadow: none !important; }
+  html:root:root:root:root body.nx .nx-form .btn[disabled] { background: transparent !important; color: var(--ph-mute) !important; border-color: var(--ph-line-2) !important; opacity: 1 !important; }
+  html:root:root:root:root body .btn::before { display: none !important; }
+  html:root:root:root:root body :is(.nx-more, .ga-r-more, .svc-more):not(.ix-hdr *) { display: inline-flex !important; align-items: center !important; gap: 10px !important; width: auto !important; max-width: none !important; min-height: 0 !important; margin: 0; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; font-family: var(--ph-sans) !important; font-size: 11px !important; font-weight: 400 !important; letter-spacing: .14em !important; line-height: 1.3 !important; text-transform: uppercase; text-decoration: none !important; color: var(--ph-ink) !important; white-space: nowrap; }
+  html:root:root:root:root body :is(.nx-more, .ga-r-more, .svc-more):not(.ix-hdr *)::after { content: '' !important; position: static !important; display: block !important; flex: none; width: 20px !important; height: 1px !important; margin: 0 !important; border: 0 !important; background: currentColor !important; opacity: .7 !important; transform: none !important; }
+  html:root:root:root:root body.home .svc-more { min-height: 44px !important; }
+  html:root:root:root:root body.home .funnel-flow .funnel-cta, html:root:root:root:root body.nx .nx-cta .wrap { display: flex !important; justify-content: center !important; margin: 0 auto !important; padding: 0 !important; text-align: center !important; }
+  html:root:root:root:root body.home .funnel-flow > .wrap { padding: 0 !important; }
+
+  /* ---------- 5. homepage ---------- */
+  /* who we work with: 2 x 2, equal */
+  html:root:root:root:root body.home .ar-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-rows: 1fr; gap: 10px !important; margin: 22px 0 0 !important; }
+  html:root:root:root:root body.home .hero-stack .ar-sec a.ar-card { display: flex !important; flex-direction: column; min-height: 0 !important; margin: 0 !important; padding: 16px 14px 16px !important; border: 1px solid var(--ph-line) !important; background: #0B0B09 !important; }
+  html:root:root:root:root body.home .ar-k { margin: 0 !important; font-family: var(--ph-sans) !important; font-size: 11px !important; letter-spacing: .12em; color: var(--ph-mute) !important; }
+  html:root:root:root:root body.home .ar-h { min-height: 3.45em; margin: 8px 0 0 !important; font-size: 19px !important; line-height: 1.15 !important; font-weight: 400 !important; hyphens: none; }
+  html:root:root:root:root body.home .ar-p { margin: 8px 0 0 !important; font-size: 13px !important; line-height: 1.5 !important; color: var(--ph-text) !important; }
+  html:root:root:root:root body.home .hero-stack .ar-sec .ar-card .ar-arrow { position: relative !important; left: 0 !important; bottom: 4px !important; flex: none; margin: auto 0 0 !important; padding: 0 !important; border: 0 !important; transform: none !important; }
+  html:root:root:root:root body.home .ar-p { padding-bottom: 14px !important; }
+  /* the photograph */
+  html:root:root:root:root body.home:not(.nx) > .wrap:has(> .home-photo) { width: auto !important; max-width: none !important; margin: 0 !important; padding: var(--ph-sec) var(--gutter) 0 !important; background: #0B0B09 !important; }
+  html:root:root:root:root body.home .home-photo { aspect-ratio: 16 / 10 !important; margin: 0 !important; border-radius: 0 !important; overflow: hidden; }
+  html:root:root:root:root body.home .home-photo img { width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 0 !important; }
+  /* leadership: portrait small with the name beside it, as on the desktop */
+  html:root:root:root:root body.home .abx { display: block !important; }
+  html:root:root:root:root body.home .abx-l { display: block !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
+  html:root:root:root:root body.home .sa-id { display: flex !important; align-items: flex-end !important; gap: 16px !important; margin: 24px 0 0 !important; }
+  html:root:root:root:root body.home .sa-id .sa-ph { flex: none; width: 116px !important; height: auto !important; max-width: none !important; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; border-radius: 0 !important; }
+  html:root:root:root:root body.home .sa-id > div { margin: 0 !important; padding: 0 0 2px !important; }
+  html:root:root:root:root body.home .sa-name { display: block; font-size: 23px !important; line-height: 1.1 !important; font-weight: 400 !important; }
+  html:root:root:root:root body.home .sa-role { display: block; margin-top: 8px !important; font-size: 11px !important; letter-spacing: .18em !important; }
+  html:root:root:root:root body.home .sa-p { margin: 20px 0 0 !important; font-size: 15px !important; line-height: 1.6 !important; }
+  html:root:root:root:root body.home #about .sa-cta { display: none !important; }
+  html:root:root:root:root body.home #about .abx-r { display: block !important; height: auto !important; min-height: 0 !important; margin: 20px 0 0 !important; padding: 0 !important; border: 0 !important; overflow: visible !important; }
+  html:root:root:root:root body.home #about .abx-body { margin: 0 !important; }
+  html:root:root:root:root body.home #about .abx-body p + p { display: none !important; }
+  /* the figures: 2 x 2, equal boxes, captions in sentence case at one size */
+  html:root:root:root:root body.home #about .sa-nums { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-rows: 1fr !important; gap: 10px !important; width: auto !important; margin: 24px 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important; text-align: left; }
+  html:root:root:root:root body.home #about .sa-nums::before { content: none !important; display: none !important; }
+  html:root:root:root:root body.home #about .sa-num { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; align-items: flex-start !important; gap: 0; min-height: 0 !important; margin: 0 !important; padding: 13px 12px 14px !important; border: 1px solid var(--ph-line) !important; background: none !important; }
+  html:root:root:root:root body.home #about .sa-n { margin: 0 !important; font-size: 23px !important; line-height: 1.1 !important; font-weight: 400 !important; color: var(--ph-ink) !important; white-space: nowrap; }
+  html:root:root:root:root body.home #about .sa-k { max-width: none; margin: 7px 0 0 !important; font-family: var(--ph-sans); font-size: clamp(11px, 3.02vw, 12.5px) !important; font-weight: 300; line-height: 1.42 !important; letter-spacing: 0 !important; text-transform: none !important; text-align: left !important; color: var(--ph-mute) !important; }
+  /* the institutions: one row under the name (placed by shell.js) */
+  html:root:root:root:root body.home #about .sa-logos { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between !important; gap: 0 12px !important; margin: 20px 0 0 !important; padding: 16px 0 !important; border: solid var(--ph-line) !important; border-width: 1px 0 !important; }
+  html:root:root:root:root body.home #about .sa-logos::after { display: none !important; }
+  html:root:root:root:root body.home #about .sa-logos > * { flex: 0 1 auto; width: auto !important; height: auto !important; padding: 0 !important; border: 0 !important; }
+  html:root:root:root:root body.home #about .sa-logos > img { width: auto !important; max-width: none !important; height: 15px !important; object-fit: contain; }
+  html:root:root:root:root body.home #about .sa-logos > img:first-child { height: 17px !important; }
+  html:root:root:root:root body.home #about .sa-logos > .sa-logo-t { font-size: 12px !important; line-height: 1 !important; letter-spacing: .12em; }
+  /* coverage: the map, the text, three equal rows */
+  html:root:root:root:root body.home .split-section { padding-top: 44px !important; }
+  html:root:root:root:root body.home .split-section :is(.split-photo, .dv) { background: transparent !important; }
+  html:root:root:root:root body.home .split-section .split-photo { width: auto !important; margin: 0 12px 34px !important; border-radius: 0 !important; aspect-ratio: 2.3 / 1 !important; }
+  html:root:root:root:root body.home .ga-pin { font-size: 11px !important; letter-spacing: .03em !important; text-transform: none !important; padding: 1px 5px 2px 8px !important; background: linear-gradient(rgba(20, 19, 17, .88), rgba(20, 19, 17, .88)) no-repeat 6px 0 / calc(100% - 6px) 100% !important; }
+  html:root:root:root:root body.home .split-panel { display: block !important; width: auto !important; max-width: none !important; margin: 0 var(--gutter) !important; padding: 0 !important; background: none !important; }
+  html:root:root:root:root body.home .split-panel > * { padding: 0 !important; }
+  html:root:root:root:root body.home .ga-p { margin: 16px 0 0 !important; color: var(--ph-text) !important; }
+  html:root:root:root:root body.home .ga-regions { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; margin: 24px 0 0 !important; }
+  html:root:root:root:root body.home .ga-region { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; align-items: center !important; gap: 4px 12px !important; min-height: 0 !important; padding: 14px !important; border: 1px solid var(--ph-line) !important; background: #0B0B09 !important; text-align: left; }
+  html:root:root:root:root body.home .ga-r-n { grid-column: 1; grid-row: 1; margin: 0 !important; font-size: 20px !important; line-height: 1.2 !important; font-weight: 400 !important; }
+  html:root:root:root:root body.home .ga-r-more { grid-column: 2 !important; grid-row: 1; margin: 0 !important; }
+  html:root:root:root:root body.home .ga-r-l { grid-column: 1 / -1; grid-row: 2; margin: 0 !important; font-size: 13px !important; line-height: 1.5 !important; color: var(--ph-text) !important; }
+  /* network profiles */
+  html:root:root:root:root body.home .network-band .marquee { margin-top: 20px !important; }
+  html:root:root:root:root body.home .network-band .marquee + .marquee { margin-top: 10px !important; }
+  html:root:root:root:root body.home .network-band .chip { padding: 11px 16px !important; font-size: 11px !important; letter-spacing: .1em !important; }
+  html:root:root:root:root body.home .net-foot { margin-top: 36px !important; text-align: right !important; }
+  html:root:root:root:root body.home .net-foot .network-heading { margin: 0 !important; text-align: right !important; font-size: 28px !important; }
+  html:root:root:root:root body.home .net-foot .net-link { display: inline-flex !important; align-items: center; justify-content: flex-end !important; gap: 14px; min-height: 44px; }
+  html:root:root:root:root body.home .net-foot .net-link .net-arrow { width: 56px !important; }
+  html:root:root:root:root body.home .net-foot .net-sub { max-width: 84% !important; margin: 8px 0 0 auto !important; text-align: right !important; text-wrap: balance; color: var(--ph-text); }
+  /* our practices, on its own card (28 Nov) */
+  html:root:root:root:root body.home section.svc-switch > .wrap { width: auto !important; max-width: none !important; margin: 0 var(--gutter) !important; padding: 22px 18px 18px !important; border: 1px solid var(--ph-line) !important; background: #0B0B09 !important; }
+  html:root:root:root:root body.home .svc-switch .svc-stage { margin: 0 !important; }
+  html:root:root:root:root body.home .svc-switch .svc-image { height: 148px !important; min-height: 0 !important; margin: 2px 0 0 !important; aspect-ratio: auto !important; }
+  html:root:root:root:root body.home .svc-switch .svc-image .dv { height: 148px !important; min-height: 0 !important; }
+  html:root:root:root:root body.home .svc-text h3 { margin: 0 !important; font-size: 24px !important; line-height: 1.15 !important; font-weight: 400 !important; }
+  html:root:root:root:root body.home .svc-text p { margin: 12px 0 0 !important; font-size: 15px !important; line-height: 1.6 !important; color: var(--ph-text) !important; }
+  html:root:root:root:root body.home .svc-text .svc-more { margin: 8px 0 0 !important; }
+  html:root:root:root:root body.home section.svc-switch .svc-tabs { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; margin: 14px 0 0 !important; padding: 0 !important; }
+  html:root:root:root:root body.home section.svc-switch .svc-tab { width: 100% !important; min-height: 48px !important; height: auto !important; margin: 0 !important; padding: 6px !important; font-size: 11px !important; letter-spacing: .06em !important; line-height: 1.3 !important; border-radius: 0 !important; }
+
+  /* ---------- 6. inner pages ---------- */
+  html:root:root:root:root body.nx { --nx-body: 15px; --nx-h2: 28px; --nx-h3: 20px; --nx-gap: 10px; }
+  html:root:root:root:root body.nx .nx-head, html:root:root:root:root body.nx .nx-head--split { display: block !important; max-width: none !important; margin: 0 0 28px !important; text-align: left !important; }
+  html:root:root:root:root body.nx .nx-head .label { margin: 0 !important; }
+  html:root:root:root:root body.nx .nx-head .nx-p { max-width: none !important; margin: 14px 0 0 !important; text-align: left !important; color: var(--ph-text); }
+  html:root:root:root:root body.nx .nx-head--split .nx-p { width: auto !important; max-width: 84% !important; margin: 14px 0 0 auto !important; text-align: right !important; text-wrap: balance; }
+  html:root:root:root:root body.nx .nx-sub { margin: 40px 0 16px !important; }
+  html:root:root:root:root body.nx .nx-head + .nx-sub { margin-top: 0 !important; }
+  html:root:root:root:root body.nx :is(.nx-ph, .nx-zz-ph), html:root:root:root:root body.nx :is(.nx-ph, .nx-zz-ph) img { border-radius: 0 !important; }
+  /* cards of two or three: each set in from one side in turn, the desktop's stagger on one column */
+  html:root:root:root:root body.nx .nx-cards { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 36px 10px !important; margin: 0 !important; }
+  html:root:root:root:root body.nx .nx-cards > .nx-card { display: flex !important; flex-direction: column; align-items: stretch; min-width: 0; margin: 0 !important; padding: 0 !important; transform: none; }
+  html:root:root:root:root body.nx .nx-cards:not(.nx-cards--4):not(.nx-cards--people) > .nx-card:nth-child(odd) { margin-right: 44px !important; }
+  html:root:root:root:root body.nx .nx-cards:not(.nx-cards--4):not(.nx-cards--people) > .nx-card:nth-child(even) { margin-left: 44px !important; }
+  html:root:root:root:root body.nx .nx-card .nx-ph { width: 100% !important; height: auto !important; aspect-ratio: 16 / 10 !important; margin: 0 !important; }
+  html:root:root:root:root body.nx .nx-cards .nx-card-t { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px; margin: 14px 0 0 !important; font-size: 21px !important; line-height: 1.15 !important; font-weight: 400 !important; color: var(--ph-ink) !important; }
+  html:root:root:root:root body.nx .nx-cards .nx-card-t > span:first-child { margin: 0 !important; white-space: normal !important; font-size: inherit !important; line-height: inherit !important; font-weight: 400 !important; }
+  html:root:root:root:root body.nx .nx-card-p { display: block !important; max-width: none !important; margin: 8px 0 0 !important; font-size: 14.5px !important; line-height: 1.55 !important; color: var(--ph-text) !important; }
+  html:root:root:root:root body.nx .nx-card-k { margin: 6px 0 0 !important; font-size: 11px !important; letter-spacing: .16em !important; }
+  /* cards of four: 2 x 2, the right column one step lower */
+  html:root:root:root:root body.nx .nx-cards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 28px 12px !important; padding-bottom: 26px !important; }
+  html:root:root:root:root body.nx .nx-cards--4 > .nx-card:nth-child(even) { position: relative; top: 26px; }
+  html:root:root:root:root body.nx .nx-cards--4 .nx-ph { aspect-ratio: 4 / 5 !important; }
+  html:root:root:root:root body.nx .nx-cards--4 .nx-card-t { margin-top: 12px !important; font-size: 19px !important; }
+  html:root:root:root:root body.nx .nx-cards--4 .nx-card-p { font-size: 13px !important; line-height: 1.5 !important; }
+  /* our people */
+  html:root:root:root:root body.nx .nx-cards--people .nx-ph { aspect-ratio: 5 / 4 !important; }
+  html:root:root:root:root body.nx .nx-cards--people .nx-card:nth-child(odd) { margin-right: 44px !important; }
+  html:root:root:root:root body.nx .nx-cards--people .nx-card:nth-child(even) { margin-left: 44px !important; }
+  html:root:root:root:root body.nx .nx-cards--people .nx-card-t { margin-top: 14px !important; }
+  /* boxes */
+  html:root:root:root:root body.nx .nx-boxes { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: none !important; gap: 10px !important; margin: 0 !important; padding: 0 !important; }
+  html:root:root:root:root body.nx .nx-boxes > .nx-box { grid-row: auto !important; grid-column: auto !important; display: flex !important; flex-direction: column; min-width: 0; min-height: 0 !important; margin: 0 !important; border: 1px solid var(--ph-line) !important; background: rgba(11, 11, 9, .6) !important; opacity: 1; }
+  html:root:root:root:root body.nx .nx-box > .hd:not(.hd--ph) { display: block !important; min-height: 0 !important; padding: 11px 14px 10px !important; background: rgba(244, 239, 230, .055) !important; }
+  html:root:root:root:root body.nx .nx-box h3, html:root:root:root:root body.nx .nx-zz-c h3, html:root:root:root:root body.nx .nx-pan-c h3, html:root:root:root:root body.nx .nx-stat h3, html:root:root:root:root body.nx .nx-radial li h3, html:root:root:root:root body.nx .nx-group h3 { margin: 0 !important; max-width: none !important; font-size: 20px !important; line-height: 1.18 !important; font-weight: 400 !important; white-space: normal !important; color: var(--ph-ink) !important; }
+  html:root:root:root:root body.nx .nx-box .k, html:root:root:root:root body.nx :is(.rl, .nx-stat-k), html:root:root:root:root body.nx .nx-box .ft > span:first-child, html:root:root:root:root body.nx .nx-zz-c .k, html:root:root:root:root body.nx .nx-pan-c .k { font-size: 11px !important; line-height: 1.5 !important; letter-spacing: .12em !important; }
+  html:root:root:root:root body.nx .nx-box > .hd .k { display: block; margin: 0 0 3px !important; }
+  html:root:root:root:root body.nx .nx-box > .bd { flex: 1 1 auto; padding: 12px 14px 15px !important; }
+  html:root:root:root:root body.nx .nx-box > .rw { min-height: 0 !important; padding: 11px 14px 12px !important; }
+  html:root:root:root:root body.nx .nx-box > .ft:not(.ft--0) { min-height: 0 !important; padding: 9px 14px 10px !important; }
+  html:root:root:root:root body.nx .nx-box > .ft--0 { display: none !important; }
+  html:root:root:root:root body.nx .nx-box :is(p, li), html:root:root:root:root body.nx .nx-zz-c :is(p, li), html:root:root:root:root body.nx .nx-pan-c p, html:root:root:root:root body.nx .nx-radial li p, html:root:root:root:root body.nx .nx-stat-p, html:root:root:root:root body.nx .nx-box > .ft { max-width: none !important; font-size: 14px !important; line-height: 1.55 !important; }
+  html:root:root:root:root body.nx .nx-boxes--seq > .nx-box::before { display: none !important; }
+  html:root:root:root:root body.nx .nx-boxes--seq > .nx-box + .nx-box::after { display: none !important; }
+  /* sets of even number and short text (shell.js marks them .ix-two): two across, equal */
+  html:root:root:root:root body.nx .nx-boxes.ix-two { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-rows: auto; }
+  html:root:root:root:root body.nx .nx-boxes.ix-two .hd:not(.hd--ph) { display: flex !important; align-items: center; min-height: 62px !important; padding: 8px 12px !important; box-sizing: border-box; }
+  html:root:root:root:root body.nx .nx-boxes.ix-two .hd:not(.hd--ph):has(.k) { flex-direction: column; align-items: flex-start; justify-content: center; min-height: 78px !important; }
+  html:root:root:root:root body.nx .nx-boxes.ix-two > .nx-box > .bd { padding: 11px 12px 14px !important; }
+  html:root:root:root:root body.nx .nx-boxes.ix-two .hd h3 { width: auto; align-self: auto; text-align: left !important; margin-left: 0 !important; margin-right: auto !important; font-size: 18px !important; line-height: 1.15 !important; hyphens: none; }
+  html:root:root:root:root body.nx .nx-boxes.ix-two :is(p, li) { font-size: 13px !important; line-height: 1.5 !important; }
+  /* boxes headed by a photograph */
+  html:root:root:root:root body.nx .nx-box .hd--ph { position: relative !important; display: block !important; min-height: 0 !important; padding: 0 !important; background: transparent !important; overflow: visible !important; }
+  html:root:root:root:root body.nx .nx-box .hd--ph::after { display: none !important; }
+  html:root:root:root:root body.nx .nx-box .hd--ph img { position: static !important; display: block; width: 100% !important; height: auto !important; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0 !important; filter: grayscale(1) contrast(1.05) brightness(.9) !important; }
+  html:root:root:root:root body.nx .nx-box .hd--ph .k { display: block; margin: 11px 12px 0 !important; color: var(--ph-mute) !important; }
+  html:root:root:root:root body.nx .nx-boxes.ix-two .hd--ph h3 { margin: 2px 12px 0 !important; }
+  html:root:root:root:root body.nx .nx-boxes.ix-two .hd--ph h3:not(.k ~ h3) { margin-top: 11px !important; }
+  html:root:root:root:root body.nx .nx-boxes.ix-two > .nx-box:has(.hd--ph) > .bd { padding-top: 7px !important; }
+  html:root:root:root:root body.nx .nx-chain { padding: 0 !important; }
+  html:root:root:root:root body.nx .nx-chain > .nx-box { opacity: 1 !important; transform: none !important; }
+  html:root:root:root:root body.nx .nx-chain > .nx-box > i, html:root:root:root:root body.nx .nx-chain::before, html:root:root:root:root body.nx .nx-chain::after { display: none !important; }
+  /* single photographs, owner panels, phases */
+  html:root:root:root:root body.nx .nx-photo .nx-ph { width: 100% !important; height: auto !important; aspect-ratio: 16 / 10 !important; margin: 0 !important; }
+  html:root:root:root:root body.nx .nx-pans { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 36px !important; }
+  html:root:root:root:root body.nx .nx-pan { display: block !important; margin: 0 44px 0 0 !important; }
+  html:root:root:root:root body.nx .nx-pan:nth-child(even) { margin: 0 0 0 44px !important; }
+  html:root:root:root:root body.nx .nx-pan > .nx-ph { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; aspect-ratio: 16 / 10 !important; margin: 0 !important; }
+  html:root:root:root:root body.nx .nx-pan > .nx-pan-c { position: static !important; width: auto !important; margin: 0 !important; padding: 14px 0 0 !important; border: 0 !important; background: transparent !important; }
+  html:root:root:root:root body.nx .nx-pan-c .label, html:root:root:root:root body.nx .nx-pan-c p.k { margin: 0 !important; font-size: 11px !important; letter-spacing: .16em !important; line-height: 1.5 !important; }
+  html:root:root:root:root body.nx .nx-pan-c h3 { margin: 4px 0 8px !important; }
+  html:root:root:root:root body.nx .nx-zz { display: block !important; margin: 0 !important; padding: 0 !important; }
+  html:root:root:root:root body.nx .nx-zz-ph { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 16 / 9 !important; margin: 0 !important; transform: none !important; }
+  html:root:root:root:root body.nx .nx-zz-ph img { position: static !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
+  html:root:root:root:root body.nx .nx-zz-c { width: auto !important; margin: 10px 0 0 !important; padding: 14px !important; border: 1px solid var(--ph-line) !important; background: #0B0B09 !important; transform: none !important; opacity: 1 !important; }
+  html:root:root:root:root body.nx .nx-zz-ph + .nx-zz-c { position: relative; margin-top: -28px !important; }
+  html:root:root:root:root body.nx .nx-zz-c.nx-zz-l { margin-right: 40px !important; }
+  html:root:root:root:root body.nx .nx-zz-c.nx-zz-r { margin-left: 40px !important; }
+  html:root:root:root:root body.nx .nx-zz-c h3 { margin: 2px 0 8px !important; }
+  html:root:root:root:root body.nx .nx-zz-c li + li, html:root:root:root:root body.nx .nx-box li + li { margin-top: 5px !important; }
+  /* phase bands */
+  html:root:root:root:root body.nx .nx-group { display: block !important; min-height: 0 !important; margin: 26px 0 10px !important; padding: 16px 14px !important; border: 1px solid var(--ph-line) !important; }
+  html:root:root:root:root body.nx .nx-head + .nx-group { margin-top: 0 !important; }
+  html:root:root:root:root body.nx .nx-group h3 { font-size: 22px !important; }
+  html:root:root:root:root body.nx .nx-group p { margin: 4px 0 0 !important; padding: 0 !important; max-width: 25em !important; font-size: 13.5px !important; line-height: 1.5 !important; }
+  html:root:root:root:root body.nx .nx-group--ph .nx-group-bg { left: 34% !important; width: 66% !important; }
+  html:root:root:root:root body.nx .nx-group--ph::after { background: linear-gradient(90deg, #0b0b0b 0%, #0b0b0b 34%, rgba(11, 11, 11, .86) 60%, rgba(11, 11, 11, .5) 100%) !important; }
+  /* figures */
+  html:root:root:root:root body.nx .nx-stats { margin: 0 !important; }
+  html:root:root:root:root body.nx .nx-stats:not(.nx-stats--pm) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-rows: 1fr; gap: 10px !important; border: 0 !important; background: none !important; }
+  html:root:root:root:root body.nx .nx-stats:not(.nx-stats--pm) > .nx-stat { display: flex !important; flex-direction: column; justify-content: flex-start; min-height: 0 !important; margin: 0 !important; padding: 13px 12px 14px !important; border: 1px solid var(--ph-line) !important; background: none !important; }
+  html:root:root:root:root body.nx .nx-stats:not(.nx-stats--sig):not(.nx-stats--pm) > .nx-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  html:root:root:root:root body.nx .nx-stats:not(.nx-stats--pm) .nx-stat-n { margin: 0 !important; font-size: 20px !important; line-height: 1.15 !important; }
+  html:root:root:root:root body.nx .nx-stats:not(.nx-stats--pm) .nx-stat-k { margin: 6px 0 0 !important; font-size: 12px !important; line-height: 1.45 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ph-mute) !important; }
+  html:root:root:root:root body.nx .nx-stats--sig { grid-auto-rows: auto !important; }
+  html:root:root:root:root body.nx .nx-stats--sig > .nx-stat h3 { font-size: 18px !important; margin: 6px 0 0 !important; }
+  html:root:root:root:root body.nx .nx-stats--sig .nx-stat-p { margin: 10px 0 0 !important; padding: 10px 0 0 !important; font-size: 13px !important; line-height: 1.5 !important; }
+  /* the measures: the list alone */
+  html:root:root:root:root body.nx .nx-panel { margin: 0 !important; padding: 22px 18px !important; border: 1px solid var(--ph-line) !important; }
+  html:root:root:root:root body.nx .nx-radial ol { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 18px !important; margin: 0 !important; padding: 0 !important; }
+  html:root:root:root:root body.nx .nx-radial li { opacity: 1 !important; padding-left: 36px !important; }
+  html:root:root:root:root body.nx .nx-radial li p { margin: 3px 0 0 !important; }
+  html:root:root:root:root body.nx a.nx-ul { font-size: inherit; }
+
+  /* ---------- 7. accordion: shell.js marks .ix-acc-list on comparison tables, services and groundwork ---------- */
+  html:root:root:root:root body.nx .ix-acc-list { display: block !important; border: 0 !important; background: none !important; }
+  html:root:root:root:root body.nx .nx-gw.ix-acc-list { margin: 0 !important; }
+  html:root:root:root:root body.nx .ix-acc-list > .ix-acc { display: block !important; margin: 0 !important; padding: 0 !important; border: 1px solid var(--ph-line) !important; background: rgba(244, 239, 230, .035) !important; }
+  html:root:root:root:root body.nx .ix-acc-list > .ix-acc + .ix-acc { margin-top: 6px !important; }
+  html:root:root:root:root body.nx.nx .ix-acc-list.ix-acc-list > .ix-acc > .ix-acc-h:not(.hd--ph) { display: flex !important; min-height: 52px !important; padding: 10px 48px 10px 14px !important; }
+  html:root:root:root:root body.nx .ix-acc > .ix-acc-h { position: relative; display: flex !important; flex-direction: column; justify-content: center; align-items: flex-start; box-sizing: border-box; min-height: 52px !important; margin: 0 !important; padding: 10px 48px 10px 14px !important; background: transparent !important; border: 0 !important; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  html:root:root:root:root body.nx .ix-acc > h3.ix-acc-h, html:root:root:root:root body.nx .ix-acc > .ix-acc-h h3 { font-size: 19px !important; line-height: 1.18 !important; font-weight: 400 !important; color: var(--ph-ink) !important; }
+  html:root:root:root:root body.nx .ix-acc > .ix-acc-h:focus-visible { outline: 1px solid var(--ph-line-2); outline-offset: -1px; }
+  html:root:root:root:root body.nx .ix-acc-ic { position: absolute; right: 16px; top: 50%; width: 13px; height: 13px; margin-top: -6px; }
+  html:root:root:root:root body.nx .ix-acc-ic::before, html:root:root:root:root body.nx .ix-acc-ic::after { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: var(--ph-ink); transition: transform .25s ease; }
+  html:root:root:root:root body.nx .ix-acc-ic::after { transform: rotate(90deg); }
+  html:root:root:root:root body.nx .ix-acc.is-open .ix-acc-ic::after { transform: rotate(0deg); }
+  html:root:root:root:root body.nx .ix-acc:not(.is-open) > :not(.ix-acc-h) { display: none !important; }
+  html:root:root:root:root body.nx .ix-acc > .rw { padding: 11px 14px 12px !important; border-top: 1px solid var(--ph-line) !important; }
+  html:root:root:root:root body.nx .ix-acc > .bd { padding: 2px 14px 14px !important; }
+  html:root:root:root:root body.nx .ix-acc > ul { margin: 0 !important; padding: 2px 14px 16px !important; }
+
+  /* rows with a photograph: a small print at the left of the title */
+  html:root:root:root:root body.nx .ix-acc > .ix-acc-h.hd--ph { display: flex !important; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; min-height: 68px !important; padding: 0 48px 0 0 !important; overflow: hidden !important; }
+  html:root:root:root:root body.nx .ix-acc > .ix-acc-h.hd--ph img { flex: none; width: 92px !important; height: 68px !important; aspect-ratio: auto !important; }
+  html:root:root:root:root body.nx .ix-acc > .ix-acc-h.hd--ph h3 { margin: 0 !important; text-wrap: balance; }
+  html:root:root:root:root body.nx .ix-acc.is-open > .hd--ph + .bd { padding-top: 14px !important; }
+
+  /* people on your calls: portrait beside the name, the text under both */
+  html:root:root:root:root body.nx .nx-box--meet > .bd { display: block !important; padding: 14px !important; }
+  html:root:root:root:root body.nx .nx-box--meet > .bd::after { content: ''; display: block; clear: both; }
+  html:root:root:root:root body.nx .nx-box--meet .nx-ph { float: left; width: 104px !important; height: auto !important; aspect-ratio: 4 / 5 !important; margin: 0 14px 10px 0 !important; }
+  html:root:root:root:root body.nx .nx-box--meet .nx-ph img { width: 100% !important; height: 100% !important; object-fit: cover; }
+  html:root:root:root:root body.nx .nx-box--meet h3 { padding-top: 2px; font-size: 22px !important; }
+  html:root:root:root:root body.nx .nx-box--meet .k { display: block; margin: 5px 0 10px !important; }
+  html:root:root:root:root body.nx .nx-box--meet .k + p { min-height: 60px; }
+  html:root:root:root:root body.nx .nx-box--meet .k + p + p { clear: left; margin-top: 0 !important; }
+
+  /* ---------- 8. the Majlis ---------- */
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-cover .mz-label { width: 100%; margin: 0 0 14px !important; text-align: center !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz h1.mz-title { font-size: 40px !important; line-height: 1.06 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-cover-line { font-size: 15px !important; line-height: 1.6 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz :is(.mz-wrap, .mz-strip, .mz-invite > .wrap) { width: auto !important; max-width: none !important; margin: 0 var(--gutter) !important; padding: 0 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz :is(.mz-alloc-head, .mz-room-head, .mz-cu-head, .mz-invite-head) { display: block !important; text-align: left !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz :is(.mz-room-head, .mz-cu-head, .mz-invite-head) { width: auto !important; margin: 0 0 26px !important; padding: 0 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz :is(.mz-alloc-head, .mz-room-head, .mz-cu-head, .mz-invite-head, .mz-seat) :is(.mz-label, .mz-h2, .mz-cu-h2) { padding: 0 !important; margin-left: 0 !important; margin-right: 0 !important; text-align: left !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-label { margin: 0 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-body { max-width: 84% !important; margin: 14px 0 0 auto !important; text-align: right !important; text-wrap: balance; font-size: 15px !important; line-height: 1.6 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-strip.mz-strip { margin-top: 28px !important; height: auto !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-track { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 28px 12px !important; margin: 0 !important; padding: 0 0 26px !important; transform: none !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-track > li { width: auto !important; height: auto !important; margin: 0 !important; transform: none !important; opacity: 1 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-track > li:nth-child(even) { position: relative; top: 26px; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-track .mz-ph { width: 100% !important; height: auto !important; aspect-ratio: 4 / 5 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-track figcaption { margin: 10px 0 0 !important; padding: 0 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-track figcaption b { font-size: 19px !important; line-height: 1.15 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-track figcaption span:last-child { font-size: 13px !important; line-height: 1.5 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-n { font-size: 11px !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-grps { gap: 10px !important; margin: 0 !important; border: 0 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-grp { padding: 6px 14px 14px !important; border: 1px solid var(--ph-line) !important; opacity: 1 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-grp-t { font-size: 20px !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-grp-n { font-size: 12px !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-grps .mz-grp .mz-grp-p { margin: -8px 0 0 !important; padding: 0 !important; font-size: 14px !important; line-height: 1.55 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-cus { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px 10px !important; margin: 0 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-cu-b { padding: 12px 11px 16px !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-cu-n { font-size: 11px !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz h3.mz-cu-t { min-height: 2.3em !important; margin: 4px 0 0 !important; font-size: 18px !important; line-height: 1.15 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-cu-p { margin: 10px 0 0 !important; padding: 10px 0 0 !important; font-size: 13px !important; line-height: 1.5 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-acc { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; height: auto !important; margin: 26px 0 0 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-pan, html:root:root:root:root body.ia main.pg-majlis.mz .mz-pan.is-open { min-height: 168px !important; height: 168px !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-pan { display: flex !important; align-items: flex-end !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-pan .mz-pan-c { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; box-sizing: border-box; padding: 14px !important; display: block !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-cue { font-size: 11px !important; line-height: 1.5 !important; letter-spacing: .24em !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz h3.mz-pan-t { font-size: 20px !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-pan-p { margin: 4px 0 0 !important; font-size: 14px !important; line-height: 1.5 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-pan-shade { background: linear-gradient(180deg, rgba(11, 11, 9, .2) 0%, rgba(11, 11, 9, .9) 62%) !important; opacity: 1 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-invite-line { margin: 14px 0 0 !important; text-align: left !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-invite-login { margin: 6px 0 0 !important; text-align: left !important; justify-content: flex-start !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-card { margin: 0 !important; padding: 8px !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-card .form-panel { padding: 22px 18px 20px !important; }
+
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-stage :is(.mz-apply, .mz-quiet) { min-height: 48px !important; box-sizing: border-box; display: inline-flex !important; align-items: center !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-seat .mz-label { padding: 0 !important; line-height: 1.5 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-seat .mz-h2 { margin-top: 10px !important; }
+  /* links inside a sentence carry a 44px touch area without moving the text */
+  html:root:root:root:root body :is(main p, footer.ifoot .ifoot-legal p) a { position: relative; }
+  html:root:root:root:root body :is(main p, footer.ifoot .ifoot-legal p) a:not(.btn):not(.mz-apply):not(.mz-quiet)::after { content: ''; position: absolute !important; left: -4px; right: -4px; top: 50%; width: auto; height: 44px; margin: -22px 0 0; border: 0; background: none; }
+  html:root:root:root:root body .legal-links a { display: flex !important; align-items: center; min-height: 44px !important; }
+
+  /* ---------- 9. forms ---------- */
+  html:root:root:root:root body.nx .nx-two { display: block !important; }
+  html:root:root:root:root body.nx .nx-form { margin: 0 !important; padding: 18px 14px 18px !important; border: 1px solid var(--ph-line) !important; }
+  html:root:root:root:root body.nx .nx-form .label { font-size: 11px !important; letter-spacing: .14em !important; }
+  html:root:root:root:root body.nx .nx-form .nx-fields { gap: 16px 14px !important; }
+  html:root:root:root:root body.nx .nx-form :is(input, select, textarea) { font-size: 16px !important; min-height: 44px !important; padding-top: 6px !important; padding-bottom: 6px !important; border-radius: 0 !important; }
+  html:root:root:root:root body.nx .nx-form .btn { width: 100% !important; padding: 0 8px !important; }
+  html:root:root:root:root body.nx .nx-two-r { margin: 10px 0 0 !important; }
+
+  html:root:root:root:root body.nx .nx-form .btn { display: flex !important; margin: 18px 0 0 !important; }
+  html:root:root:root:root body.nx .nx-form .nx-fine { margin: 18px 0 0 !important; font-size: 13px !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-card .field label { font-size: 14px !important; line-height: 1.4 !important; margin: 0 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-card :is(.form-grid, .mj-fs-grid) { gap: 16px !important; row-gap: 16px !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-card :is(input:not([type="hidden"]), select, textarea) { font-size: 16px !important; min-height: 44px !important; padding-top: 6px !important; padding-bottom: 6px !important; margin-top: 0 !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-card textarea { height: 76px !important; min-height: 76px !important; }
+
+  html:root:root:root:root body.nx .nx-main .nx-form .btn.btn { display: flex !important; width: 100% !important; }
+  html:root:root:root:root body.nx .nx-main .ix-acc > .ix-acc-h.ix-acc-h { justify-content: center !important; }
+  html:root:root:root:root body.nx .nx-main .ix-acc > .ix-acc-h.hd--ph.hd--ph { justify-content: flex-start !important; }
+  html:root:root:root:root body.nx .nx-main .ix-acc > .ix-acc-h:not(.hd--ph) h3 { flex: none !important; min-height: 0 !important; align-self: auto !important; margin: 0 !important; }
+
+  /* ---------- 10. footer and menu ---------- */
+  html:root:root:root:root body main:not(:has(.nx-cta)) ~ footer.ifoot { padding-top: 28px !important; }
+  html:root:root:root:root body a.ix-skip { min-height: 44px; display: inline-flex; align-items: center; }
+  html:root:root:root:root body footer.ifoot .ifoot-legal p { font-size: 12px !important; line-height: 1.65 !important; }
+  html:root:root:root:root body footer.ifoot .ifoot-base { font-size: 12px !important; }
+  html:root:root:root:root body footer.ifoot .ifoot-base nav:not(:has(a:nth-child(3))) { justify-content: center !important; gap: 0 !important; }
+  html:root:root:root:root body footer.ifoot .ifoot-base nav a { margin: 0 !important; }
+  html:root:root:root:root body footer.ifoot .ifoot-reg { display: flex !important; flex-wrap: wrap; justify-content: center; column-gap: 24px; font-size: 12px !important; line-height: 1.4 !important; }
+  html:root:root:root:root body footer.ifoot .ifoot-reg :is(i, span:not(:has(a)), a::before) { display: none !important; }
+  html:root:root:root:root body footer.ifoot .ifoot-reg a::before, html:root:root:root:root body footer.ifoot .ifoot-reg a::after { content: none !important; display: none !important; }
+  html:root:root:root:root body footer.ifoot a[href^="tel"] { white-space: nowrap; }
+  html:root:root:root:root body footer.ifoot .ifoot-reg a { display: inline-flex !important; align-items: center; min-height: 44px; padding: 0 !important; font-size: 12px !important; }
+
+  html:root:root:root:root body .ix-macc--link .ix-mtop[href="/majlis"], html:root:root:root:root body .ix-mfoot .ix-cta--block { box-sizing: border-box; width: 100% !important; min-height: 48px !important; padding: 0 !important; border-radius: 0 !important; font-family: var(--ph-sans) !important; font-size: 12px !important; font-weight: 400 !important; letter-spacing: .16em !important; line-height: 1.3 !important; text-transform: uppercase !important; }
+  html:root:root:root:root body .ix-macc--link .ix-mtop[href="/majlis"] > span { padding: 0 !important; border: 0 !important; background: none !important; font: inherit !important; letter-spacing: inherit !important; }
+  html:root:root:root:root body .ix-mfoot { margin-top: 10px !important; }
+  /* pop-ups: one text size, the page gutter */
+  html:root:root:root:root body .ga-modal .ga-modal-box p:not(.label), html:root:root:root:root body .ga-modal .ga-modal-box li { font-size: 15px !important; line-height: 1.6 !important; }
+  html:root:root:root:root body.nx .nx-pm { padding: 0 !important; }
+  html:root:root:root:root body.nx.nx div.nx-pm.ga-modal .ga-modal-box.ga-modal-box { width: 100% !important; max-width: none !important; margin: 0 !important; border-width: 0 !important; }
+  html:root:root:root:root body.nx .nx-pm :is(.ga-modal-head, .ga-modal-body) { padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
+  html:root:root:root:root body.nx .nx-pm .ga-modal-copy { padding: 34px var(--gutter) 48px !important; }
+  html:root:root:root:root body.nx .nx-pm .ga-modal-head h3 { padding: 0 !important; margin: 8px 0 0 !important; font-size: 28px !important; text-align: left !important; text-indent: 0 !important; }
+
+  /* ---------- 11. motion: text is never invisible. What is scrolled to rises 8px into place and stays; photographs are
+     fetched early (shell.js) and shown as soon as they arrive. ---------- */
+  html:root:root:root:root body [data-reveal]:not(#_) { opacity: 1 !important; filter: none !important; transition: transform .5s cubic-bezier(.22, 1, .36, 1) !important; transition-delay: 0s !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-fade { opacity: 1 !important; transform: none !important; filter: none !important; transition: transform .5s cubic-bezier(.22, 1, .36, 1) !important; transition-delay: 0s !important; }
+  html.img-fade main img:not(.is-loaded):not(#_) { opacity: 1 !important; }
+  html:root:root:root:root body .rv-img:not(#_), html:root:root:root:root body .rv-img:not(#_) img { clip-path: none !important; -webkit-clip-path: none !important; opacity: 1 !important; transform: none !important; filter: grayscale(1); }
+  html:root:root:root:root body .rv-img:not(#_)::before, html:root:root:root:root body .rv-img:not(#_)::after { display: none !important; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html:root:root:root:root body [data-reveal]:not(.is-revealed):not(#_) { transform: translate3d(0, 8px, 0) !important; }
+  html:root:root:root:root body [data-reveal].is-revealed:not(#_) { transform: none !important; }
+}
+@media (max-width: 374px) {
+  html:root:root:root:root body footer.ifoot .ifoot-mark.ifoot-mark { font-size: 28px !important; }
+  html:root:root:root:root body.home #about .sa-num { padding-left: 10px !important; padding-right: 8px !important; }
+  html:root:root:root:root body.home #about .sa-k { letter-spacing: -.012em !important; }
+}
+/* each opening has its own photograph (phone crops, 13 to 100 KB, in images/phone) */
+@media (max-width: 760px) {
+  html:has(link[rel="canonical"][href$="/firm"]) body { --ph-hero: url('/images/phone/hero-firm.webp'); }
+  html:has(link[rel="canonical"][href$="/our-people"]) body { --ph-hero: url('/images/phone/hero-people.webp'); }
+  html:has(link[rel="canonical"][href$="/our-principles"]) body { --ph-hero: url('/images/phone/hero-principles.webp'); }
+  html:has(link[rel="canonical"][href$="/mandate-selection"]) body { --ph-hero: url('/images/phone/hero-selection.webp'); }
+  html:has(link[rel="canonical"][href$="/what-we-do"]) body { --ph-hero: url('/images/phone/hero-what.webp'); }
+  html:has(link[rel="canonical"][href$="/capital-raising"]) body { --ph-hero: url('/images/phone/hero-raise.webp'); }
+  html:has(link[rel="canonical"][href$="/mergers-acquisitions"]) body { --ph-hero: url('/images/phone/hero-ma.webp'); }
+  html:has(link[rel="canonical"][href$="/mandateconsultation"]) body { --ph-hero: url('/images/phone/hero-talk.webp'); }
+}
+
+/* PHONE EDITION v5, second round (1 Dec 2026): photographs, no empty space in a box, smaller secondary sections. */
+@media (min-width: 761px) { .ix-pic, .ix-th, .ix-band { display: none !important; } }
+@media (max-width: 760px) {
+  /* a box as a row: the building fills one side from top to bottom, so the box is exactly as tall as its text */
+ html:root:root:root:root body .ix-rows.ix-rows.ix-rows { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-auto-rows: auto !important; gap: 10px !important; }
+ html:root:root:root:root body.nx.nx .ix-rows > .ix-row,  html:root:root:root:root body.home.home .hero-stack .ar-sec .ix-rows > a.ar-card.ix-row,  html:root:root:root:root body.ia main.pg-majlis.mz .mz-grps > .mz-grp.ix-row { position: relative !important; min-height: 0 !important; overflow: hidden; padding: 0 0 0 112px !important; box-sizing: border-box; }
+ html:root:root:root:root body.nx.nx .ix-rows > .ix-row:nth-child(even),  html:root:root:root:root body.home.home .hero-stack .ar-sec .ix-rows > a.ar-card.ix-row:nth-child(even),  html:root:root:root:root body.ia main.pg-majlis.mz .mz-grps > .mz-grp.ix-row:nth-child(even) { padding: 0 112px 0 0 !important; }
+ html:root:root:root:root body .ix-row > .ix-pic { position: absolute !important; left: 0; top: 0; bottom: 0; width: 112px; height: auto; margin: 0 !important; overflow: hidden; display: block; background: #141311; }
+ html:root:root:root:root body .ix-row:nth-child(even) > .ix-pic { left: auto; right: 0; }
+ html:root:root:root:root body :is(.ix-pic, .ix-th, .ix-band) img { position: absolute !important; inset: 0; display: block; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; border-radius: 0 !important; filter: grayscale(1) contrast(1.05) brightness(.84) !important; opacity: 1 !important; }
+ html:root:root:root:root body.nx .ix-row .ix-pic img { aspect-ratio: auto !important; }
+ html:root:root:root:root body.nx .ix-row > .hd.hd:not(#_) { position: static !important; display: block !important; min-height: 0 !important; padding: 14px 14px 0 !important; background: none !important; }
+ html:root:root:root:root body.nx .ix-row > .hd.hd h3 { margin: 2px 0 0 !important; font-size: 19px !important; line-height: 1.18 !important; text-align: left !important; }
+ html:root:root:root:root body.nx .ix-row > .hd.hd .k { margin: 0 !important; }
+ html:root:root:root:root body.nx .ix-row > .bd.bd:not(#_) { padding: 6px 14px 15px !important; }
+ html:root:root:root:root body.nx .ix-row > .bd :is(p, li) { font-size: 13px !important; line-height: 1.5 !important; text-wrap: pretty; }
+ html:root:root:root:root body.home .ar-card.ix-row > :not(.ix-pic) { margin-left: 14px !important; margin-right: 14px !important; }
+ html:root:root:root:root body.home .ar-card.ix-row > .ar-k { margin-top: 14px !important; }
+ html:root:root:root:root body.home .ar-card.ix-row > .ar-h { min-height: 0 !important; margin-top: 4px !important; text-wrap: balance; }
+ html:root:root:root:root body.home .ar-card.ix-row > .ar-p { margin-top: 6px !important; padding: 0 !important; }
+ html:root:root:root:root body.home.home .hero-stack .ar-sec .ar-card.ix-row > .ar-arrow { margin: 14px 0 12px 14px !important; }
+ html:root:root:root:root body.ia main.pg-majlis.mz .mz-grp.ix-row > :not(.ix-pic) { margin-left: 14px !important; margin-right: 14px !important; }
+ html:root:root:root:root body.ia main.pg-majlis.mz .mz-grp.ix-row > .mz-grp-p.mz-grp-p { padding-bottom: 14px !important; font-size: 13px !important; line-height: 1.5 !important; }
+  /* a small print at the left of an accordion row */
+ html:root:root:root:root body.nx.nx .ix-acc-list.ix-acc-list > .ix-acc > .ix-acc-h.ix-has-th:not(.hd--ph) { position: relative; min-height: 68px !important; padding-left: 106px !important; overflow: hidden; }
+ html:root:root:root:root body .ix-th { position: absolute; left: 0; top: 0; bottom: 0; width: 92px; overflow: hidden; display: block; }
+  /* a band above a dense set */
+ html:root:root:root:root body .ix-band { position: relative; display: block; width: auto; height: 132px; margin: 0 0 10px; overflow: hidden; background: #141311; }
+ html:root:root:root:root body.nx .nx-panel > .ix-band { margin: -22px -18px 22px; }
+ html:root:root:root:root body.nx .nx-zz > .ix-band { height: 148px; margin: 10px 0 0; }
+ html:root:root:root:root body.nx .nx-zz > .ix-band + .nx-zz-c { position: relative; margin-top: -28px !important; }
+ html:root:root:root:root body.home .network-band .ix-band { height: 168px; margin: 36px var(--gutter) 0; }
+ html:root:root:root:root body.home .network-band .net-foot { margin-top: 24px !important; }
+  /* figures: no stretched row; the fallback stack sets the figure beside its text */
+ html:root:root:root:root body.nx .nx-stats:not(.nx-stats--pm),  html:root:root:root:root body.home #about .sa-nums.sa-nums { grid-auto-rows: auto !important; }
+ html:root:root:root:root body.nx .nx-stats.ix-one.ix-one,  html:root:root:root:root body.home #about .sa-nums.ix-one.ix-one { grid-template-columns: minmax(0, 1fr) !important; }
+ html:root:root:root:root body.nx .nx-stats.ix-one > .nx-stat.nx-stat,  html:root:root:root:root body.home #about .sa-nums.ix-one > .sa-num.sa-num,  html:root:root:root:root body.nx .nx-stats:not(.nx-stats--sig):not(.nx-stats--pm) > .nx-stat:last-child:nth-child(odd) { display: grid !important; grid-template-columns: 112px minmax(0, 1fr) !important; align-items: center !important; gap: 12px; }
+ html:root:root:root:root body.nx .nx-stats.ix-one .nx-stat-k.nx-stat-k,  html:root:root:root:root body.home #about .ix-one .sa-k.sa-k,  html:root:root:root:root body.nx .nx-stats:not(.nx-stats--sig):not(.nx-stats--pm) > .nx-stat:last-child:nth-child(odd) .nx-stat-k { margin: 0 !important; }
+ html:root:root:root:root body.nx .nx-stats:not(.nx-stats--sig):not(.ix-one) > .nx-stat:last-child:nth-child(odd) { grid-template-columns: auto minmax(0, 1fr) !important; }
+ html:root:root:root:root body.nx .nx-stats--sig.nx-stats--sig { grid-template-columns: minmax(0, 1fr) !important; }
+ html:root:root:root:root body.nx .nx-stats--sig > .nx-stat.nx-stat.nx-stat { display: grid !important; grid-template-columns: 34px minmax(0, 1fr) !important; align-items: baseline; padding: 12px 14px 13px !important; }
+ html:root:root:root:root body.nx .nx-stats--sig .nx-stat-n { grid-row: 1; font-size: 18px !important; color: var(--ph-mute) !important; }
+ html:root:root:root:root body.nx .nx-stats--sig > .nx-stat h3 { grid-column: 2; margin: 0 !important; }
+ html:root:root:root:root body.nx .nx-stats--sig > .nx-stat .nx-stat-k { grid-column: 2; margin: 2px 0 0 !important; }
+ html:root:root:root:root body.nx .nx-stats--sig > .nx-stat .nx-stat-p { grid-column: 2; margin: 8px 0 0 !important; padding: 8px 0 0 !important; }
+  /* the Majlis customs: both bodies of a row share one depth */
+ html:root:root:root:root body.nx .nx-group p { max-width: 62% !important; text-wrap: balance; }
+ html:root:root:root:root body.nx .nx-box--meet .k + p { min-height: 0; }
+  /* Capital Raising and M&A: the supporting sections, one step smaller. Nothing is hidden. */
+ html:root:root:root:root body.nx .nx-main > section.nx-s:is(#weighs, #timeline, #signals) { padding: 50px 0 !important; }
+ html:root:root:root:root body.nx section:is(#weighs, #timeline, #signals) .nx-h2 { font-size: 25px !important; }
+ html:root:root:root:root body.nx section:is(#weighs, #timeline, #signals) .nx-head .nx-p { font-size: 14px !important; line-height: 1.55 !important; }
+ html:root:root:root:root body.nx section:is(#weighs, #timeline, #signals) .nx-head.nx-head { margin-bottom: 20px !important; }
+ html:root:root:root:root body.nx section:is(#weighs, #timeline) :is(.nx-box, .nx-zz-c, .nx-gw-c) :is(p, li) { font-size: 13px !important; line-height: 1.48 !important; }
+ html:root:root:root:root body.nx section:is(#weighs, #timeline) :is(.nx-box, .nx-zz-c) h3 { font-size: 18px !important; }
+ html:root:root:root:root body.nx section:is(#weighs, #timeline) .nx-box > .hd:not(.hd--ph) { padding: 8px 14px 7px !important; }
+ html:root:root:root:root body.nx section:is(#weighs, #timeline) .nx-box > .bd { padding: 9px 14px 11px !important; }
+ html:root:root:root:root body.nx section:is(#weighs, #timeline) :is(.nx-box, .nx-zz-c) li + li { margin-top: 3px !important; }
+ html:root:root:root:root body.nx section#timeline .nx-zz-c { padding: 11px 14px 12px !important; }
+ html:root:root:root:root body.nx section#timeline .nx-zz-c h3 { margin: 0 0 5px !important; }
+ html:root:root:root:root body.nx section#timeline .nx-zz-ph { aspect-ratio: 16 / 7.4 !important; }
+ html:root:root:root:root body.nx section#timeline .nx-sub { margin: 30px 0 12px !important; }
+ html:root:root:root:root body.nx section#timeline .nx-head + .nx-sub { margin-top: 0 !important; }
+ html:root:root:root:root body.nx section#timeline .ix-acc-list > .ix-acc > .ix-acc-h.ix-acc-h.ix-acc-h { min-height: 46px !important; padding-top: 7px !important; padding-bottom: 7px !important; font-size: 18px !important; }
+  /* North Dakota: its mark and main lettering alone, cropped from the same artwork (the fine print cannot be read here) */
+ html:root:root:root:root body.home #about .sa-logos > img[src*="inst-ndrio"],  html:root:root:root:root body.nx .nx-pm .dh-lg img[src*="inst-ndrio"] { content: url('/images/phone/inst-ndrio-phone.webp'); opacity: 1 !important; }
+ html:root:root:root:root body.home #about .sa-logos > img:first-child { height: 31px !important; }
+ html:root:root:root:root body.home #about .sa-logos > img { height: 17px !important; opacity: .85 !important; }
+ html:root:root:root:root body.nx .nx-pm .dh-lg img[src*="inst-ndrio"] { height: 36px !important; }
+  html:root:root:root:root body.ia main.pg-majlis.mz .mz-grp.ix-row > :nth-child(2) { margin-top: 10px !important; }
+  html:root:root:root:root body.home .ar-card.ix-row > .ar-h.ar-h { margin-top: 0 !important; margin-bottom: 0 !important; }
+  html:root:root:root:root body.nx .ix-has-th .k.k { letter-spacing: .05em !important; }
+  html:root:root:root:root body.nx .nx-box--meet .k + p + p.p,   html:root:root:root:root body.nx .nx-box--meet .k + p + p:not(#_) { clear: none !important; margin-top: 6px !important; }
+}

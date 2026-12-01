@@ -26,8 +26,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Inaya Advisory","url":"https://www.inayaadvisory.com/","publisher":{"@id":"https://www.inayaadvisory.com/#organization"}}</script>
 <!-- ix:head -->
 <link rel="stylesheet" href="/footer.css?v=7">
-<link rel="stylesheet" href="/shell.css?v=187">
-<script>(function(d){d.classList.add("rv-js");setTimeout(function(){if(!d.classList.contains("rv-ready"))d.classList.add("rv-done")},2500)})(document.documentElement)</script>
+<link rel="stylesheet" href="/shell.css?v=198">
+<script>(function(d){d.classList.add("rv-js");setTimeout(function(){if(!d.classList.contains("rv-ready"))d.classList.add("rv-done")},2500);addEventListener("pagereveal",function(e){var v=e.viewTransition;if(v)setTimeout(function(){v.skipTransition()},600)})})(document.documentElement)</script>
 <!-- /ix:head -->
 </head>
 <body class="dark home">
@@ -54,7 +54,16 @@
   try {
     internalNav = !!document.referrer && new URL(document.referrer).origin === location.origin;
     var navEntry = performance.getEntriesByType('navigation')[0];
-    if (navEntry && navEntry.type === 'reload') internalNav = false; // reloads always replay the intro
+    var navType = navEntry ? navEntry.type : '';
+    // 30 Nov 2026: the intro plays on arrival only. Back and Forward, a referrer on any of our own hosts, and a visit
+    // that has already seen it (privacy tools can strip the referrer) go straight to the page.
+    if (navType === 'back_forward') internalNav = true;
+    if (document.referrer && /(^|\.)inayaadvisory\.com$/.test(new URL(document.referrer).hostname)) internalNav = true;
+    try {
+      if (sessionStorage.getItem('ix-intro') === '1') internalNav = true;
+      sessionStorage.setItem('ix-intro', '1');
+    } catch (e2) {}
+    if (navType === 'reload') internalNav = false; // reloads always replay the intro
   } catch (e) {}
   if (internalNav || reduced || /[?&]noloader\b/.test(location.search)) {
     loader.parentNode.removeChild(loader);
@@ -70,16 +79,19 @@
   window.scrollTo(0, 0);
 
   // Curtain done: loader leaves the DOM
-  setTimeout(function () {
+  function leave() {
     if (loader.parentNode) loader.parentNode.removeChild(loader);
     html.classList.remove('intro-lock');
-  }, 2700);
+    if ('scrollRestoration' in history) history.scrollRestoration = 'auto'; // so Back returns to the same place
+  }
+  setTimeout(leave, 2700);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) leave(); });
 })();
 </script>
 <style>
 /* Loader exactly as live on inayaadvisory.com (Shayan 28 Nov): strokes wipe in, then the curtain lifts.
    Undo the later shell.css section-11 dot-loader overrides. */
-html body .loader { animation: none; }
+html body .loader { animation: ibLoaderGone 0s linear 2.8s forwards; } /* hard stop: the curtain cannot outlive this, with or without JavaScript */
 html body .loader-curtain { background: #000; animation: loaderLift 0.7s cubic-bezier(0.77, 0, 0.18, 1) 1.9s forwards; }
 html body .loader .loader-mark { opacity: 1; animation: none; }
 html body .loader .lm-bar, html body .loader .lm-bracket { transform-box: fill-box; transform-origin: center; clip-path: inset(100% 0 0 0); animation: lmWipe 0.55s cubic-bezier(0.4, 0, 0.2, 1) var(--dl, 0s) forwards; }
@@ -165,10 +177,10 @@ html.has-intro body.home .hero-mark-stack { animation: ixDrop .9s var(--ease-sof
           <p>Inaya Advisory works in equity only: fund commitments, growth equity, real assets equity and the sale of a business. The scope and terms of each engagement are confirmed in writing before work begins.</p>
         </div>
         <div class="sa-nums">
-          <div class="sa-num"><span class="sa-n">Top quartile</span><span class="sa-k">TMRS returns two years running, a first for the system</span></div>
-          <div class="sa-num"><span class="sa-n">US$9B</span><span class="sa-k">Allocated to new external managers at TMRS</span></div>
-          <div class="sa-num"><span class="sa-n">US$20B</span><span class="sa-k">NDRIO assets under his leadership, from US$8B</span></div>
-          <div class="sa-num"><span class="sa-n">Power 100</span><span class="sa-k">Chief Investment Officer magazine, 2023</span></div>
+          <div class="sa-num"><span class="sa-n">Top quartile</span><span class="sa-k">TMRS returns and/or risk-adjusted performance, two consecutive years, a first</span></div>
+          <div class="sa-num"><span class="sa-n">US$40B</span><span class="sa-k">TMRS portfolio that he oversaw as Chief Investment Officer of the retirement system</span></div>
+          <div class="sa-num"><span class="sa-n">US$20B</span><span class="sa-k">NDRIO assets under his leadership, from about US$8 billion to nearly US$20 billion</span></div>
+          <div class="sa-num"><span class="sa-n">Power 100</span><span class="sa-k">Named to the list in 2023 by Chief Investment Officer magazine, an ISS publication</span></div>
         </div>
         <div class="sa-logos" aria-label="Senior Advisor's prior institutions">
           <img src="/images/logos/inst-ndrio.webp" alt="North Dakota Retirement and Investment Office" height="34" width="178" loading="lazy" decoding="async">
@@ -198,7 +210,7 @@ html.has-intro body.home .hero-mark-stack { animation: ixDrop .9s var(--ease-sof
     </div>
   </div>
 </div>
-<div class="ga-modal" id="ga-na" role="dialog" aria-modal="true" aria-labelledby="ga-na-t" hidden><div class="ga-modal-box" tabindex="-1"><button class="ga-x ga-close" type="button" aria-label="Close"></button><div class="ga-modal-copy"><div class="ga-modal-head"><p class="label">Coverage by Region</p><h3 id="ga-na-t">North America</h3></div><div class="ga-modal-body"><p>We hold established investor relationships with chief investment officers and investment staff at US public and corporate pension plans, endowments and foundations, and with family offices and private wealth principals across North America. Our Senior Advisor has spent close to forty years in institutional capital in this market, including leading the investment programs of two US public retirement systems.</p><p>US public plans approve in stages. The board sets an allocation target, investment staff run diligence, a consultant often reviews the manager and the board approves the commitment. Our Senior Advisor has worked inside this process, and we prepare the materials and answers that each stage requires before a raise reaches it.</p><p>Corporate plans, endowments and foundations each follow their own committees and review calendars, and we time every approach to the calendar of the investor concerned.</p><p>Family offices and private wealth principals in North America increasingly invest alongside institutions, with shorter review cycles and an interest in direct exposure next to a fund commitment. We bring them in where the structure of the raise allows.</p><p>A raise begins with the relationships we hold. We then identify further plans, endowments and family offices whose current allocations and recent commitments fit the mandate.</p></div></div><div class="ga-modal-map"><div class="dv" data-dots="region" data-region="na" aria-hidden="true"><canvas></canvas></div></div></div></div>
+<div class="ga-modal" id="ga-na" role="dialog" aria-modal="true" aria-labelledby="ga-na-t" hidden><div class="ga-modal-box" tabindex="-1"><button class="ga-x ga-close" type="button" aria-label="Close"></button><div class="ga-modal-copy"><div class="ga-modal-head"><p class="label">Coverage by Region</p><h3 id="ga-na-t">North America</h3></div><div class="ga-modal-body"><p>We hold established investor relationships with chief investment officers and investment staff at US public and corporate pension plans, endowments and foundations, and with family offices and private wealth principals across North America. Our Senior Advisor has spent more than forty years in institutional capital in this market, including leading the investment programs of two US public retirement systems.</p><p>US public plans approve in stages. The board sets an allocation target, investment staff run diligence, a consultant often reviews the manager and the board approves the commitment. Our Senior Advisor has worked inside this process, and we prepare the materials and answers that each stage requires before a raise reaches it.</p><p>Corporate plans, endowments and foundations each follow their own committees and review calendars, and we time every approach to the calendar of the investor concerned.</p><p>Family offices and private wealth principals in North America increasingly invest alongside institutions, with shorter review cycles and an interest in direct exposure next to a fund commitment. We bring them in where the structure of the raise allows.</p><p>A raise begins with the relationships we hold. We then identify further plans, endowments and family offices whose current allocations and recent commitments fit the mandate.</p></div></div><div class="ga-modal-map"><div class="dv" data-dots="region" data-region="na" aria-hidden="true"><canvas></canvas></div></div></div></div>
 <div class="ga-modal" id="ga-eu" role="dialog" aria-modal="true" aria-labelledby="ga-eu-t" hidden><div class="ga-modal-box" tabindex="-1"><button class="ga-x ga-close" type="button" aria-label="Close"></button><div class="ga-modal-copy"><div class="ga-modal-head"><p class="label">Coverage by Region</p><h3 id="ga-eu-t">Europe</h3></div><div class="ga-modal-body"><p>We hold established investor relationships with investment heads at pension funds, single and multi-family offices and private wealth principals across Europe.</p><p>European family offices range from single families investing their own capital to multi-family offices managing the wealth of several. Many invest both in funds and directly in companies, and most commit to a new manager through someone they already trust.</p><p>European pension investors and family offices often hold capital in different currencies and under different regulatory regimes. We prepare the materials and terms for each jurisdiction we approach, with those differences taken into account.</p><p>Many European investors prefer an established relationship before a first commitment. Our standing relationships allow a raise to be introduced on that basis.</p><p>European pension investors review a new manager over several months and place weight on governance, reporting and how the strategy fits their existing book. We prepare the manager's answers on each of these points before the first meeting.</p><p>We also identify further European investors whose mandates fit each raise, including investors new to the manager. We add them to the order of approach alongside our standing relationships.</p></div></div><div class="ga-modal-map"><div class="dv" data-dots="region" data-region="eu" aria-hidden="true"><canvas></canvas></div></div></div></div>
 <div class="ga-modal" id="ga-gulf" role="dialog" aria-modal="true" aria-labelledby="ga-gulf-t" hidden><div class="ga-modal-box" tabindex="-1"><button class="ga-x ga-close" type="button" aria-label="Close"></button><div class="ga-modal-copy"><div class="ga-modal-head"><p class="label">Coverage by Region</p><h3 id="ga-gulf-t">The Gulf</h3></div><div class="ga-modal-body"><p>Our Gulf coverage spans family offices, private wealth principals and sovereign funds.</p><p>Sovereign funds invest national reserves for a state and its citizens, often across generations. Several of the most active investors in private markets are in the Gulf, and they invest with large internal teams and clear sector priorities.</p><p>Gulf investors expect a manager to understand their priorities before the first meeting, including the sectors they are building at home and how a commitment can support them. We prepare each raise with those priorities in view.</p><p>Our introductions in the Gulf are made directly, and we remain in each conversation through diligence and the negotiation of terms.</p><p>Gulf family offices often invest alongside a fund as well as in it. They look at how much capital a strategy can take and at the direct opportunities that come with it, and a manager approaching them needs to be prepared on both.</p><p>We map which Gulf investors are active in each strategy at the time of a raise.</p></div></div><div class="ga-modal-map"><div class="dv" data-dots="region" data-region="gulf" aria-hidden="true"><canvas></canvas></div></div></div></div>
 
@@ -276,8 +288,8 @@ html.has-intro body.home .hero-mark-stack { animation: ixDrop .9s var(--ease-sof
         <div class="flow-node"></div>
         <div class="flow-body">
           <h4>Senior review</h4>
-          <div class="flow-tag">Before Engagement</div>
-          <p>David Hunter leads a review of the materials, the track record and the terms. The manager receives a written review with the changes we recommend.</p>
+          <div class="flow-tag">Within The Engagement</div>
+          <p>Within the engagement, David Hunter leads a review of the materials, the track record and the terms. The manager receives a written review with the changes we recommend.</p>
         </div>
       </div>
       <div class="flow-step">
@@ -360,10 +372,10 @@ html.has-intro body.home .hero-mark-stack { animation: ixDrop .9s var(--ease-sof
 </footer>
 <!-- /ix:footer -->
 
-<script src="script.js?v=117"></script>
+<script src="script.js?v=118"></script>
 <script src="/dots.js?v=59" defer></script>
 <!-- ix:scripts -->
-<script src="/shell.js?v=78" defer></script>
+<script src="/shell.js?v=84" defer></script>
 <script src="/motion.js?v=3" defer></script>
 <!-- /ix:scripts -->
 </body>

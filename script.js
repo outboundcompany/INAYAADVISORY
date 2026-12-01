@@ -38,15 +38,21 @@ if (sessionStorage.getItem('pageTrans')) {
 // Scroll reveals (blur-up + rise)
 var revealEls = document.querySelectorAll('[data-reveal]');
 if ('IntersectionObserver' in window && revealEls.length) {
+  // 30 Nov 2026: whatever is already on screen when the page opens shows at once (.is-now, shell.css); only what is
+  // scrolled to later takes the slow reveal. rv-io tells shell.css that the reveals are running.
+  var ioFirst = true;
   var io = new IntersectionObserver(function (entries) {
+    var now = ioFirst; ioFirst = false;
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
+        if (now) entry.target.classList.add('is-now');
         entry.target.classList.add('is-revealed');
         io.unobserve(entry.target);
       }
     });
   }, { rootMargin: '0px 0px 50px 0px' });
   revealEls.forEach(function (el) { io.observe(el); });
+  document.documentElement.classList.add('rv-io');
 } else {
   revealEls.forEach(function (el) { el.classList.add('is-revealed'); });
 }

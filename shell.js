@@ -349,11 +349,8 @@
 /* ---------------------------------------------------------------------------------------------------
    PHONE EDITION (Shayan, 28 Nov 2026). Runs at 760px and under only; nothing here runs on desktop.
    1. The menu opens with both groups standing open (a tap on a group label closes or opens it).
-   2. The desktop notice: about 12 seconds after the page opens (after the homepage loader has finished),
-      once per visit, a short pop-up says the full site is designed for desktop. It closes on the cross,
-      on "Continue on this phone", on Escape and on a tap outside it. It never opens while a form is being
-      filled, while the menu or another pop-up is open, or on the member pages of the Majlis.
-      /?popnow shortens the wait for testing and ignores the once-per-visit record.
+   2. The desktop notice: homepage only, see the note at the code. It closes on the cross, on "Continue on this
+      phone", on Escape and on a tap outside it, and never opens over a form, the menu or another pop-up.
    --------------------------------------------------------------------------------------------------- */
 (function () {
   var d = document, w = window, root = d.documentElement;
@@ -376,14 +373,14 @@
   }
 
   /* ---------- 2. the desktop notice ---------- */
-  if (/^\/majlis\/./.test(location.pathname)) return;
-  /* Shayan 28 Nov: on the homepage the notice shows on every visit and every refresh, shortly after the loader;
-     on other pages it shows once per visit to the site. */
-  var HOME = location.pathname === '/' || location.pathname === '/index.html';
-  var KEY = 'ix-desktop-notice', TEST = HOME || /[?&]popnow\b/.test(location.search), DELAY = HOME ? 1500 : (TEST ? 600 : 12000);
-  function seen() { try { return w.sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
-  function remember() { try { w.sessionStorage.setItem(KEY, '1'); } catch (e) {} }
-  if (!TEST && seen()) return;
+  /* Shayan 1 Dec: the homepage only, and only when the visitor arrives from another site, a search or a typed address,
+     or refreshes the homepage. Never on another page, never on Back or Forward, never when coming to the homepage from
+     a page of our own. It opens within ten seconds of the page or not at all. */
+  if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+  var nav = (w.performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation')[0] : null, how = nav ? nav.type : 'navigate';
+  function ours(u) { try { var h = new URL(u).hostname; return h === location.hostname || /(^|\.)inayaadvisory\.com$/.test(h); } catch (e) { return false; } }
+  if (how === 'back_forward' || (how !== 'reload' && d.referrer && ours(d.referrer))) return;
+  var DELAY = 1500, LIMIT = 9000;
 
   var typed = false, pop = null, last = null;
   function isField(el) { return !!el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && el.type !== 'hidden'; }
@@ -417,10 +414,8 @@
     }
   }
   function show() {
-    if (pop || typed || !mq.matches) return;
-    if (!TEST && seen()) return;
-    if (busy()) { setTimeout(show, 4000); return; }
-    remember();
+    if (pop || typed || !mq.matches || performance.now() > LIMIT) return;
+    if (busy()) { setTimeout(show, 500); return; }
     pop = d.createElement('div');
     pop.className = 'ix-dpop';
     pop.setAttribute('role', 'dialog');
@@ -449,6 +444,8 @@
   function leave() { if (!mq.matches) close(); }
   if (mq.addEventListener) mq.addEventListener('change', leave); else if (mq.addListener) mq.addListener(leave);
 
+  w.addEventListener('pagehide', close);          /* never found open on the way Back */
+
   /* the wait starts once the homepage loader has left */
   (function start() {
     if (d.getElementById('loader') || root.classList.contains('intro-lock')) { setTimeout(start, 300); return; }
@@ -465,4 +462,155 @@
     var mark = function () { i.classList.add('is-loaded'); };
     if (i.complete && i.naturalWidth) mark(); else { i.addEventListener('load', mark, { once: true }); i.addEventListener('error', mark, { once: true }); }
   });
+})();
+
+/* PHONE EDITION v5 (1 Dec 2026), phones only (760px and under; nothing here runs on a desktop):
+   1. the opening gets a second, plain link beside its one button (the Firm on the homepage, otherwise down to the
+      first section);
+   2. long sets read as an accordion: comparison tables, the strategies and sectors, the services by phase and the groundwork. Closed, a row shows
+      its title alone; open, it shows everything;
+   3. sets of four or more short boxes stand two across (.ix-two);
+   4. every photograph is fetched once the page itself has loaded, so none is missing however fast the visitor scrolls. */
+(function () {
+  var d = document, mq = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+  if (!mq || !mq.matches) return;
+  function each(l, f) { [].forEach.call(l, f); }
+  function accordion(list, headOf) {
+    list.classList.add('ix-acc-list');
+    each([].slice.call(list.children), function (box) {
+      var hd = headOf(box); if (!hd || hd.querySelector('.ix-acc-ic')) return;
+      box.classList.add('ix-acc'); hd.classList.add('ix-acc-h');
+      hd.setAttribute('role', 'button'); hd.setAttribute('tabindex', '0'); hd.setAttribute('aria-expanded', 'false');
+      var ic = d.createElement('span'); ic.className = 'ix-acc-ic'; ic.setAttribute('aria-hidden', 'true'); hd.appendChild(ic);
+      function toggle() { hd.setAttribute('aria-expanded', box.classList.toggle('is-open') ? 'true' : 'false'); }
+      hd.addEventListener('click', toggle);
+      hd.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
+  }
+  function run() {
+    /* 1 */
+    each(d.querySelectorAll('.hero-stack > .hero .btn-row, .nx-main > .nx-hero .nx-hero-b'), function (row) {
+      if (row.querySelector('.ix-hero-more') || row.querySelectorAll('a, button').length !== 1 || !row.querySelector('.btn')) return;
+      var a = d.createElement('a'); a.className = 'ix-hero-more';
+      if (d.body.classList.contains('home') && !d.body.classList.contains('nx')) { a.href = '/firm'; a.textContent = 'The Firm'; }
+      else {
+        var hero = row.closest('.nx-hero'), next = hero && hero.nextElementSibling;
+        while (next && !/^(SECTION|DIV)$/.test(next.tagName)) next = next.nextElementSibling;
+        if (!next) return;
+        if (!next.id) next.id = 'ix-first';
+        a.href = '#' + next.id; a.textContent = 'Read more';
+      }
+      row.appendChild(a);
+    });
+    /* 2 */
+    function hd(box) { return box.classList.contains('nx-box') ? box.querySelector(':scope > .hd') : null; }
+    each(d.querySelectorAll('.nx-main .nx-boxes.nx-cmp, .nx-main .nx-group + .nx-boxes, .nx-main .nx-boxes--areas'), function (l) { accordion(l, hd); });
+    each(d.querySelectorAll('.nx-main .nx-gw'), function (l) { accordion(l, function (c) { return c.querySelector(':scope > h3'); }); });
+    /* 3 */
+    each(d.querySelectorAll('.nx-main .nx-boxes:not(.ix-acc-list):not(.nx-meet)'), function (l) {
+      var n = l.children.length; if (n >= 4 && n % 2 === 0 && !l.querySelector('ul, .ft:not(.ft--0)')) l.classList.add('ix-two');
+    });
+    /* 4: photographs, phones only (Shayan 1 Dec): a set of boxes becomes rows with a building at one side, alternating;
+       an accordion row carries a small print; a band opens a dense section. No photograph appears twice on a page. */
+    function pic(n, cls) { var s = d.createElement('span'), i = d.createElement('img'); s.className = cls; s.setAttribute('aria-hidden', 'true'); i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; i.src = '/images/phone/' + n + '.webp'; s.appendChild(i); return s; }
+    function names(s) { return s.split(' '); }
+    function rows(sel, list) { each(d.querySelectorAll(sel), function (b, i) { if (list[i]) { b.insertBefore(pic('row-' + list[i], 'ix-pic'), b.firstChild); b.classList.add('ix-row'); b.parentNode.classList.add('ix-rows'); b.parentNode.classList.remove('ix-two'); } }); }
+    function thumbs(sel, list) { each(d.querySelectorAll(sel), function (h, i) { if (list[i]) { h.insertBefore(pic('row-' + list[i], 'ix-th'), h.firstChild); h.classList.add('ix-has-th'); } }); }
+    function band(sel, n, after) { var e = d.querySelector(sel); if (e) e.parentNode.insertBefore(pic('band-' + n, 'ix-band'), after ? e.nextSibling : e); }
+    var m = '.nx-main ', P = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+    if (P === '/' || P === '/index') {
+      rows('.ar-grid > .ar-card', names('glass-grid-tower-portrait louvre-colonnade ionic-columns white-tower-sky'));
+      band('.network-band .net-foot', 'skyline-mist');
+    } else if (P === '/firm') {
+      each(d.querySelectorAll(m + '.nx-boxes.ix-two > .nx-box'), function (b) { var i = b.querySelector('.hd--ph > img'); if (!i) return; var s = d.createElement('span'); s.className = 'ix-pic'; s.appendChild(i); b.insertBefore(s, b.firstChild); b.classList.add('ix-row'); b.parentNode.classList.add('ix-rows'); });
+      each(d.querySelectorAll(m + '.ix-rows.ix-two'), function (l) { l.classList.remove('ix-two'); });
+    } else if (P === '/our-principles') {
+      rows(m + '.nx-boxes.ix-two > .nx-box', names('louvre-colonnade glass-corner-up white-tower-sky leadenhall-building concrete-facade torre-picasso'));
+      band(m + 'section.nx-s:nth-of-type(2) .nx-boxes', 'vienna-opera');
+    } else if (P === '/mandate-selection') {
+      band(m + '.nx-panel > *', 'toronto-centre');
+      thumbs(m + '.nx-cmp > .ix-acc > .ix-acc-h', names('shard-london michigan-avenue-chicago shanghai-tower'));
+      rows(m + '.nx-boxes.ix-two > .nx-box', names('commerzbank-tower chrysler-building concrete-staircase montreal-tower'));
+    } else if (P === '/what-we-do') {
+      each([].slice.call(d.querySelectorAll(m + '.nx-boxes:not(.ix-acc-list)')).slice(-1), function (l) { l.parentNode.insertBefore(pic('band-columns-shadows', 'ix-band'), l); });
+    } else if (P === '/capital-raising') {
+      thumbs('#structure .ix-acc-h', names('leadenhall-building shard-london park-avenue-towers empire-state-building'));
+      band('#weighs .nx-boxes', 'marunouchi');
+      band('#timeline .nx-zz-c:nth-of-type(3)', 'world-trade', true);
+      rows('#investors .nx-box', names('us-capitol dubai-water ionic-columns louvre-colonnade chrysler-building rockefeller-center shanghai-tower montreal-tower'));
+      band('#signals .nx-stats', 'skyline-mist');
+    } else if (P === '/mergers-acquisitions') {
+      rows('#first-question .nx-box', names('glass-corner-up white-tower-sky'));
+      thumbs('#routes .ix-acc-h', names('leadenhall-building chrysler-building rockefeller-center toronto-towers'));
+      band('#weighs .nx-boxes', 'chicago-river');
+      band('#timeline .nx-zz-c:nth-of-type(3)', 'grid-tower', true);
+    } else if (P === '/majlis') {
+      rows('.mz-grps > .mz-grp', names('ionic-columns louvre-colonnade glass-grid-tower-portrait white-tower-sky'));
+    } else if (P === '/mandateconsultation') {
+      band(m + 'section.nx-s:nth-of-type(1) .nx-boxes', 'corner-up');
+      band(m + 'section.nx-s:nth-of-type(2) .nx-boxes', 'london-dusk');
+    }
+    /* 5: no empty space in a box. Boxes side by side get the same number of lines: the shorter text is set narrower until
+       it runs to the height of its neighbour; a pair that cannot be matched makes the whole set stack. */
+    var SETS = '.nx-stats:not(.nx-stats--pm):not(.nx-stats--sig), #about .sa-nums, .mz-cus', TXT = '.nx-stat-k, .sa-k, .mz-cu-p';
+    function fit() {
+      each(d.querySelectorAll(SETS), function (l) {
+        l.classList.remove('ix-one');
+        var k = [].slice.call(l.children), ok = true;
+        k.forEach(function (c) { each(c.querySelectorAll(TXT), function (p) { p.style.paddingInline = ''; }); });
+        for (var i = 0; i + 1 < k.length; i += 2) {
+          var a = k[i].querySelector(TXT), b = k[i + 1].querySelector(TXT); if (!a || !b) continue;
+          if (Math.abs(a.getBoundingClientRect().top - b.getBoundingClientRect().top) > 3) { if (a.offsetTop && Math.abs(k[i].offsetTop - k[i + 1].offsetTop) > 3) continue; ok = false; continue; }
+          function lines(e) { var g = d.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().height; }
+          var s = lines(a) < lines(b) ? a : b, t = s === a ? b : a, n = 0, c = getComputedStyle(s).textAlign === 'center';
+          while (lines(s) < lines(t) - 3 && n < (c ? 44 : 84)) { n += 2; s.style.setProperty('padding-inline', c ? n + 'px' : '0 ' + n + 'px', 'important'); }
+          if (Math.abs(lines(s) - lines(t)) > 3) ok = false;
+        }
+        if (!ok && !l.classList.contains('mz-cus')) { l.classList.add('ix-one'); k.forEach(function (c) { each(c.querySelectorAll(TXT), function (p) { p.style.paddingInline = ''; }); }); }
+      });
+    }
+    fit(); if (d.fonts && d.fonts.ready) d.fonts.ready.then(fit);
+    var fw = innerWidth; window.addEventListener('resize', function () { if (innerWidth !== fw) { fw = innerWidth; if (mq.matches) fit(); } });
+    /* 6 */
+    function photos() { each(d.querySelectorAll('main img[loading="lazy"], body > section img[loading="lazy"], body > .wrap img[loading="lazy"]'), function (i) { i.decoding = 'sync'; i.loading = 'eager'; }); }
+    if (d.readyState === 'complete') photos(); else window.addEventListener('load', photos, { once: true });
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', run); else run();
+})();
+
+/* PHONE v4 (Shayan, 29 Nov 2026): on phones the Senior Advisor's institution logos sit as one small row directly under
+   "David Hunter, Senior Advisor", above his line. Desktop keeps them under the figures. */
+(function () {
+  function run() {
+    if (!window.matchMedia('(max-width: 760px)').matches) return;
+    var logos = document.querySelector('#about .sa-logos'), id = document.querySelector('#about .sa-id');
+    if (logos && id && id.nextElementSibling !== logos) id.parentNode.insertBefore(logos, id.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
+/* LOADING (30 Nov 2026).
+   1. The menu photographs load once the page itself has loaded, or as soon as the pointer or the keyboard reaches the header.
+   2. Coming back from the browser's back/forward cache can never show a curtain or a locked page.
+   3. Pages are fetched as the pointer rests on their links (browsers that support speculation rules; ignored elsewhere). */
+(function () {
+  var d = document, root = d.documentElement, hdr = d.getElementById('ix-hdr');
+  function photos() { root.classList.add('ix-mi'); }
+  function later() { if (window.requestIdleCallback) window.requestIdleCallback(photos, { timeout: 1500 }); else setTimeout(photos, 300); }
+  if (d.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+  if (hdr) { ['pointerenter', 'focusin', 'touchstart'].forEach(function (n) { hdr.addEventListener(n, photos, { once: true, passive: true }); }); }
+
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    [].forEach.call(d.querySelectorAll('#loader, .page-trans'), function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
+    root.classList.remove('intro-lock');
+  });
+
+  try {
+    if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+      var s = d.createElement('script'); s.type = 'speculationrules';
+      s.textContent = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/api/*' } }, { not: { href_matches: '/majlis/*' } }, { not: { href_matches: '/*.pdf' } }] }, eagerness: 'moderate' }] });
+      d.head.appendChild(s);
+    }
+  } catch (e) {}
 })();

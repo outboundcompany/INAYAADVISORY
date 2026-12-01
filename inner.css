@@ -730,3 +730,23 @@ html body.nx .nx-legal :is(p, li) { max-width: none; }
   html body.nx .nx-cards--people .nx-card:is(:hover, :focus) .nx-more { background: transparent !important; color: inherit !important; }
   html body.nx .nx-cards--people .nx-card:is(:hover, :focus) .nx-pmark { filter: none !important; }
 }
+
+/* ALIGNMENT ON LAPTOPS (30 Nov 2026), above the phone layout only. */
+@media (min-width: 761px) {
+  html body.nx .nx-head--split .nx-p { text-wrap: balance; }                                  /* no single word alone on the last right-set line */
+  html body.nx .nx-card-p, html body.nx .nx-box .bd > p { text-wrap: pretty; }
+  html body.nx .slot { white-space: nowrap; padding-left: 2px; padding-right: 2px; }          /* "10:00 PM" stays on one line, so every slot has one height */
+}
+@media (min-width: 901px) {
+  /* consultation: the two boxes end on the form's lower edge and share its height equally */
+  html body.nx .nx-two:has(> .nx-form) { align-items: stretch; }
+  html body.nx .nx-two:has(> .nx-form) > .nx-two-r > .nx-boxes { height: 100%; grid-template-rows: auto minmax(0, 1fr) auto auto minmax(0, 1fr) auto; }
+}
+@media (min-width: 1181px) and (max-width: 1439.98px) {
+  /* people on your calls: the second paragraph starts on one line in both boxes where the first line wraps in one of them */
+  html body.nx .nx-meet .nx-box--meet .k + p { min-height: 2lh; }
+}
+
+/* 1 Dec 2026, desktop only: the profile pop-up scrolls down in one flow. column-count: 1 on a fixed-height box sent the rest
+   of the profile into a second column to the right, out of view. Phones are untouched. */
+@media (min-width: 761px) { html:root body.nx .nx-pm .ga-modal-body { columns: auto !important; column-count: auto !important; } }
