@@ -36,6 +36,12 @@ module.exports = async function handler(req, res) {
     return;
   }
 
+  // At least 20 hours' notice (owner, 1 Dec 2026); one hour of grace for a page left open.
+  if (new Date(start).getTime() < Date.now() + 19 * 60 * 60 * 1000) {
+    res.status(409).json({ error: 'too_soon', message: 'Please choose a time at least 20 hours from now.' });
+    return;
+  }
+
   const payload = {
     start: new Date(start).toISOString(),   // normalise to UTC ISO 8601
     eventTypeSlug: EVENT_SLUG,

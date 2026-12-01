@@ -8,6 +8,7 @@
 const CAL_API = 'https://api.cal.com/v2';
 const USERNAME = 'abbas-chothia';   // Cal.com username that owns the event
 const EVENT_SLUG = 'introductory-call';    // the event type slug
+const MIN_NOTICE_HOURS = 20;                // no time sooner than this is offered
 const DAYS_AHEAD = 21;                      // how far out to offer times
 
 module.exports = async function handler(req, res) {
@@ -19,7 +20,9 @@ module.exports = async function handler(req, res) {
 
   const timeZone = (req.query && req.query.timeZone) ? String(req.query.timeZone) : 'UTC';
   const now = new Date();
-  const start = now.toISOString();
+  // Every call needs at least 20 hours' notice (owner, 1 Dec 2026).
+  const earliest = new Date(now.getTime() + MIN_NOTICE_HOURS * 60 * 60 * 1000);
+  const start = earliest.toISOString();
   const end = new Date(now.getTime() + DAYS_AHEAD * 24 * 60 * 60 * 1000).toISOString();
 
   const url = CAL_API + '/slots'
@@ -40,7 +43,12 @@ module.exports = async function handler(req, res) {
     }
     res.setHeader('Cache-Control', 'no-store');
     // data.data = { "YYYY-MM-DD": [ { start: "ISO" }, ... ], ... }
-    res.status(200).json({ timeZone: timeZone, slots: data.data || {} });
+    const slots = {};
+    Object.keys(data.data || {}).forEach(function (day) {
+      const open = (data.data[day] || []).filter(function (x) { return new Date(x.start) >= earliest; });
+      if (open.length) slots[day] = open;
+    });
+    res.status(200).json({ timeZone: timeZone, slots: slots });
   } catch (e) {
     res.status(502).json({ error: 'slots_error', message: String(e) });
   }
