@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/shell.css?v=198">
 <script>(function(d){d.classList.add("rv-js");setTimeout(function(){if(!d.classList.contains("rv-ready"))d.classList.add("rv-done")},2500);addEventListener("pagereveal",function(e){var v=e.viewTransition;if(v)setTimeout(function(){v.skipTransition()},600)})})(document.documentElement)</script>
 <!-- /ix:head -->
-<link rel="stylesheet" href="/inner.css?v=103">
+<link rel="stylesheet" href="/inner.css?v=104">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.inayaadvisory.com/"},{"@type":"ListItem","position":2,"name":"Advisory Consultation","item":"https://www.inayaadvisory.com/mandateconsultation"}]}</script>
 </head>
 <body class="dark home nx">
@@ -238,7 +238,12 @@
           var p = k.split('-');
           return new Date(+p[0], +p[1] - 1, +p[2], 12).getDay() !== 0; // Sunday off
         }).slice(0, 4);
-        dayKeys.forEach(function (k) { slotsByDay[k].sort(); }); // chronological within each day
+        dayKeys.forEach(function (k) { // chronological; at most 8 times a day, each at least an hour apart (Shayan, 5 Dec)
+          var l = slotsByDay[k].sort(), keep = [], last = -1e15;
+          l.forEach(function (iso) { var t = Date.parse(iso); if (t - last >= 3600000) { keep.push(iso); last = t; } });
+          if (keep.length > 8) { var step = (keep.length - 1) / 7, out = []; for (var i = 0; i < 8; i++) out.push(keep[Math.round(i * step)]); keep = out; }
+          slotsByDay[k] = keep;
+        });
         if (!dayKeys.length) { fail('No times are open right now.'); return; }
         tzEl.textContent = 'Times shown in your local timezone (' + tzLabel() + ')';
         renderDays(); selectDay(dayKeys[0]);

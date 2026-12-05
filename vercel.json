@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/how-we-work",
+      "destination": "/capital-raising#how-we-work",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {

@@ -738,9 +738,8 @@ html body.nx .nx-legal :is(p, li) { max-width: none; }
   html body.nx .slot { white-space: nowrap; padding-left: 2px; padding-right: 2px; }          /* "10:00 PM" stays on one line, so every slot has one height */
 }
 @media (min-width: 901px) {
-  /* consultation: the two boxes end on the form's lower edge and share its height equally */
-  html body.nx .nx-two:has(> .nx-form) { align-items: stretch; }
-  html body.nx .nx-two:has(> .nx-form) > .nx-two-r > .nx-boxes { height: 100%; grid-template-rows: auto minmax(0, 1fr) auto auto minmax(0, 1fr) auto; }
+  /* consultation boxes: natural height (5 Dec, Shayan: the stretch to the form height of 30 Nov is removed) */
+  html body.nx .nx-two:has(> .nx-form) { align-items: start; }
 }
 @media (min-width: 1181px) and (max-width: 1439.98px) {
   /* people on your calls: the second paragraph starts on one line in both boxes where the first line wraps in one of them */

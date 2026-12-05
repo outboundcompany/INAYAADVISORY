@@ -1,10 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280">
-  <rect width="280" height="280" fill="#1B2734"/>
-  <g fill="#F5F2EB" transform="translate(40, 20) scale(0.857)">
-    <path d="M56 280 L56 0 L8 0 Q22 13 40 16 L40 264 Q22 267 8 280 Z"/>
-    <rect x="70" y="0" width="10" height="280"/>
-    <rect x="95" y="0" width="10" height="280"/>
-    <rect x="120" y="0" width="10" height="280"/>
-    <path d="M144 280 L144 0 L192 0 Q178 13 160 16 L160 264 Q178 267 192 280 Z"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs><linearGradient id="m" gradientUnits="userSpaceOnUse" x1="179.2" y1="148.5" x2="326.7" y2="363.5">
+<stop offset="0" stop-color="#F4F4F2"/><stop offset="0.28" stop-color="#B4B4B1"/><stop offset="0.5" stop-color="#EDEDEB"/>
+<stop offset="0.72" stop-color="#8A8A87"/><stop offset="1" stop-color="#D4D4D1"/></linearGradient></defs>
+<rect width="512" height="512" fill="#000000"/>
+<g transform="translate(179.20,148.48) scale(0.76800)">
+<path fill="url(#m)" d="M56 280 L56 0 L8 0 Q22 13 40 16 L40 264 Q22 267 8 280 Z"/>
+<rect fill="url(#m)" x="70" y="0" width="10" height="280"/><rect fill="url(#m)" x="95" y="0" width="10" height="280"/><rect fill="url(#m)" x="120" y="0" width="10" height="280"/>
+<path fill="url(#m)" d="M144 280 L144 0 L192 0 Q178 13 160 16 L160 264 Q178 267 192 280 Z"/></g></svg>
