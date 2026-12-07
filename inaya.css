@@ -1431,3 +1431,7 @@ html body.ia main.pg .sv-sit .sv-tags-l { display: flex; align-items: center; ga
 html body.ia main.pg .sv-sit .sv-tags-l::after { content: ''; flex: 0 0 48px; height: 1px; background: currentColor; opacity: .7; }
 html body.ia main.pg .sv-sit .sv-tags-row { margin-top: 28px; }
 @media (max-width: 599px) { html body.ia main .svx-gfx { margin: 0 -10px; } html body.ia main .svx-panel { padding-top: 10px; } }
+
+/* 7 Dec 2026: member login - clear space between the photograph and the footer (Privacy | Terms no longer sits on the image edge) */
+body.ia main:has(> .login) { padding-bottom: clamp(72px, 8vw, 128px); }
+@media (max-width: 1279px) { body.ia main:has(> .login) { padding-bottom: clamp(48px, 8vw, 96px); } }
